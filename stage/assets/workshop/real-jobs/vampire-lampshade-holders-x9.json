@@ -1,0 +1,51 @@
+{
+  "points": 117995,
+  "layers": 29,
+  "plate": 1,
+  "dimensionsMm": [
+    256,
+    256,
+    256
+  ],
+  "material": [
+    "PETG"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.6,
+  "colors": [
+    "#1E1E1E"
+  ],
+  "moveSeconds": 9578.016,
+  "depositionSegments": 105090,
+  "depositionBoundsMm": [
+    [
+      27.671,
+      222.157
+    ],
+    [
+      28.651,
+      223.139
+    ],
+    [
+      0.3,
+      10.38
+    ]
+  ],
+  "extrusionMm": 30840.178,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "sourceName": "Lampshade holders. Pet G, A1 0.6.gcode",
+  "sourceSHA256": "92d548efc855539bd8fa0ee8c97550d57c7427f93f0a4de9028d030693365c31",
+  "dataSHA256": "2ed83d27c12198188fb07d9e1e023d5a7137e8a90bca18991f4954adfaaf7921",
+  "format": "sweatshop-replay-f32-v1",
+  "estimatedTimeSeconds": 10635,
+  "estimatedMaterialGrams": 93.83,
+  "slicer": "OrcaSlicer 2.5.0 on 2026-11-13 at 08:40:45",
+  "physicalTested": false,
+  "printer": "vampire",
+  "name": "Lampshade holders ×9 · A1 PETG",
+  "simplified": {
+    "fromPoints": 321254,
+    "toleranceMm": 0.04,
+    "method": "Ramer-Douglas-Peucker inside each extrusion run; kept points keep their own time and filament"
+  }
+}

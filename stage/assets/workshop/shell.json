@@ -1,0 +1,607 @@
+{
+  "build": "SWEATSHOP.06",
+  "units": "metres",
+  "axes": "plan right +X, plan top +Y, height +Z",
+  "width": 8.4,
+  "depth": 5.3217,
+  "height": 2.543427,
+  "boxes": [
+    {
+      "name": "Floor",
+      "x0": -0.1,
+      "x1": 8.5,
+      "y0": -0.1,
+      "y1": 5.4216999999999995,
+      "bottom": -0.17,
+      "top": 0,
+      "material": "floor",
+      "feature": null
+    },
+    {
+      "name": "Left perimeter \u00b7 pier",
+      "x0": -0.1,
+      "x1": 0.1,
+      "y0": -0.1,
+      "y1": 5.4216999999999995,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Right perimeter \u00b7 pier",
+      "x0": 8.3,
+      "x1": 8.5,
+      "y0": -0.1,
+      "y1": 2.2168010830075984,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Right perimeter \u00b7 head",
+      "x0": 8.3,
+      "x1": 8.5,
+      "y0": 2.2168010830075984,
+      "y1": 4.172201083007598,
+      "bottom": 2.2540045,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Right perimeter \u00b7 pier",
+      "x0": 8.3,
+      "x1": 8.5,
+      "y0": 4.172201083007598,
+      "y1": 5.4216999999999995,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Upper perimeter \u00b7 pier",
+      "x0": 0.1,
+      "x1": 3.812499621647704,
+      "y0": 5.2217,
+      "y1": 5.4216999999999995,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Upper perimeter \u00b7 head",
+      "x0": 3.812499621647704,
+      "x1": 4.493999621647704,
+      "y0": 5.2217,
+      "y1": 5.4216999999999995,
+      "bottom": 2.1216593,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Upper perimeter \u00b7 pier",
+      "x0": 4.493999621647704,
+      "x1": 8.3,
+      "y0": 5.2217,
+      "y1": 5.4216999999999995,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Lower perimeter \u00b7 pier",
+      "x0": 0.1,
+      "x1": 0.9327003324027513,
+      "y0": -0.1,
+      "y1": 0.1,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Lower perimeter \u00b7 sill",
+      "x0": 0.9327003324027513,
+      "x1": 1.5277003324027514,
+      "y0": -0.1,
+      "y1": 0.1,
+      "bottom": 0,
+      "top": 1.35127382,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Lower perimeter \u00b7 head",
+      "x0": 0.9327003324027513,
+      "x1": 1.5277003324027514,
+      "y0": -0.1,
+      "y1": 0.1,
+      "bottom": 2.11663432,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Lower perimeter \u00b7 pier",
+      "x0": 1.5277003324027514,
+      "x1": 2.863600402999062,
+      "y0": -0.1,
+      "y1": 0.1,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Lower perimeter \u00b7 head",
+      "x0": 2.863600402999062,
+      "x1": 3.5928004029990617,
+      "y0": -0.1,
+      "y1": 0.1,
+      "bottom": 2.0592763,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Lower perimeter \u00b7 pier",
+      "x0": 3.5928004029990617,
+      "x1": 8.3,
+      "y0": -0.1,
+      "y1": 0.1,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Main partition \u00b7 head",
+      "x0": 2.33,
+      "x1": 2.48,
+      "y0": 0.1,
+      "y1": 0.94,
+      "bottom": 2.04,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": "straight"
+    },
+    {
+      "name": "Main partition \u00b7 pier",
+      "x0": 2.33,
+      "x1": 2.48,
+      "y0": 0.94,
+      "y1": 5.2217,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": "straight"
+    },
+    {
+      "name": "Upper cross wall \u00b7 pier",
+      "x0": 0.1,
+      "x1": 0.7436884329807569,
+      "y0": 3.5095,
+      "y1": 3.6094999999999997,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": "straight"
+    },
+    {
+      "name": "Upper cross wall \u00b7 head",
+      "x0": 0.7436884329807569,
+      "x1": 1.631988432980757,
+      "y0": 3.5095,
+      "y1": 3.6094999999999997,
+      "bottom": 2.18,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": "straight"
+    },
+    {
+      "name": "Upper cross wall \u00b7 pier",
+      "x0": 1.631988432980757,
+      "x1": 2.33,
+      "y0": 3.5095,
+      "y1": 3.6094999999999997,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": "straight"
+    },
+    {
+      "name": "Closet front return \u00b7 pier",
+      "x0": 1.631988432980757,
+      "x1": 1.731988432980757,
+      "y0": 1.5048000000000001,
+      "y1": 1.989179091177585,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Closet front return \u00b7 head",
+      "x0": 1.631988432980757,
+      "x1": 1.731988432980757,
+      "y0": 1.989179091177585,
+      "y1": 3.016979091177585,
+      "bottom": 2.0986962,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Closet front return \u00b7 pier",
+      "x0": 1.631988432980757,
+      "x1": 1.731988432980757,
+      "y0": 3.016979091177585,
+      "y1": 3.5095,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Bathroom-door wall \u00b7 pier",
+      "x0": 0.1,
+      "x1": 0.7674889586481783,
+      "y0": 1.4048,
+      "y1": 1.5048000000000001,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Bathroom-door wall \u00b7 head",
+      "x0": 0.7674889586481783,
+      "x1": 1.5825889586481785,
+      "y0": 1.4048,
+      "y1": 1.5048000000000001,
+      "bottom": 2.0986962,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Bathroom-door wall \u00b7 pier",
+      "x0": 1.5825889586481785,
+      "x1": 2.33,
+      "y0": 1.4048,
+      "y1": 1.5048000000000001,
+      "bottom": 0,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": null
+    },
+    {
+      "name": "Left closet \u00b7 continuous head wall",
+      "x0": 0.55,
+      "x1": 0.65,
+      "y0": 1.5048,
+      "y1": 3.5095,
+      "bottom": 2.08,
+      "top": 2.543427,
+      "material": "wall",
+      "feature": "closet-left"
+    },
+    {
+      "name": "Left closet \u00b7 utility-side wall",
+      "x0": 0.55,
+      "x1": 0.65,
+      "y0": 1.5048,
+      "y1": 1.98,
+      "bottom": 0,
+      "top": 2.08,
+      "material": "wall",
+      "feature": "closet-left"
+    },
+    {
+      "name": "Left closet \u00b7 bathroom-side wall",
+      "x0": 0.55,
+      "x1": 0.65,
+      "y0": 2.83,
+      "y1": 3.5095,
+      "bottom": 0,
+      "top": 2.08,
+      "material": "wall",
+      "feature": "closet-left"
+    },
+    {
+      "name": "Upper exterior door",
+      "x0": 3.812499621647704,
+      "x1": 4.493999621647704,
+      "y0": 5.3037,
+      "y1": 5.3397,
+      "bottom": 0,
+      "top": 2.1216593,
+      "material": "exteriorDoor",
+      "feature": null
+    },
+    {
+      "name": "Lower exterior door",
+      "x0": 2.863600402999062,
+      "x1": 3.5928004029990617,
+      "y0": -0.018,
+      "y1": 0.018,
+      "bottom": 0,
+      "top": 2.0592763,
+      "material": "exteriorDoor",
+      "feature": null
+    },
+    {
+      "name": "Right exterior glazing",
+      "x0": 8.382,
+      "x1": 8.418000000000001,
+      "y0": 2.2168010830075984,
+      "y1": 4.172201083007598,
+      "bottom": 0,
+      "top": 2.2540045,
+      "material": "glass",
+      "feature": null
+    },
+    {
+      "name": "Lower window",
+      "x0": 0.9327003324027513,
+      "x1": 1.5277003324027514,
+      "y0": -0.018,
+      "y1": 0.018,
+      "bottom": 1.35127382,
+      "top": 2.11663432,
+      "material": "glass",
+      "feature": null
+    }
+  ],
+  "runs": [
+    {
+      "name": "Left perimeter",
+      "axis": "y",
+      "center": 0,
+      "start": -0.1,
+      "stop": 5.4216999999999995,
+      "thickness": 0.2,
+      "feature": null
+    },
+    {
+      "name": "Right perimeter",
+      "axis": "y",
+      "center": 8.4,
+      "start": -0.1,
+      "stop": 5.4216999999999995,
+      "thickness": 0.2,
+      "feature": null
+    },
+    {
+      "name": "Upper perimeter",
+      "axis": "x",
+      "center": 5.3217,
+      "start": 0.1,
+      "stop": 8.3,
+      "thickness": 0.2,
+      "feature": null
+    },
+    {
+      "name": "Lower perimeter",
+      "axis": "x",
+      "center": 0,
+      "start": 0.1,
+      "stop": 8.3,
+      "thickness": 0.2,
+      "feature": null
+    },
+    {
+      "name": "Main partition",
+      "axis": "y",
+      "center": 2.4050000000000002,
+      "start": 0.1,
+      "stop": 5.2217,
+      "thickness": 0.15,
+      "feature": "straight"
+    },
+    {
+      "name": "Upper cross wall",
+      "axis": "x",
+      "center": 3.5595,
+      "start": 0.1,
+      "stop": 2.33,
+      "thickness": 0.1,
+      "feature": "straight"
+    },
+    {
+      "name": "Left closet front wall",
+      "axis": "y",
+      "center": 0.6000000000000001,
+      "start": 1.5048,
+      "stop": 3.5095,
+      "thickness": 0.1,
+      "feature": "closet-left"
+    },
+    {
+      "name": "Closet front return",
+      "axis": "y",
+      "center": 1.681988432980757,
+      "start": 1.5048000000000001,
+      "stop": 3.5095,
+      "thickness": 0.1,
+      "feature": null
+    },
+    {
+      "name": "Bathroom-door wall",
+      "axis": "x",
+      "center": 1.4548,
+      "start": 0.1,
+      "stop": 2.33,
+      "thickness": 0.1,
+      "feature": null
+    }
+  ],
+  "features": [
+    {
+      "id": "straight",
+      "name": "Straight walls",
+      "color": "#9a6043",
+      "text": "The two marked wall runs share straight, square centerlines.",
+      "point": [
+        2.4050000000000002,
+        3.5595
+      ]
+    },
+    {
+      "id": "upper-passage",
+      "name": "Upper opening",
+      "color": "#24745d",
+      "text": "Open passage through the upper cross wall.",
+      "axis": "x",
+      "center": 3.5595,
+      "span": [
+        0.7436884329807569,
+        1.631988432980757,
+        0,
+        2.18
+      ],
+      "point": [
+        1.187838432980757,
+        3.5595
+      ]
+    },
+    {
+      "id": "lower-passage",
+      "name": "Lower opening",
+      "color": "#24745d",
+      "text": "The open passage beside the green wall follows the painted jamb and ceiling-side wall in the registered capture.",
+      "axis": "y",
+      "center": 2.4050000000000002,
+      "span": [
+        0.1,
+        0.94,
+        0,
+        2.04
+      ],
+      "point": [
+        2.4050000000000002,
+        0.52
+      ]
+    },
+    {
+      "id": "bathroom",
+      "name": "Bathroom door",
+      "color": "#1a669c",
+      "text": "The blue-marked opening has a hinged door. Tap the door control to check the swing.",
+      "axis": "x",
+      "center": 1.4548,
+      "span": [
+        0.7674889586481783,
+        1.5825889586481785,
+        0,
+        2.0986962
+      ],
+      "point": [
+        1.1750389586481784,
+        1.4548
+      ]
+    },
+    {
+      "id": "closet-left",
+      "name": "Left closet",
+      "color": "#8b6a24",
+      "text": "An open closet in the service aisle. The head wall spans the full bay, and the opening follows the marked capture.",
+      "footprint": [
+        0.1,
+        0.55,
+        1.5048,
+        3.5095
+      ],
+      "point": [
+        0.34,
+        2.4050000000000002
+      ],
+      "axis": "y",
+      "center": 0.6000000000000001,
+      "span": [
+        1.98,
+        2.83,
+        0,
+        2.08
+      ]
+    },
+    {
+      "id": "closet-right",
+      "name": "Right closet",
+      "color": "#8b6a24",
+      "text": "The yellow-marked closet faces the aisle. The edited plan gives the opening width, and the photo shows the overhead frame.",
+      "axis": "y",
+      "center": 1.681988432980757,
+      "span": [
+        1.989179091177585,
+        3.016979091177585,
+        0,
+        2.0986962
+      ],
+      "footprint": [
+        1.79,
+        2.345,
+        1.643,
+        2.426
+      ],
+      "point": [
+        1.93,
+        2.5
+      ]
+    }
+  ],
+  "door": {
+    "hinge": [
+      0.7674889586481783,
+      1.4548
+    ],
+    "width": 0.8151000000000002,
+    "height": 2.0986962,
+    "opensToward": "positive plan Y",
+    "defaultDegrees": 69
+  },
+  "cutouts": {
+    "lower": [
+      0.1,
+      0.94,
+      0,
+      2.04
+    ],
+    "upper": [
+      0.7436884329807569,
+      1.631988432980757,
+      0,
+      2.18
+    ],
+    "bathroom": [
+      0.7674889586481783,
+      1.5825889586481785,
+      0,
+      2.0986962
+    ],
+    "closet": [
+      1.989179091177585,
+      3.016979091177585,
+      0,
+      2.0986962
+    ],
+    "leftCloset": [
+      1.98,
+      2.83,
+      0,
+      2.08
+    ]
+  },
+  "sourceHashes": {
+    "edited-plan.png": "dac4c51ee5d0f26a40f4edec9660c4ed8270dc7b926131613d8dd26f2f9edbb6",
+    "edited-source.dxf": "d4d5748a4db4e9cdd9ff890ab4939d9e66db3ebd4614a5982bd9fa7b395e3e74",
+    "plan-edit.json": "f2b2de94eb2d89f26a82ce32c706d48246d13c6ab12a5dc6fc8a934180ba1f9e",
+    "roomplan.json": "19ac07e3996643089b36fa78a3499bc171551c35cd49c8d8c19edc37a4bf1da6"
+  }
+}

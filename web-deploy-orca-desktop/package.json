@@ -1,0 +1,14 @@
+{
+  "name": "sweatshop-orca-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild client.mjs --bundle --format=esm --target=es2022 --outfile=dist/client.txt --banner:js='/* noVNC 1.7.0 (MPL-2.0 and third-party notices). Source and notices: https://github.com/novnc/noVNC/tree/v1.7.0 */'"
+  },
+  "dependencies": {
+    "@novnc/novnc": "1.7.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

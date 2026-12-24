@@ -1,0 +1,51 @@
+{
+  "points": 24797,
+  "layers": 7,
+  "plate": 1,
+  "dimensionsMm": [
+    256,
+    256,
+    256
+  ],
+  "material": [
+    "PLA"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.6,
+  "colors": [
+    "#1E1E1E"
+  ],
+  "moveSeconds": 2738.707,
+  "depositionSegments": 13995,
+  "depositionBoundsMm": [
+    [
+      63.212,
+      192.788
+    ],
+    [
+      60.312,
+      195.688
+    ],
+    [
+      0.3,
+      2.1
+    ]
+  ],
+  "extrusionMm": 13330.14,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "sourceName": "Vampire Backing.Werewolf-0.6N-1H.PLA.gcode.3mf",
+  "sourceSHA256": "21a171902c8347b6f3213f13cc179126df6920aca493b72b539554abe41d0f3a",
+  "dataSHA256": "4f406e080dbbd73b4369123749b2396a973402b1769e2cbb26bbb82c388f5f38",
+  "format": "sweatshop-replay-f32-v1",
+  "estimatedTimeSeconds": 3459,
+  "estimatedMaterialGrams": 39.39,
+  "slicer": "OrcaSlicer 2.5.0 on 2026-12-10 at 14:24:34",
+  "physicalTested": false,
+  "printer": "werewolf",
+  "name": "Vampire backing ×1 · A1 PLA",
+  "simplified": {
+    "fromPoints": 32613,
+    "toleranceMm": 0.04,
+    "method": "Ramer-Douglas-Peucker inside each extrusion run; kept points keep their own time and filament"
+  }
+}

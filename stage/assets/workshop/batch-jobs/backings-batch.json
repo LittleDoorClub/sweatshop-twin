@@ -1,0 +1,51 @@
+{
+  "points": 164948,
+  "layers": 37,
+  "plate": 1,
+  "dimensionsMm": [
+    330.0,
+    320.0,
+    325.0
+  ],
+  "material": [
+    "PLA",
+    "PLA"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.8,
+  "colors": [
+    "#000000",
+    "#AB5900"
+  ],
+  "moveSeconds": 8747.447,
+  "depositionSegments": 75994,
+  "depositionBoundsMm": [
+    [
+      10.732,
+      319.316
+    ],
+    [
+      10.914,
+      309.148
+    ],
+    [
+      0.2,
+      7.4
+    ]
+  ],
+  "extrusionMm": 36372.448,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "name": "Cozy solid backings \u00d74",
+  "format": "sweatshop-replay-f32-v1",
+  "profile": "Titan-2 GABS R2 A2L \u00b7 0.8 mm nozzle \u00b7 0.20 mm layers \u00b7 PLA \u00b7 Gyroid 5%",
+  "sourceName": "cozy-solid-backings-sliced.3mf",
+  "sourceSHA256": "3dbac7dc29a4c210d7920d12d324fcd7e423e9dcd02b186203d773ff81c8b7aa",
+  "projectSHA256": "07568a8a3c50734eb86f3cc5b341e74dfc7e535b262e40269d55d6989a3fc474",
+  "dataSHA256": "15c0a388c1a0437f3ff08915a3cedb7e7faff76a2a4882bb7182273de0bf971c",
+  "inputPlate": 1,
+  "batchCopies": 4,
+  "sourceGLBSHA256": "5939b8b5f5421d97cf6fcf240dbca823040116b0a5b47394fc9289e911113c3d",
+  "estimatedTimeSeconds": 10200,
+  "estimatedMaterialGrams": 108.49,
+  "physicalTested": false
+}

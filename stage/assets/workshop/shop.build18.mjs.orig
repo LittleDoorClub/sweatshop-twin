@@ -1,0 +1,651 @@
+import * as THREE from 'three';
+import {GLTFLoader} from './vendor/GLTFLoader.js';
+import {OrbitControls} from './vendor/OrbitControls.js';
+import {buildRoom} from './room.mjs';
+import {buildFurnishings} from './furnishings.mjs';
+import {machines} from './machines.mjs';
+import {makePrinter} from './printers.mjs';
+import {attachSimulation} from './simulation.mjs';
+import {stations,fixturePlacements} from './job/route.mjs';
+import {createPacking} from './job/packing.mjs';
+import {createKit,KIT_SOURCE} from './assembly.mjs';
+import {createBenchAssembly} from './bench-assembly.mjs';
+import {attachOrderBoard} from './order-board.mjs';
+
+const assemblyAnchor=[7.78,.79,-1.31];
+const prepAnchor=[5.30,.923,-.59];
+const assemblyWorkbenchAnchor=[7.78,.722,-1.31];
+const printGroupIds=['titan-1','bones','titan-2'];
+const stationPart={
+  Frame:{id:'white-gallery-workbench',point:[7.85,1.06,-1.38]},
+  Backing:{id:'white-gallery-workbench',point:[7.78,.89,-1.40]},
+  Felt:{id:'felt-workbench',point:[5.50,1.015,-.65]},
+  Sculpture:{id:'bin-3-4',point:[7.62,1.51,-4.73]}
+};
+export const mapAnchors={
+  orders:[6.75,1.93,-4.25],parts:[7.60,1.54,-4.69],
+  assembly:[7.74,1.02,-1.37],packing:[7.57,.85,-.83],printers:[5.55,1.68,-4.43]
+};
+
+export async function openShop(canvas,holder,{spotlight=false,lean=false,navigation=false,packingLayout='as-built'}={}) {
+  const [source,collision]=await Promise.all([fetch('./shell.json'),navigation?import('./walk-collision.mjs'):null]);
+  if(!source.ok)throw new Error('Build 07 shell is unavailable.');
+  const shell=await source.json();
+  const scene=new THREE.Scene();
+  scene.background=new THREE.Color(0xa5b4a7);
+  const ambient=new THREE.HemisphereLight(0xf7faf4,0xc6b09a,2.45);
+  scene.add(ambient);
+  const sun=new THREE.DirectionalLight(0xfff4de,2.05);
+  sun.position.set(5.5,6.9,-3.9);sun.target.position.set(5.4,0,-2.9);
+  sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.013;
+  Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:.2,far:16});
+  scene.add(sun,sun.target);
+  const roomRoot=new THREE.Group();scene.add(roomRoot);
+  const room=buildRoom(roomRoot,shell);
+  function setRoomEnvelope(walking){
+    room.ceiling.visible=walking;
+    for(const lamp of room.ceilingFixtures)lamp.visible=walking;
+    for(const {mesh,b} of room.wallMeshes){
+      if(!b.name.startsWith('Lower perimeter'))continue;
+      const height=b.top-b.bottom;
+      const shown=walking?height:Math.min(height,Math.max(.012,.72-b.bottom));
+      mesh.visible=walking||b.bottom<.72;
+      mesh.scale.y=shown/height;mesh.position.y=b.bottom+shown*.5;
+    }
+    for(const {mesh,near} of room.perimeterDetails)if(near)mesh.visible=walking;
+  }
+  setRoomEnvelope(false);
+  const assets=new Map();
+  let mountGallery=null;
+  for(const asset of buildFurnishings(roomRoot,{deferStock:lean,
+    deferWallMounts:lean?mount=>{mountGallery=mount;}:null})){
+    if(asset.id==='console-chair'){
+      // Detached from the scene before any picking or collision registry is built.
+      asset.owner.removeFromParent();
+      continue;
+    }
+    const layout=asset.owner.userData.layout;
+    if(['label-console-a','wrap-stock','planned-wrap'].includes(asset.id))asset.owner.visible=false;
+    else if(layout==='proposed')asset.owner.visible=packingLayout==='proposed';
+    else if(layout==='as-built'&&packingLayout==='proposed')asset.owner.visible=false;
+    else if(asset.owner.userData.ceilingMounted)asset.owner.visible=false;
+    assets.set(asset.id,asset);
+  }
+  const orderBoard=attachOrderBoard(assets.get('workflow-tv')?.owner);
+  const printers=new Map();
+  for(const machine of machines){
+    const model=makePrinter(machine);
+    model.group.position.set(machine.x,machine.y,machine.z);
+    model.group.name=machine.name;
+    roomRoot.add(model.group);
+    printers.set(machine.id,{...model,machine,id:machine.id,owner:model.group,driver:attachSimulation({...model,machine})});
+  }
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,lean?1.35:1.65));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  const normalExposure=1.12;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=normalExposure;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  const camera=new THREE.PerspectiveCamera(50,1,.020,70);
+  const orbit=new OrbitControls(camera,canvas);
+  orbit.enableDamping=!navigation;orbit.dampingFactor=.16;
+  orbit.rotateSpeed=.42;orbit.zoomSpeed=.52;orbit.panSpeed=.44;
+  orbit.minDistance=.29;orbit.maxDistance=26;orbit.maxPolarAngle=1.37;
+  const focusOutline=spotlight?null:new THREE.Box3Helper(new THREE.Box3(),0xe7cd8c);
+  if(focusOutline){focusOutline.visible=false;scene.add(focusOutline);}
+  let kit=null,kitLoad=null,benchAssembly=null,feltRoll=null;
+  const packing=createPacking(THREE,scene,fixturePlacements.worktop.center,{
+    yaw:-Math.PI/2, ceilingY:shell.height, floorY:0,
+    labelAnchor:fixturePlacements.labels.origin,labelYaw:fixturePlacements.labels.yaw
+  });
+  packing.setStep('none',0,packingLayout);
+  let inspection=false;
+  const workBackground=scene.background;
+  const dimBackground=workBackground.clone().multiplyScalar(.20);
+  const spotlightLayer=28;
+  ambient.layers.enable(spotlightLayer);sun.layers.enable(spotlightLayer);
+  const onlyPartBackground=new THREE.Color(0x2a3238);
+  const closeLight=new THREE.DirectionalLight(0xffedda,2.15);
+  closeLight.position.set(6.6,2.1,-1.85);closeLight.target.position.set(...assemblyAnchor);
+  scene.add(closeLight,closeLight.target);closeLight.visible=false;
+  const clock={motion:null,height:0,base:null,overview:false};
+  const vector=p=>new THREE.Vector3(...p);
+  const fixed=(eye,target,fov)=>({eye:vector(eye),target:vector(target),fov});
+  const vectors={move:[0,0],look:[0,0]};
+  const up=new THREE.Vector3(0,1,0);
+  const floor=shell.boxes.find(box=>box.material==='floor');
+  const roomBounds=new THREE.Box3(
+    new THREE.Vector3(floor.x0,floor.bottom,-floor.y1),
+    new THREE.Vector3(floor.x1,shell.height,-floor.y0));
+  const overviewPoints=boxCorners(roomBounds);
+  function viewportAspect(){
+    return Math.max(1,canvas.clientWidth)/Math.max(1,canvas.clientHeight);
+  }
+  function boxCorners(box) {
+    const points=[];
+    for(const x of [box.min.x,box.max.x])
+      for(const y of [box.min.y,box.max.y])
+        for(const z of [box.min.z,box.max.z])points.push(new THREE.Vector3(x,y,z));
+    return points;
+  }
+  function fitPoints(points,target,back,aspect,fov,margins){
+    const right=new THREE.Vector3().crossVectors(up,back).normalize();
+    const screenUp=new THREE.Vector3().crossVectors(back,right);
+    const slope=Math.tan(THREE.MathUtils.degToRad(fov/2));
+    const offset=new THREE.Vector3();
+    let distance=0;
+    for(const point of points){
+      offset.copy(point).sub(target);
+      const fitX=Math.abs(offset.dot(right))/(slope*aspect*margins[0]);
+      const fitY=Math.abs(offset.dot(screenUp))/(slope*margins[1]);
+      distance=Math.max(distance,offset.dot(back)+Math.max(fitX,fitY));
+    }
+    return {eye:target.clone().addScaledVector(back,distance),target,fov};
+  }
+  function homePreset(){
+    const aspect=viewportAspect();
+    const target=roomBounds.getCenter(new THREE.Vector3());
+    const back=(aspect<.85?new THREE.Vector3(1,.94,.32):new THREE.Vector3(.47,.93,1)).normalize();
+    const preset=fitPoints(overviewPoints,target,back,aspect,aspect<1?51:47,[.88,.87]);
+    orbit.maxDistance=Math.max(26,preset.eye.distanceTo(target)*1.22);
+    return preset;
+  }
+  function frameOverview(instant){
+    setView(homePreset(),instant);
+    clock.overview=true;
+  }
+  const size=new THREE.Vector2();
+  let mode='orbit',modeCallback,blockedWalk;
+  const walk={yaw:0,pitch:0};
+  const walkForward=new THREE.Vector3(),walkRight=new THREE.Vector3(),walkDelta=new THREE.Vector3();
+  const walkTarget=new THREE.Vector3();
+  let last=0, selection=null, pointerStart, pickCallback, frameCallback, hasDrawn=false;
+  const ray=new THREE.Raycaster();
+  const lookup=new WeakMap();
+  function register(items) {
+    for(const asset of items)asset.owner.traverse(node=>{
+      if(node.isMesh)lookup.set(node,asset);
+    });
+  }
+  register(assets.values());register(printers.values());
+  function readyForParts(){
+    if(kit)return Promise.resolve(kit);
+    if(!kitLoad)kitLoad=new GLTFLoader().loadAsync(new URL('./assets/felt-roll.glb',import.meta.url).href).then(({scene:asset})=>{
+      feltRoll=asset.getObjectByName('felt_roll');
+      if(!feltRoll)throw new Error('The verified felt roll is unavailable.');
+      return createKit(THREE,scene,assemblyAnchor);
+    }).then(loaded=>{
+      kit=loaded;
+      for(const mesh of Object.values(kit.parts))lookup.set(mesh,{id:mesh.userData.assetId,owner:mesh});
+      return kit;
+    }).catch(error=>{kitLoad=null;throw error;});
+    return kitLoad;
+  }
+  function loadGalleryDetails(){
+    if(mountGallery){
+      for(const asset of mountGallery())assets.set(asset.id,asset);
+      mountGallery=null;
+    }
+    const later=[...assets.values()].filter(asset=>asset.loadDetails||asset.ready);
+    return Promise.all(later.map(async asset=>{
+      if(await (asset.loadDetails?.()??asset.ready))register([asset]);
+    }));
+  }
+  let labeler=null;
+  packing.group.traverse(node=>{
+    if(node.userData.assetId==='label-console-a'){
+      labeler={id:'label-console-a',owner:node};
+      register([labeler]);
+    }
+  });
+  const casing=assets.get('label-console-a');
+  if(casing) casing.owner.visible=false;
+
+  function setView(preset,instant=false){
+    if(mode==='walk')changeMode('orbit');
+    const currentTime=performance.now();
+    const from={eye:camera.position.clone(),target:orbit.target.clone(),fov:camera.fov};
+    clock.base={eye:preset.eye.clone(),target:preset.target.clone(),fov:preset.fov};
+    clock.height=0;
+    clock.printGroup=false;
+    clock.overview=false;
+    clock.motion=instant?null:{start:currentTime,from,to:clock.base,
+      lift:Math.min(1.5,Math.max(0,(from.eye.distanceTo(preset.eye)-1.25)*.26))};
+    if(instant)write(preset);
+    orbit.enabled=instant;
+  }
+  function write(pose){
+    camera.position.copy(pose.eye);orbit.target.copy(pose.target);
+    camera.fov=pose.fov;camera.updateProjectionMatrix();camera.lookAt(pose.target);camera.updateMatrixWorld(true);
+  }
+  function clearFocus(){
+    selection=null;
+    if(focusOutline)focusOutline.visible=false;
+  }
+  function changeMode(next){
+    if(next===mode)return;
+    mode=next;
+    for(const input of Object.values(vectors))input.fill(0);
+    setRoomEnvelope(mode==='walk');
+    modeCallback?.(mode);
+  }
+  function writeWalkHeading(){
+    const cosPitch=Math.cos(walk.pitch);
+    walkTarget.set(Math.sin(walk.yaw)*cosPitch,Math.sin(walk.pitch),-Math.cos(walk.yaw)*cosPitch)
+      .add(camera.position);
+    orbit.target.copy(walkTarget);camera.lookAt(walkTarget);camera.updateMatrixWorld(true);
+  }
+  function walkSpawn(){
+    blockedWalk??=collision.createWalkCollision(shell,room.collision,[...assets.values()].filter(asset=>asset.owner.visible),room.door);
+    const x=shell.width*.63,z=-shell.depth*.50;
+    for(const radius of [0,.30,.60,.90,1.20,1.60,2.10]){
+      for(let i=0;i<(radius===0?1:12);i++){
+        const angle=i*Math.PI/6;
+        const candidate=[x+radius*Math.cos(angle),z+radius*Math.sin(angle)];
+        if(!blockedWalk(...candidate))return candidate;
+      }
+    }
+    return null;
+  }
+  function resetWalk(spawn){
+    const [x,z]=spawn;
+    clock.motion=null;clock.printGroup=false;clock.overview=false;clock.height=0;
+    orbit.enabled=false;
+    camera.position.set(x,1.56,z);
+    walk.yaw=Math.atan2(4.36-x,4.57+z);walk.pitch=-.06;
+    camera.fov=innerWidth<650?67:60;camera.updateProjectionMatrix();
+    writeWalkHeading();
+  }
+  function setMode(next){
+    if(!navigation||next===mode||!['walk','orbit'].includes(next))return mode;
+    if(next==='walk'){
+      const spawn=walkSpawn();
+      if(!spawn)return mode;
+      if(inspection&&kit)kit.group.visible=false;
+      setInspection(false);resetWalk(spawn);changeMode('walk');
+    }else{
+      setInspection(false);
+      frameOverview(true);
+    }
+    return mode;
+  }
+  function home(instant=false){
+    setInspection(false);
+    if(mode==='walk'){
+      const spawn=walkSpawn();
+      if(spawn)resetWalk(spawn);
+    }else frameOverview(instant);
+  }
+  function setInspection(value){
+    inspection=value;
+    roomRoot.visible=!value;packing.group.visible=!value;
+    scene.background=value?onlyPartBackground:workBackground;
+    closeLight.visible=value;sun.castShadow=!value;
+    orbit.minDistance=value?.12:.29;
+    orbit.maxPolarAngle=value?Math.PI-.15:1.37;
+    clearFocus();
+  }
+  function inspectKit(view='exploded',part=null){
+    if(!kit)return;
+    setInspection(true);
+    kit.resetAnchor();
+    if(part)kit.selectPart(part,assemblyAnchor);
+    else if(view==='assembled')kit.assembled();
+    else kit.setPose('spread',1);
+    const exploded=!part&&view!=='assembled';
+    // Native +Y is the mating axis. Keep it vertical so all four pieces share one line.
+    if(!exploded)kit.group.rotation.x=Math.PI/2;
+    if(part==='Backing')kit.group.rotateOnWorldAxis(new THREE.Vector3(0,0,1),Math.PI);
+    const center=kit.inspectionBounds().getCenter(new THREE.Vector3());
+    const aspect=Math.max(.55,canvas.clientWidth/Math.max(1,canvas.clientHeight));
+    const reverse=part==='Backing';
+    const direction=reverse?new THREE.Vector3(-.38,.17,-1):
+      exploded?new THREE.Vector3(-.66,.31,.84):new THREE.Vector3(-.24,.16,1);
+    const distance=(exploded?.72:.37)/Math.min(1,aspect/.70);
+    const eye=center.clone().add(direction.normalize().multiplyScalar(distance));
+    setView(fixed(eye.toArray(),center.toArray(),42),true);
+  }
+  function focusPoint(point,kind='fixture'){
+    const [x,y,z]=point;
+    const factor=kind==='part'?.56:kind==='printer'?.85:1.19;
+    setView(fixed([x-.86*factor,y+.69*factor,z+.79*factor],[x,y,z],innerWidth<650?52:46));
+  }
+  const fixtureViews={
+    'white-gallery-workbench':'assembly-bench','parts-hutch':'stock-bins','bin-3-4':'stock-bins',
+    'titan-2':'titan-2'
+  };
+  function aimPreset(preset) {
+    setView(fixed(preset.eye,preset.target,innerWidth<650?preset.mobileFov:preset.fov));
+  }
+  function focusFixture(id){
+    clearFocus();
+    const asset=assets.get(id)??printers.get(id);
+    if(!asset)return;
+    const bounds=new THREE.Box3().setFromObject(asset.owner);
+    if(bounds.isEmpty())return;
+    const point=bounds.getCenter(new THREE.Vector3()).toArray();
+    selection=asset;
+    if(spotlight&&['bones','titan-1','titan-2'].includes(id)){
+      const large=asset.machine.model==='A2L';
+      const eyeY=id==='titan-2' ? .44 : large ? .84 : .70;
+      const eyeZ=id==='titan-2' ? .76 : large ? .69 : .61;
+      const eye=asset.owner.localToWorld(new THREE.Vector3(.07,eyeY,eyeZ));
+      const target=asset.owner.localToWorld(new THREE.Vector3(0,.16,.035));
+      setView(fixed(eye.toArray(),target.toArray(),48));
+    }else if(fixtureViews[id])aimPreset(stations[fixtureViews[id]].camera);
+    else if(id==='felt-workbench')aimPreset({eye:[5.04,1.64,-1.78],target:[5.43,.92,-.57],fov:52,mobileFov:60});
+    else if(id==='workflow-tv'){
+      const screen=orderBoard.screen;
+      const target=screen.getWorldPosition(new THREE.Vector3());
+      screen.geometry.computeBoundingBox();
+      const points=boxCorners(screen.geometry.boundingBox).map(point=>screen.localToWorld(point));
+      const back=new THREE.Vector3(0,.11,1).transformDirection(screen.matrixWorld);
+      setView(fitPoints(points,target,back,viewportAspect(),47,[.86,.78]));
+    }
+    else if(printers.has(id))focusPoint(point,'printer');
+    else focusPoint(point);
+  }
+  function printGroupPreset(){
+    const bounds=printGroupIds.map(id=>new THREE.Box3().setFromObject(printers.get(id).owner));
+    const target=bounds.reduce((union,box)=>union.union(box),new THREE.Box3()).getCenter(new THREE.Vector3());
+    const back=new THREE.Vector3(.06,1.20,1).normalize();
+    const right=new THREE.Vector3().crossVectors(up,back).normalize();
+    const screenUp=new THREE.Vector3().crossVectors(back,right);
+    const fov=50;
+    const slope=Math.tan(THREE.MathUtils.degToRad(fov/2));
+    const aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
+    const offset=new THREE.Vector3();
+    let distance=0;
+    for(const box of bounds){
+      for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){
+        offset.set(x,y,z).sub(target);
+        const fitX=Math.abs(offset.dot(right))/(slope*aspect*.87);
+        const fitY=Math.abs(offset.dot(screenUp))/(slope*.75);
+        distance=Math.max(distance,offset.dot(back)+Math.max(fitX,fitY));
+      }
+    }
+    return {eye:target.clone().addScaledVector(back,distance),target,fov};
+  }
+  function focusPrintGroup(instant=false){
+    clearFocus();
+    setView(printGroupPreset(),instant);
+    clock.printGroup=true;
+  }
+  function focusPart(name){
+    const item=stationPart[name];
+    if(!item||!kit)return;
+    clearFocus();
+    kit.selectPart(name,item.point);
+    selection={owner:kit.getPart(name),id:item.id};
+    const [x,y,z]=item.point;
+    if(name==='Sculpture')setView(fixed([x-.32,y+.20,z+.57],[x,y+.035,z],47));
+    else if(name==='Felt')setView(fixed([x-.27,y+.59,z-.65],[x,y,z],45));
+    else setView(fixed([x-.54,y+.37,z-.34],[x,y+.008,z],47));
+  }
+  function focusKit(exploded=true,sideways=false){
+    clearFocus();
+    const [x,y,z]=assemblyAnchor;
+    if(exploded&&sideways){
+      setView(fixed([x-.73,y+.36,z-.49],[x,y+.045,z],innerWidth<650?49:44));
+    }else if(exploded){
+      setView(fixed([x-.68,y+.37,z-.15],[x+.02,y+.149,z+.005],innerWidth<650?47:42));
+    }else{
+      setView(fixed([x-.54,y+.46,z-.18],[x,y+.048,z],innerWidth<650?45:40));
+    }
+  }
+  function shotBenchAssembly(phase,batch=false){
+    const mountedAtPrep=['setup','unroll','lay-backing','trim','precut','transfer'].includes(phase);
+    const [x,y,z]=mountedAtPrep?prepAnchor:assemblyWorkbenchAnchor;
+    const phone=canvas.clientWidth<620;
+    const scale = Math.max(1,.78*canvas.clientHeight/Math.max(1,canvas.clientWidth));
+    const presets={
+      setup:[[.25,.61*scale,-.39],[.108,.025,0],phone?48:43],
+      unroll:[[.04,.85*scale,-.28],[-.075,.013,0],phone?45:42],
+      'lay-backing':batch?[[-.16,.88*scale,-.27],[-.13,.014,-.046],phone?45:40]:
+        [[-.10,.61*scale,-.23],[.021,.028,.013],phone?47:42],
+      trim:[[.06,.45,-.16],[.007,.012,.022],phone?43:40],
+      precut:[[.15,.41*scale,-.16],[.016,.014,.024],phone?43:39],
+      transfer:[[-.17,.53,-.19],[.025,.108,0],phone?47:43],
+      arrive:[[-.31,.40,-.16],[0,.106,0],phone?46:40],
+      'rear-glue':[[-.30,.51,.265],[.005,.24,0],phone?47:42],
+      sculpture:[[-.28,.40,.26],[0,.080,0],phone?42:39],
+      frame:[[-.28,.39,.22],[0,.047,0],phone?42:39],
+    };
+    const [eye,target,fov]=presets[phase];
+    setView(fixed([x+eye[0],y+eye[1],z+eye[2]],[x+target[0],y+target[1],z+target[2]],fov),true);
+  }
+  function beginBenchAssembly(unit,options){
+    if(!kit||!feltRoll)return;
+    setInspection(false);
+    const stock=assets.get('stock-spine-and-base');
+    if(stock)stock.owner.visible=false;
+    benchAssembly??=createBenchAssembly(THREE,scene,kit,prepAnchor,assemblyWorkbenchAnchor,
+      feltRoll,assets.get('felt-workbench').owner);
+    benchAssembly.begin(unit,options);
+  }
+  function setBenchAssembly(phase,progress){
+    benchAssembly?.stage(phase,progress,shotBenchAssembly);
+  }
+  function endBenchAssembly(){
+    benchAssembly?.end();
+    const stock=assets.get('stock-spine-and-base');
+    if(stock)stock.owner.visible=true;
+  }
+  function shotPacking(type,{instant=false}={}){
+    clearFocus();
+    if(spotlight&&type==='label')selection=labeler;
+    const preset=packing.cameraViews[type];
+    if(preset)setView(fixed(preset.position,preset.target,innerWidth<650?53:49),instant);
+  }
+  function placeWrapped(pose,partName=null){
+    if(!kit)return;
+    kit.resetAnchor();
+    const center=new THREE.Vector3(0,.048877,0);
+    if(partName&&kit.getPart(partName)){
+      kit.selectPart(partName);
+      kit.inspectionBounds().getCenter(center).sub(kit.group.position);
+    }else kit.assembled();
+    const roll=new THREE.Quaternion().setFromAxisAngle(vector(pose.axis),pose.rollRadians);
+    const yaw=new THREE.Quaternion().setFromAxisAngle(up,pose.yaw);
+    kit.group.quaternion.copy(roll.multiply(yaw));
+    kit.group.position.set(...pose.position).sub(center.applyQuaternion(kit.group.quaternion));
+  }
+  function setHeight(value){
+    const delta=value-clock.height;
+    if(!Number.isFinite(delta))return;
+    clock.motion=null;
+    if(mode==='walk'){
+      camera.position.y=THREE.MathUtils.clamp(1.56+value,1.22,1.80);
+      writeWalkHeading();
+    }else{
+      orbit.enabled=true;
+      camera.position.y=Math.max(.22,camera.position.y+delta);
+    }
+    clock.height=value;
+  }
+  function pointerVisibility(node){
+    for(let test=node;test;test=test.parent)if(!test.visible)return false;
+    return true;
+  }
+  let gesturePickSuppressed=false;
+  if(navigation){
+    const pointers=new Set(),walkStarts=new Map();
+    function orbitFromGesture(move=null){
+      gesturePickSuppressed=true;
+      setMode('orbit');
+      // OrbitControls ignored these native downs while in Walk. Prime its pinned tracker
+      // with those same active pointers before delivering the first drag delta.
+      for(const down of walkStarts.values())orbit._onPointerDown(down);
+      walkStarts.clear();
+      if(move){orbit._onPointerMove(move);move.stopImmediatePropagation();}
+    }
+    canvas.addEventListener('pointerdown',event=>{
+      if(pointers.size===0)gesturePickSuppressed=false;
+      pointers.add(event.pointerId);
+      if(pointers.size>1)gesturePickSuppressed=true;
+      if(mode!=='walk')return;
+      walkStarts.set(event.pointerId,event);
+      canvas.setPointerCapture(event.pointerId);
+      if(walkStarts.size>1)orbitFromGesture();
+    },{capture:true});
+    canvas.addEventListener('pointermove',event=>{
+      const start=walkStarts.get(event.pointerId);
+      if(mode==='walk'&&start&&Math.hypot(event.clientX-start.clientX,event.clientY-start.clientY)>=5)
+        orbitFromGesture(event);
+    },{capture:true});
+    function releasePointer(event){
+      pointers.delete(event.pointerId);walkStarts.delete(event.pointerId);
+    }
+    for(const event of ['pointerup','pointercancel','lostpointercapture'])
+      canvas.addEventListener(event,releasePointer,{capture:true});
+  }
+  // A drag starts immediately even while a station transition is in flight.
+  canvas.addEventListener('pointerdown',()=>{
+    if(mode!=='orbit')return;
+    clock.overview=false;
+    clock.printGroup=false;
+    if(clock.motion){clock.motion=null;orbit.enabled=true;}
+  },{capture:true});
+  canvas.addEventListener('pointerdown',event=>{pointerStart=[event.clientX,event.clientY];});
+  canvas.addEventListener('pointerup',event=>{
+    if(gesturePickSuppressed||!pointerStart||Math.hypot(event.clientX-pointerStart[0],event.clientY-pointerStart[1])>9)return;
+    const bounds=canvas.getBoundingClientRect();
+    ray.setFromCamera(new THREE.Vector2((event.clientX-bounds.left)*2/bounds.width-1,
+      1-(event.clientY-bounds.top)*2/bounds.height),camera);
+    const hit=ray.intersectObjects(kit?[roomRoot,kit.group,packing.group]:[roomRoot,packing.group],true)
+      .find(intersect=>lookup.has(intersect.object)&&pointerVisibility(intersect.object));
+    if(hit)pickCallback?.(lookup.get(hit.object).id);
+  });
+  function advanceControls(now,dt){
+    if(clock.motion){
+      const n=THREE.MathUtils.clamp((now-clock.motion.start)/480,0,1);
+      const u=n*n*(3-2*n),{from,to,lift}=clock.motion;
+      const eye=from.eye.clone().lerp(to.eye,u);
+      eye.y+=Math.sin(Math.PI*u)*lift;
+      write({eye,target:from.target.clone().lerp(to.target,u),fov:THREE.MathUtils.lerp(from.fov,to.fov,u)});
+      if(n>=1){clock.motion=null;orbit.enabled=true;}
+    }
+    const [mx,my]=inspection?[0,0]:vectors.move,[lx,ly]=vectors.look;
+    if(navigation){
+      if(mode==='walk'&&(mx||my||lx||ly)){
+        walk.yaw+=lx*dt*1.35;
+        walk.pitch=THREE.MathUtils.clamp(walk.pitch-ly*dt*1.10,-1.22,1.22);
+        walkForward.set(Math.sin(walk.yaw),0,-Math.cos(walk.yaw));
+        walkRight.crossVectors(walkForward,up);
+        walkDelta.copy(walkRight).multiplyScalar(mx*dt*.85).addScaledVector(walkForward,-my*dt*.85);
+        camera.position.fromArray(collision.resolveWalkTranslation(camera.position,walkDelta,blockedWalk));
+        writeWalkHeading();
+      }else if(orbit.enabled)orbit.update();
+      return;
+    }
+    if(mx||my||lx||ly){
+      clock.motion=null;orbit.enabled=true;
+      const forward=orbit.target.clone().sub(camera.position);
+      forward.y=0;forward.normalize();
+      const right=forward.clone().cross(up).normalize();
+      const move=right.multiplyScalar(mx*dt*.62).addScaledVector(forward,-my*dt*.62);
+      const x=THREE.MathUtils.clamp(orbit.target.x+move.x,.3,shell.width+.75);
+      const z=THREE.MathUtils.clamp(orbit.target.z+move.z,-shell.depth-.65,.45);
+      move.x=x-orbit.target.x;move.z=z-orbit.target.z;
+      camera.position.add(move);orbit.target.add(move);
+      const relative=camera.position.clone().sub(orbit.target);
+      const spherical=new THREE.Spherical().setFromVector3(relative);
+      spherical.theta-=lx*dt*.54;
+      spherical.phi=THREE.MathUtils.clamp(spherical.phi+ly*dt*.39,.14,1.35);
+      camera.position.copy(orbit.target).add(new THREE.Vector3().setFromSpherical(spherical));
+    }
+    if(orbit.enabled)orbit.update();
+  }
+  function resize(){
+    renderer.getSize(size);
+    if(canvas.clientWidth!==size.x||canvas.clientHeight!==size.y){
+      renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+      camera.aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
+      camera.updateProjectionMatrix();
+      if(clock.printGroup)focusPrintGroup(true);
+      else if(clock.overview)frameOverview(true);
+    }
+  }
+  function renderSpotlight(owner){
+    // Keep the room depth and shadow maps, then restore the selected object in its original light.
+    scene.background=dimBackground;
+    renderer.toneMappingExposure=.19;
+    renderer.render(scene,camera);
+    const changed=[];
+    owner.traverseVisible(node=>{
+      if(!node.layers.isEnabled(spotlightLayer)){
+        node.layers.enable(spotlightLayer);changed.push(node);
+      }
+    });
+    const cameraMask=camera.layers.mask;
+    camera.layers.set(spotlightLayer);
+    scene.background=null;
+    renderer.autoClear=false;
+    renderer.shadowMap.autoUpdate=false;
+    renderer.toneMappingExposure=normalExposure;
+    renderer.render(scene,camera);
+    renderer.shadowMap.autoUpdate=true;
+    renderer.autoClear=true;
+    scene.background=workBackground;
+    camera.layers.mask=cameraMask;
+    for(const node of changed)node.layers.disable(spotlightLayer);
+  }
+  if(!lean)await Promise.all([readyForParts(),packing.ready,loadGalleryDetails()]);
+  let painted;
+  const firstPaint=lean?new Promise(resolve=>{painted=resolve;}):null;
+  home(true);
+  let renderCamera;
+  renderer.setAnimationLoop(now=>{
+    const dt=last?Math.min(.034,(now-last)/1000):0;last=now;
+    resize();advanceControls(now,dt);
+    const owner=selection?.owner;
+    const selected=owner&&pointerVisibility(owner);
+    if(focusOutline){
+      if(selected)focusOutline.box.setFromObject(owner);
+      focusOutline.visible=Boolean(selected)&&!focusOutline.box.isEmpty();
+    }
+    frameCallback?.(now);
+    const fixedCamera=renderCamera?.();
+    if(fixedCamera)renderer.render(scene,fixedCamera);
+    else if(spotlight&&selected)renderSpotlight(owner);
+    else renderer.render(scene,camera);
+    if(lean&&!hasDrawn){
+      // Give the useful room frame and user input priority over decorative stock downloads.
+      setTimeout(()=>{
+        if(window.requestIdleCallback)window.requestIdleCallback(loadGalleryDetails,{timeout:1800});
+        else void loadGalleryDetails();
+      },900);
+      painted();
+    }
+    hasDrawn=true;
+  });
+  function project(point){
+    const projected=vector(point).project(camera);
+    return {x:(projected.x+1)*50,y:(1-projected.y)*50,visible:projected.z<1&&Math.abs(projected.x)<.985&&Math.abs(projected.y)<.89};
+  }
+  function overviewFit(){
+    const projected=overviewPoints.map(point=>point.clone().project(camera));
+    const clip={left:Math.min(...projected.map(point=>point.x)),right:Math.max(...projected.map(point=>point.x)),
+      bottom:Math.min(...projected.map(point=>point.y)),top:Math.max(...projected.map(point=>point.y))};
+    return {active:clock.overview,width:canvas.clientWidth,height:canvas.clientHeight,clip,
+      inside:clip.left>=-1&&clip.right<=1&&clip.bottom>=-1&&clip.top<=1&&projected.every(point=>Math.abs(point.z)<=1)};
+  }
+  function status(){
+    return {ready:hasDrawn,mode,camera:camera.position.toArray(),target:orbit.target.toArray(),
+      wrapStock:{...packing.inspect.stock,visible:packing.group.visible,rotationRad:packing.inspect.length.rotationRad},
+      chair:roomRoot.getObjectByName('Console task chair')!==undefined||assets.has('console-chair'),
+      overviewFit:overviewFit(),orderBoard:orderBoard.status(),
+      benchAssembly:benchAssembly?.status()??null,heading:clock.motion!==null,rotationSpeed:orbit.rotateSpeed,zoomSpeed:orbit.zoomSpeed,kitSource:KIT_SOURCE,inspection,roomVisible:roomRoot.visible,packingVisible:packing.group.visible};
+  }
+  if(firstPaint)await firstPaint;
+  return {get kit(){return kit;},readyForParts,packing,machines,printers,assets,home,clearFocus,focusPoint,focusFixture,focusPrintGroup,focusPart,focusKit,
+    shotPacking,placeWrapped,setHeight,project,status,setInspection,inspectKit,setOrderBoard:orderBoard.update,
+    beginBenchAssembly,setBenchAssembly,endBenchAssembly,
+    setMode,mode:()=>mode,onMode(callback){modeCallback=callback;},
+    useRenderCamera(callback){renderCamera=callback;},
+    onFrame(callback){frameCallback=callback;},onPick(callback){pickCallback=callback;},
+    joystick(type,x,y){
+      if(navigation&&(x||y)&&mode!=='walk')setMode('walk');
+      vectors[type]=[x,y];
+    }};
+}

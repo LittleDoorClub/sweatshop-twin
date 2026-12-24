@@ -1,0 +1,34 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "remote": "Workshop TV; PC HDMI → Spare HDMI (No signal) → PC HDMI",
+  "kiosk": "S102\nFramed Graboid\n×2\nReady to pack\nS104\nFramed Graboid\n×1\nAssembly due\nE101\nGraboid Magnet\n×2\nReady to pack",
+  "thumbnail": [
+    "https://sweatshop-owner.littledoorclub.workers.dev/workshop/sample-backings-plate.png",
+    240,
+    233
+  ],
+  "angles": [
+    [
+      "    - button \"Front oblique\" [pressed]",
+      "      - generic: \"Layer: 1/37\""
+    ],
+    [
+      "    - button \"High front\" [active] [pressed]",
+      "      - generic: \"Layer: 1/37\""
+    ]
+  ],
+  "finish": [
+    "    - button \"High front\" [active] [pressed]",
+    "      - generic: \"Layer: 37/37\"",
+    "      - generic: Plate complete"
+  ],
+  "live": [
+    "      - generic: Read-only",
+    "      - strong: Waiting for shop connection"
+  ],
+  "checkedAt": "2026-12-19T03:36:39.945Z",
+  "workerVersion": "0a1a6ba3-ea53-44f4-9ea6-07cf90d775c1"
+}

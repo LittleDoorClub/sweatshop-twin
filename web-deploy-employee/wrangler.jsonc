@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // SWEATSHOP employee app (21 Dec 2026, Claude orders-labels side session). A Worker of its own, not one of the live three.
+  // Address once deployed: https://sweatshop-employee.littledoorclub.workers.dev
+  "name": "sweatshop-employee",
+  "main": "employee-worker.mjs",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "assets": { "directory": "workshop", "binding": "ASSETS", "run_worker_first": true },
+  // Printer cameras + status (21 Dec 2026): VPC service sweatshop-door-print -> tunnel sweatshop-door -> the read-only
+  // gate on the door computer (127.0.0.1:9077). door-route.mjs answers the shop printers only here.
+  // Shared orders Worker (21 Dec 2026, hub + backup; Anthony's pick relayed by orchestrator 3): orders, labels and keys
+  // live there, one copy for all three apps. Deploy sweatshop-orders (web-deploy-orders/) before this Worker.
+  "services": [ { "binding": "DOOR", "service": "sweatshop-camera-relay", "entrypoint": "PrinterView" }, { "binding": "ORDERS", "service": "sweatshop-orders" } ],
+  // PIN wrong tries and the work log (employee-desk.mjs). Owned by this Worker.
+  "vars": { "LABEL_BUY": "hub" },
+  "durable_objects": { "bindings": [ { "name": "DESK", "class_name": "EmployeeDesk" } ] },
+  "migrations": [ { "tag": "employee-desk-v1", "new_sqlite_classes": [ "EmployeeDesk" ] } ]
+  // Secrets on this Worker (names only; set with _tools/set-employee-pins.py, never in files):
+  //   PIN_KEY, PIN_USERS            employee PINs (hashed)
+  // Variable, only once Gabe's team approves it (Whale, 20 Dec 2026): ASSEMBLY_FEED_URL, the read-only assembly feed
+  // (order reference, item, variant, quantity, status, assembly steps). Until then the app shows practice orders.
+}

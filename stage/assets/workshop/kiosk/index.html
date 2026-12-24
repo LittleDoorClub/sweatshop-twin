@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SWEATSHOP · HDMI order board</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./kiosk.css">
+  <script type="module" src="./kiosk.mjs"></script>
+</head>
+<body>
+  <main class="board">
+    <header class="top">
+      <div class="brandline"><span class="mark" aria-hidden="true">S</span><div><strong>SWEATSHOP</strong><span>PC HDMI kiosk</span></div></div>
+      <div class="top-right"><span class="sample">Sample orders</span><time id="clock"></time></div>
+    </header>
+    <section aria-labelledby="queue-heading">
+      <div class="queue-header">
+        <div><h1 id="queue-heading">Shop order board</h1><p id="order-freshness">Opening sample queue…</p></div>
+        <button type="button" id="fullscreen">Full screen</button>
+      </div>
+      <div class="order-labels" aria-hidden="true"><span>Order</span><span>Qty</span><span>Packing status</span></div>
+      <ul class="orders" id="orders" aria-label="Sample orders"></ul>
+    </section>
+    <section class="replay" aria-labelledby="replay-heading">
+      <div class="replay-head"><h2 id="replay-heading">Printer replays</h2><p id="replay-freshness"></p></div>
+      <ul class="lanes" id="lanes"></ul>
+      <p class="roster">No replay loaded for Hawk, Werewolf, Vampire or Godzilla-2.</p>
+    </section>
+    <p id="notice" role="status" class="notice"></p>
+  </main>
+</body>
+</html>

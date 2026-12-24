@@ -1,0 +1,51 @@
+{
+  "points": 30772,
+  "layers": 70,
+  "plate": 1,
+  "dimensionsMm": [
+    256,
+    256,
+    256
+  ],
+  "material": [
+    "PETG"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.6,
+  "colors": [
+    "#1E1E1E"
+  ],
+  "moveSeconds": 1270.024,
+  "depositionSegments": 24172,
+  "depositionBoundsMm": [
+    [
+      96.795,
+      159.213
+    ],
+    [
+      96.788,
+      159.214
+    ],
+    [
+      0.4,
+      22.48
+    ]
+  ],
+  "extrusionMm": 5951.753,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "sourceName": "BASE_MINI_VAMPIRE_A1_06_EXT_PETG.gcode.3mf",
+  "sourceSHA256": "105587e1f1e0858598ae88820a6f4c4b268a14e1f80a3e70efa49fa75eeb34f0",
+  "dataSHA256": "6424955f2a66fa58e8818033786672e7811124bf437e80772ed43d380406d85e",
+  "format": "sweatshop-replay-f32-v1",
+  "estimatedTimeSeconds": 1881,
+  "estimatedMaterialGrams": 17.81,
+  "slicer": "OrcaSlicer 2.5.0 on 2026-11-20 at 21:13:33",
+  "physicalTested": false,
+  "printer": "vampire",
+  "name": "Mini lamp base ×1 · A1 PETG",
+  "simplified": {
+    "fromPoints": 42098,
+    "toleranceMm": 0.04,
+    "method": "Ramer-Douglas-Peucker inside each extrusion run; kept points keep their own time and filament"
+  }
+}

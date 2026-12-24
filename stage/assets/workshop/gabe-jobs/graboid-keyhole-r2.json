@@ -1,0 +1,51 @@
+{
+  "points": 20675,
+  "layers": 5,
+  "plate": 1,
+  "dimensionsMm": [
+    256,
+    256,
+    256
+  ],
+  "material": [
+    "PLA"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.6,
+  "colors": [
+    "#26A69A"
+  ],
+  "moveSeconds": 1409.743,
+  "depositionSegments": 16516,
+  "depositionBoundsMm": [
+    [
+      56.97,
+      199.028
+    ],
+    [
+      57.032,
+      198.951
+    ],
+    [
+      0.3,
+      1.5
+    ]
+  ],
+  "extrusionMm": 9131.447,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "sourceName": "GB-KeyholeBacking-x1-Hawk-OrcinusExport.gcode",
+  "sourceSHA256": "a5ee26c1601bbbed09e88e53351704c5430939fa94b5f98ee12a49b264eebd41",
+  "dataSHA256": "321245efcb04235b487d9578a3a3b409ca0474e97ed34f6910e3b5cb89931f1e",
+  "format": "sweatshop-replay-f32-v1",
+  "estimatedTimeSeconds": 2028,
+  "estimatedMaterialGrams": 27.31,
+  "slicer": "OrcaSlicer 2.4.2 on 2026-12-18 at 20:41:30",
+  "physicalTested": false,
+  "name": "Graboid Backing Keyhole R2 · A1 PLA",
+  "profile": "GABS A1 06 PROVEN · 0.6 mm nozzle · 0.30 mm layers · PLA · Gyroid 5%",
+  "sourceDriveId": "1Zi6wMDJ7okQlEUjfOd1X9RtotnkwVn92",
+  "modelName": "Graboid Backing Keyhole - R2.stl",
+  "modelDriveId": "1qHPpTgLAJQbcUzptz3SssejF0gXIrIjk",
+  "printer": "hawk",
+  "edition": "gabe"
+}

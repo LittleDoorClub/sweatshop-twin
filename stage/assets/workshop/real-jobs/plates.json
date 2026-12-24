@@ -1,0 +1,240 @@
+{
+ "godzilla-2": [
+  {
+   "key": "g2-ribless-spine-lamp",
+   "folder": "real-jobs",
+   "title": "Ribless spine lamp halves",
+   "count": 2,
+   "material": "PLA",
+   "seconds": 36496,
+   "grams": 911.55,
+   "file": "RIBLESS SPINE LAMP A.gcode",
+   "status": "CONFIRMED FILE",
+   "profileNote": "Gabe's file · RIBLESS SPINE LAMP A.gcode · confirmed file",
+   "dataSHA256": "4770fbaf6d05b5d0f1dfa3b7790f8a85afe9a146be671bfc523a53660e81aa46"
+  },
+  {
+   "key": "g2-house-lamp-bases",
+   "folder": "real-jobs",
+   "title": "House lamp bases",
+   "count": 9,
+   "material": "PLA",
+   "seconds": 48527,
+   "grams": 557.74,
+   "file": "house lamp bases buk.gcode",
+   "status": "CONFIRMED FILE",
+   "profileNote": "Gabe's file · house lamp bases buk.gcode · confirmed file",
+   "dataSHA256": "9b916b97a1ec890ff84741310598c5f063d953e8f8dd72757115b894111d9751"
+  },
+  {
+   "key": "godzilla2",
+   "folder": "jobs",
+   "title": "Graboid backings (Vampire Girl, 1.8 mm)",
+   "count": 20,
+   "material": "PETG",
+   "seconds": 19602,
+   "grams": 642.9,
+   "file": "Graboid Backing - Vampire Girl Cozy AF - 1.8 mm.Godzilla-2-1.0N-2H.PETG.x20.gcode.3mf",
+   "status": "OLDER FILE",
+   "profileNote": "Gabe's file · Graboid Backing - Vampire Girl Cozy AF - 1.8 mm.Godzilla-2-1.0N-2H.PETG.x20.gcode.3mf · older file",
+   "dataSHA256": "436e3b48207bfd17eeead02e1beee29e910206e4897c3fd78a9180803c0668fc"
+  }
+ ],
+ "titan-1": [
+  {
+   "key": "t1-pyramid-backings-x5",
+   "folder": "real-jobs",
+   "title": "Pyramid Head backings",
+   "count": 5,
+   "material": "PLA",
+   "seconds": 9584,
+   "grams": 179.21,
+   "file": "BACKING_V13_TITAN1_A2L08_PLA_X5_THUMB.gcode.3mf",
+   "status": "FILE NAMED FOR THIS PRINTER",
+   "profileNote": "Gabe's file · BACKING_V13_TITAN1_A2L08_PLA_X5_THUMB.gcode.3mf · file named for this printer",
+   "dataSHA256": "bae54d3084032248134d27bb0a21fbd5d0ca9fe2485a2cd6c3540abf4ed303d9"
+  },
+  {
+   "key": "t1-lamp-top-poles-x12",
+   "folder": "real-jobs",
+   "title": "Lamp top poles",
+   "count": 12,
+   "material": "PLA",
+   "seconds": 57170,
+   "grams": 734.05,
+   "file": "Stand-up lamp top poles bulk.gcode",
+   "status": "FILE CONFIRMED, PRINTER UNCLEAR",
+   "profileNote": "Gabe's file · Stand-up lamp top poles bulk.gcode · file confirmed, printer unclear",
+   "dataSHA256": "1273bfe065732e9083dfe814b8725b84f28d5ffc790d12be2d3ffb61866ad824"
+  }
+ ],
+ "titan-2": [
+  {
+   "key": "t2-graboid-frames-x4",
+   "folder": "real-jobs",
+   "title": "Graboid keyhole frames",
+   "count": 4,
+   "material": "PLA",
+   "seconds": 19448,
+   "grams": 241.94,
+   "file": "Graboid frames keyhole A2L.0.8.PLA.3mf",
+   "status": "CONFIRMED (VERIFIED EXAMPLE)",
+   "profileNote": "Gabe's file · Graboid frames keyhole A2L.0.8.PLA.3mf · confirmed (verified example)",
+   "dataSHA256": "de4b440965617ae0a10dfbbeba571067adae6db528754b369d87a2ba81498150"
+  },
+  {
+   "key": "a2l",
+   "folder": "jobs",
+   "title": "Graboid frames",
+   "count": 2,
+   "material": "PLA",
+   "seconds": 10835,
+   "grams": 106.65,
+   "file": "Graboid_Frame.A2L-0.8N-1H.PLA-2C.x2.gcode.3mf",
+   "status": "IN THIS PRINTER'S HISTORY",
+   "profileNote": "Gabe's file · Graboid_Frame.A2L-0.8N-1H.PLA-2C.x2.gcode.3mf · in this printer's history",
+   "dataSHA256": "e7581d17a9f285d74bc97ccd5016b7a0aa6b4aac16d4b672085ce11a19dbfd58"
+  },
+  {
+   "key": "t2-graboid-magnets-x20",
+   "folder": "real-jobs",
+   "title": "Graboid magnets",
+   "count": 20,
+   "material": "PETG",
+   "seconds": 49222,
+   "grams": 625.54,
+   "file": "Graboid Magnets x20 · Titan-2 · 0.8 · PETG.orca.3mf",
+   "status": "FILE NAMED FOR THIS PRINTER, UNVERIFIED",
+   "profileNote": "Gabe's file · Graboid Magnets x20 · Titan-2 · 0.8 · PETG.orca.3mf · file named for this printer, unverified",
+   "dataSHA256": "565ff24fd1d125502dd3f7eea7d62f01c43d34cd68e03687b4f1296fd1aa97fe"
+  }
+ ],
+ "bones": [
+  {
+   "key": "bones-hippo-heads-x4",
+   "folder": "real-jobs",
+   "title": "Hippo heads",
+   "count": 4,
+   "material": "PLA",
+   "seconds": 27431,
+   "grams": 261.48,
+   "file": "Hippo Heads x4 · Bones · 0.6 · PLA #A4AAAC",
+   "status": "IN THIS PRINTER'S HISTORY",
+   "profileNote": "Gabe's file · Hippo Heads x4 · Bones · 0.6 · PLA #A4AAAC · in this printer's history",
+   "dataSHA256": "656ee0d1c4e8babc7cceb7c7f12ab1b7420c4c910655bbb404a1483939386fe7"
+  }
+ ],
+ "hawk": [
+  {
+   "key": "hawk-graboid-slug-gift",
+   "folder": "real-jobs",
+   "title": "Graboid slug gift",
+   "count": 1,
+   "material": "PLA",
+   "seconds": 2070,
+   "grams": 5.62,
+   "file": "Graboid-Slug-Gift-2in-Solid.Hawk-0.6N-1H.PLA.gcode.3mf",
+   "status": "CONFIRMED",
+   "profileNote": "Gabe's file · Graboid-Slug-Gift-2in-Solid.Hawk-0.6N-1H.PLA.gcode.3mf · confirmed",
+   "dataSHA256": "1403b28a1f89e7fd8e66d53735707fd0407936aba3a0da6470c050b6b50b0976"
+  },
+  {
+   "key": "graboid-keyhole-r2",
+   "folder": "gabe-jobs",
+   "title": "Graboid keyhole backing",
+   "count": 1,
+   "material": "PLA",
+   "seconds": 2028,
+   "grams": 27.31,
+   "file": "GB-KeyholeBacking-x1-Hawk-OrcinusExport.gcode",
+   "status": "FILE NAMED FOR THIS PRINTER, UNVERIFIED",
+   "profileNote": "Gabe's file · GB-KeyholeBacking-x1-Hawk-OrcinusExport.gcode · file named for this printer, unverified",
+   "dataSHA256": "321245efcb04235b487d9578a3a3b409ca0474e97ed34f6910e3b5cb89931f1e",
+   "gabeOnly": true
+  }
+ ],
+ "werewolf": [
+  {
+   "key": "werewolf-graboid-frame-x1",
+   "folder": "real-jobs",
+   "title": "Graboid frame",
+   "count": 1,
+   "material": "PLA",
+   "seconds": 8330,
+   "grams": 50.74,
+   "file": "Graboid Frame x1 · Werewolf · 0.6 · PLA brown",
+   "status": "IN THIS PRINTER'S HISTORY",
+   "profileNote": "Gabe's file · Graboid Frame x1 · Werewolf · 0.6 · PLA brown · in this printer's history",
+   "dataSHA256": "9e16ba06b722549162b314fe2d1eb2cf11aad549683c795d60a3b57f8e8c7541"
+  },
+  {
+   "key": "werewolf-vampire-backing",
+   "folder": "real-jobs",
+   "title": "Vampire backing",
+   "count": 1,
+   "material": "PLA",
+   "seconds": 3459,
+   "grams": 39.39,
+   "file": "Vampire Backing.Werewolf-0.6N-1H.PLA.gcode.3mf",
+   "status": "FILE NAMED FOR THIS PRINTER, UNVERIFIED",
+   "profileNote": "Gabe's file · Vampire Backing.Werewolf-0.6N-1H.PLA.gcode.3mf · file named for this printer, unverified",
+   "dataSHA256": "4f406e080dbbd73b4369123749b2396a973402b1769e2cbb26bbb82c388f5f38"
+  },
+  {
+   "key": "graboid-keyhole-r2",
+   "folder": "gabe-jobs",
+   "title": "Graboid keyhole backing (sliced for Hawk)",
+   "count": 1,
+   "material": "PLA",
+   "seconds": 2028,
+   "grams": 27.31,
+   "file": "GB-KeyholeBacking-x1-Hawk-OrcinusExport.gcode",
+   "status": "SLICED FOR HAWK",
+   "profileNote": "Gabe's file · GB-KeyholeBacking-x1-Hawk-OrcinusExport.gcode · sliced for hawk",
+   "dataSHA256": "321245efcb04235b487d9578a3a3b409ca0474e97ed34f6910e3b5cb89931f1e",
+   "gabeOnly": true
+  }
+ ],
+ "vampire": [
+  {
+   "key": "vampire-lamp-mini-base",
+   "folder": "real-jobs",
+   "title": "Mini lamp base",
+   "count": 1,
+   "material": "PETG",
+   "seconds": 1881,
+   "grams": 17.81,
+   "file": "BASE_MINI_VAMPIRE_A1_06_EXT_PETG.gcode.3mf",
+   "status": "CONFIRMED",
+   "profileNote": "Gabe's file · BASE_MINI_VAMPIRE_A1_06_EXT_PETG.gcode.3mf · confirmed",
+   "dataSHA256": "6424955f2a66fa58e8818033786672e7811124bf437e80772ed43d380406d85e"
+  },
+  {
+   "key": "vampire-lampshade-holders-x9",
+   "folder": "real-jobs",
+   "title": "Lampshade holders",
+   "count": 9,
+   "material": "PETG",
+   "seconds": 10635,
+   "grams": 93.83,
+   "file": "Lampshade holders. Pet G, A1 0.6.gcode",
+   "status": "FILE FOUND, PRINTER UNCLEAR",
+   "profileNote": "Gabe's file · Lampshade holders. Pet G, A1 0.6.gcode · file found, printer unclear",
+   "dataSHA256": "2ed83d27c12198188fb07d9e1e023d5a7137e8a90bca18991f4954adfaaf7921"
+  },
+  {
+   "key": "graboid-keyhole-r2",
+   "folder": "gabe-jobs",
+   "title": "Graboid keyhole backing (sliced for Hawk)",
+   "count": 1,
+   "material": "PLA",
+   "seconds": 2028,
+   "grams": 27.31,
+   "file": "GB-KeyholeBacking-x1-Hawk-OrcinusExport.gcode",
+   "status": "SLICED FOR HAWK",
+   "profileNote": "Gabe's file · GB-KeyholeBacking-x1-Hawk-OrcinusExport.gcode · sliced for hawk",
+   "dataSHA256": "321245efcb04235b487d9578a3a3b409ca0474e97ed34f6910e3b5cb89931f1e",
+   "gabeOnly": true
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+/* SWEATSHOP Build 19: live orders list (orders-live.mjs). Phone first: clean at 360 px wide. Colors from workflow.css.
+   Compact layout, 21 Dec 2026 (Claude orders-labels). Anthony, 21 Dec 2026 (relayed by orchestrator 3, summary): no wasted
+   rows; "Orders" small with its status on one line; Assemble, Practice pack and Refresh in ONE row; the list fills the
+   screen and scrolls as one list. His standing rules (20 Dec 2026): fit by shrinking before scrolling, nothing under 12 px.
+   Picked layout, 21 Dec 2026 (Claude orders-labels). Anthony's pick from the A-F mockups (relayed by orchestrator 4):
+   "E1 (but make search box longer), A1 under that, then C2": search + icon buttons, then the status line, then the list
+   grouped Late / Due today / Coming up in compact rows that open in place. */
+.lo{display:flex;flex-direction:column;gap:5px;min-width:0;min-height:0;color:#f1f5ef}
+
+/* A1, under the top row: "Orders" + status, about half a button row tall. */
+.lo-head{display:flex;align-items:baseline;gap:7px;min-width:0;padding:0 2px;line-height:1.25}
+.lo-head strong{flex:none;font-size:13px;font-weight:850;letter-spacing:.02em;color:#f1f5ef}
+.lo-sub{flex:1 1 auto;min-width:0;font-size:12px;color:#bed2c3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lo-sub[data-tone=warn]{color:#f1d98a;font-weight:700}
+.lo-sub[data-tone=quiet]{color:#bed2c3}
+.lo-sub .lo-lead{font-weight:850;color:#f6dc8c}
+.lo-sub .lo-n b{font-weight:850;color:#f1f5ef;font-variant-numeric:tabular-nums}
+.lo-sub .lo-n[data-flag=hot] b{color:#f1d98a}
+.lo-sub .lo-n[data-flag=bad] b{color:#f2a39a}
+
+/* E1, the top row: the search box takes all the room the buttons leave; the buttons are icon over one short word. */
+.lo-tools{display:flex;gap:4px;min-width:0;align-items:stretch}
+.lo-toolslot{display:contents}
+.lo-search{flex:1 1 auto;min-width:0;height:44px;display:flex;align-items:center;gap:5px;padding:0 4px 0 9px;margin:0;
+  background:#202d25;border:1px solid #4b6655;border-radius:11px;color:#bed2c3;cursor:text}
+.lo-search:focus-within{border-color:#d0e6b7;box-shadow:0 0 0 2px #d0e6b740}
+.lo-search>.lo-ico{flex:none;width:16px;height:16px}
+.lo .lo-q{flex:1 1 auto;min-width:0;width:100%;height:100%;margin:0;padding:0;border:0;outline:0;background:none;
+  color:#f1f5ef;font:inherit;font-size:16px;font-weight:650;-webkit-appearance:none;appearance:none}
+.lo .lo-q::placeholder{color:#9fb3a5;opacity:1}
+.lo .lo-q::-webkit-search-cancel-button,.lo .lo-q::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.lo .lo-search .lo-qclear{flex:none;width:34px;height:34px;min-height:0;margin:0;padding:0;display:grid;place-items:center;
+  background:#33473a;color:#f1f5ef;border:0;border-radius:9px;cursor:pointer}
+.lo .lo-search .lo-qclear[hidden]{display:none}
+.lo .lo-search .lo-qclear .lo-ico{width:16px;height:16px}
+.lo .lo-tools>:is(button,a),.lo .lo-tools .lo-toolslot>:is(button,a){flex:none;min-width:0;width:auto;height:44px;min-height:44px;
+  margin:0;padding:3px 3px 2px;gap:2px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  white-space:nowrap;overflow:hidden;font-size:12px;font-weight:800;line-height:1.05;letter-spacing:-.02em;border-radius:10px;
+  text-decoration:none;cursor:pointer}
+.lo .lo-tools :is(button,a) svg{width:17px;height:17px;flex:none}
+.lo .lo-ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lo .lo-tools .lo-refresh{background:#29382e;color:#f1f5ef;border:1px solid #45605180}
+.lo .lo-tools .lo-refresh:disabled{opacity:.55;cursor:wait}
+.lo .lo-tools .lo-signin{background:#d0e6b7;color:#17251b;border:1px solid #d0e6b7}
+.lo .lo-tools .lo-signin[hidden]{display:none}
+.lo .lo-tools .mobile-secondary[aria-expanded=true]{background:#3a5443;border-color:#9fbd91}
+.lo[data-state=signin] .lo-refresh,.lo[data-state=none] .lo-refresh{display:none}
+/* Phones under 375 px wide: Refresh shows its arrow only (still 44 px to tap; the word stays for screen readers), so
+   the search box keeps about half the row (Anthony: "make search box longer"). */
+@media (max-width:374px){
+  .lo .lo-tools .lo-refresh{width:44px}
+  .lo .lo-tools .lo-refresh span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+
+/* The rest: ONE scroll with any note, the live orders, then the practice orders. */
+.lo-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;gap:6px;padding-bottom:4px}
+.lo-status:empty,.lo-list:empty,.lo-extra:empty{display:none}
+.lo-list{display:flex;flex-direction:column;gap:8px}
+
+/* C2: groups Late / Due today / Coming up. The group name stays at the top while its rows scroll by. */
+.lo-group{display:flex;flex-direction:column;gap:5px;margin:0}
+.lo-group[hidden],.lo-row[hidden],.lo-shipped[hidden],.lo-extra .order-line[hidden],.lo-nomatch[hidden]{display:none}
+.lo-gh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;
+  padding:3px 3px 2px;background:#17251b;font-size:12px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;line-height:1.3}
+.lo-group[data-group=late] .lo-gh{color:#f2a39a}
+.lo-group[data-group=today] .lo-gh{color:#f1d98a}
+.lo-group[data-group=coming] .lo-gh{color:#bed2c3}
+.lo-gn{font-weight:800;letter-spacing:0;text-transform:none;color:#bed2c3;font-variant-numeric:tabular-nums}
+
+/* One compact row per order: photo + count, item, "#number · store · city", Buy label or a tag. */
+.lo-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;padding:5px 7px 5px 5px;
+  background:#fff;color:#111c17;border:1px solid #d7e0dc;border-radius:11px;min-width:0}
+.lo-row[data-when=late]{border-color:#eab0b0}
+.lo-row[data-when=today]{border-color:#e7cf86}
+.lo .lo-rmain{display:flex;align-items:center;gap:9px;min-width:0;width:100%;min-height:50px;margin:0;padding:0;
+  background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:8px}
+.lo-thumb{position:relative;flex:none;width:48px;height:48px;border-radius:8px;overflow:visible}
+.lo-thumb .lo-photo{width:48px;height:48px;border-radius:8px;border:1px solid #d9e2de}
+.lo-qty{position:absolute;right:-3px;bottom:-3px;min-width:19px;height:19px;padding:0 4px;display:grid;place-items:center;
+  border-radius:7px;background:#fff;color:#111c17;border:1px solid #c9d4cf;font-size:12px;font-weight:850;line-height:1;
+  font-variant-numeric:tabular-nums}
+.lo-qty[data-multi="1"]{background:#f6c445;border-color:#d39b12;color:#2b2105}
+.lo-rtext{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lo-rtitle{font-size:14.5px;font-weight:800;line-height:1.2;color:#111c17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lo-rtitle small{font-size:12px;font-weight:700;color:#52665d}
+.lo-rline{font-size:12.5px;font-weight:600;line-height:1.25;color:#52665d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lo-rline b{font-weight:800;color:#1d4e3e}
+.lo .lo-row .lo-buy{flex:none;width:auto;min-height:40px;margin:0;padding:0 11px;background:#1f5a40;color:#fff;
+  border:1px solid #1f5a40;border-radius:10px;font-size:13px;font-weight:850;white-space:nowrap;cursor:pointer}
+.lo-pill{justify-self:end;padding:4px 8px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap}
+.lo-pill[data-k=bought]{background:#dde9f8;color:#1d4a8c}
+.lo-pill[data-k=tiktok]{background:#ece5fb;color:#4c2a91}
+.lo-pill[data-k=none]{background:#ffeccf;color:#93400a}
+.lo-pill[data-k=closed]{background:#e6eee8;color:#2c4a39}
+/* A tapped row opens its full card in place (variant, How to put this together, status, ship-to, tracking). */
+.lo-row[data-open]{border-color:#8fb59e;box-shadow:0 0 0 2px #d0e6b766}
+.lo-detail{grid-column:1/-1;margin-top:6px;padding-top:6px;border-top:1px solid #e1e8e4;min-width:0}
+.lo-detail[hidden]{display:none}
+.lo-detail .oc-card{border:0;padding:0;background:none;box-shadow:none;gap:6px}
+.lo-detail .oc-head,.lo-detail .oc-single .oc-thumb,.lo-detail .oc-single-info>strong{display:none}
+.lo-detail .lb-buy{display:none}
+.lo-shipped .lo-group{margin-top:6px}
+.lo-extra{display:flex;flex-direction:column;gap:6px}
+.lo-extra .mobile-orders{max-height:none;overflow:visible}
+.lo-note{margin:0;padding:0 3px;font-size:12px;color:#d9caa0}
+.lo-empty{margin:0;padding:10px;font-size:14px;color:#c9d8cd}
+
+/* Readable cards: nothing under 12 px inside the Orders list. */
+.lo .oc-id span,.lo .oc-pill,.lo .oc-cap,.lo .oc-more-text small,.lo .oc-card .guide-entry,.lo .oc-tile .oc-guide-mini{font-size:12px}
+.lo .oc-qty{font-size:12px;min-width:20px;height:19px}
+.lo .mobile-order small{font-size:12px}
+.lo .guide-side{font-size:12px;line-height:1.1}
+.lo .mobile-orders .order-quantity span{font-size:12px}
+.lo .mobile-orders .order-quantity[data-quantity="1"]::after{font-size:12px}
+
+/* The Orders list screen: the dock fills its space and only the list scrolls. */
+#dock:has(> #liveOrdersSlot){overflow:hidden;padding-top:6px}
+#liveOrdersSlot{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+#liveOrdersSlot>.lo{flex:1 1 auto}
+/* Phones: the list gets the whole screen between the header and the bottom tabs, as the camera page does
+   (Anthony, 19 Dec 2026: "That should take up the whole screen."). The 3D shop stays one tap away on Workshop. */
+@media (max-width:829px){
+  #workshop.mobile-flow[data-screen=orders]:has(#liveOrdersSlot){grid-template-rows:auto minmax(0,1fr) auto auto}
+  #workshop.mobile-flow[data-screen=orders]:has(#liveOrdersSlot) #viewport{grid-row:2;grid-column:1;visibility:hidden;pointer-events:none}
+  #workshop.mobile-flow[data-screen=orders]:has(#liveOrdersSlot) #dock{grid-row:2;grid-column:1;max-height:none;min-height:0;position:relative;z-index:4}
+}
+
+/* Kept for orderRow (its "How to put this together" buttons go on each card). */
+.lo-order{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:9px;align-items:center;padding:7px 8px;
+  background:#26392c;border:1px solid #45605180;border-radius:10px;min-height:74px}
+.lo-photo{width:60px;height:60px;border-radius:8px;overflow:hidden;background:#efece4;display:grid;place-items:center;flex:none}
+.lo-photo img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
+.lo-photo.lo-photo-sm{width:30px;height:30px;border-radius:6px}
+.lo-nophoto{background:#33473a}
+.lo-nophoto svg{width:56%;height:56%;fill:none;stroke:#bed2c3;stroke-width:1.6;stroke-linejoin:round}

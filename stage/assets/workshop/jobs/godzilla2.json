@@ -1,0 +1,42 @@
+{
+  "points": 95312,
+  "layers": 3,
+  "plate": 1,
+  "dimensionsMm": [
+    810.0,
+    805.0,
+    1000.0
+  ],
+  "material": [
+    "PETG"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 1.0,
+  "colors": [
+    "#F2754E"
+  ],
+  "moveSeconds": 19602.074,
+  "depositionSegments": 56810,
+  "depositionBoundsMm": [
+    [
+      19.18,
+      380.82
+    ],
+    [
+      20.43,
+      784.57
+    ],
+    [
+      0.6,
+      1.8
+    ]
+  ],
+  "extrusionMm": 105234.556,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "name": "Graboid Backing \u00b7 Giga PETG \u00b7 recorded nozzle only",
+  "sourceName": "Graboid Backing - Vampire Girl Cozy AF - 1.8 mm.Godzilla-2-1.0N-2H.PETG.x20.gcode.3mf",
+  "sourceDriveId": "1_AA42NG_2ZSU3HkVxfA4E0B-IGpVjUhw",
+  "sourceSHA256": "2c9c50bfb42fdced2efb0044f92e9deb36643907dd1fee27fbed99eaf93b43c6",
+  "dataSHA256": "436e3b48207bfd17eeead02e1beee29e910206e4897c3fd78a9180803c0668fc",
+  "format": "sweatshop-replay-f32-v1"
+}

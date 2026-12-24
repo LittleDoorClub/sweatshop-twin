@@ -1,0 +1,32 @@
+SWEATSHOP Build 15 · Orca resource provenance
+OrcaSlicer upstream version v2.5.4, commit 74449c731fb5ebcbb13dd950aa2016feef83a76c.
+Upstream license: https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/LICENSE.txt
+Upstream credits: https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/README.md#license
+Paths below are relative to the workshop root.
+SHA-256  |  Local path  |  Source
+
+57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6  |  orca-assets/ORCA-LICENSE.txt  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/LICENSE.txt
+40c454caa70ef2d7a9a60139ae249f74386f6c1033961193cb3323f0b5ff3306  |  orca-assets/OrcaSlicer.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/OrcaSlicer.svg
+ac3fa6d2f827819cc571826d91c7d22eba5709a7865e020087427ab0c66b7472  |  orca-assets/camera_setting.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/camera_setting.svg
+844c642720e957969c6ac3fd9b355a209b028e95f5d86e6bc1592db749b7c6e5  |  orca-assets/camera_switch.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/camera_switch.svg
+37d74601c409a37b64331fd3b218124bf45d814795fcbc8ec38c77d5e9464892  |  orca-assets/monitor_arrow.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_arrow.svg
+36745214183e1c79bc003b896dbf0eda11c0d485c01318bbb7913f74830a45fd  |  orca-assets/monitor_axis_home.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_axis_home.svg
+48972e4a76eaccfa5bf17bcae28caba0720f195dfce244b9cd74340821250300  |  orca-assets/monitor_bed_down.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_bed_down.svg
+c9e9f8fcac31e937f101b2e4e041a20c81e79a521cfa1a7ed97d5babbc137e4a  |  orca-assets/monitor_bed_temp.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_bed_temp.svg
+73971f91836d97958c5d505b5472754fc2b34e35cd971a0c8756b14e7bc5c400  |  orca-assets/monitor_bed_up.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_bed_up.svg
+18e8f6e10321b236b86c5f12e8587bf1c5feea167705a6bf8173b3ee014e86b4  |  orca-assets/monitor_extruder_down.png  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_extruder_down.png
+27aae3ff7b527a66e1881ee591706768a610f8eec166d157730002b9000620e6  |  orca-assets/monitor_extruder_up.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_extruder_up.svg
+98f920f2c18dd245be707c6c6061424da3bed2c79e186021339a182d805b862d  |  orca-assets/monitor_fan_off.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_fan_off.svg
+9dd272e7064e6c0825f29b4c35e10e3953d90a9542563095e549f02f15244361  |  orca-assets/monitor_fan_on.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_fan_on.svg
+910ced9fc3856e3370d4fd0a972c9e38db5976f27fc33c9ba171dc7c08a6f490  |  orca-assets/monitor_lamp_off.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_lamp_off.svg
+cbe6c28103c032b5e79b502699970dad86d85dca0beb5e2d935e7e2ca91547b3  |  orca-assets/monitor_lamp_on.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_lamp_on.svg
+94299c42f72cea2b8693af06b3e08a5dd30f4dc6f97cb7a0988677059927fc45  |  orca-assets/monitor_nozzle_temp.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_nozzle_temp.svg
+710114222aef6a7a102cd5547d16c3b6510727ed852966900e50b26fd250b483  |  orca-assets/monitor_play.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_play.svg
+ccd02106056313b10720ac21559ecd04449fc310adf869f05fe081ce725c9458  |  orca-assets/monitor_printer.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_printer.svg
+fd11db664ac99d3223d2e2d9ee06025c4746eb79b9982730cbce89542836799c  |  orca-assets/monitor_signal_strong.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_signal_strong.svg
+841accfa41b80e8a693a113801f38cda4647bd2e8676932a8c374ac8cbe3e630  |  orca-assets/monitor_speed.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/monitor_speed.svg
+1db945ffde755b9055290fea1541fadb47843b6e79e4502adae5f0a9fdaf6075  |  orca-assets/print_control_partskip.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/print_control_partskip.svg
+a075bbc74c57db069c73da2d48473d02abcfab13fd08b227a3db98ccbbab641f  |  orca-assets/print_control_pause.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/print_control_pause.svg
+9538cd0f61779e1820cab746bfc275a89507d76219f407a3d9adfa4ac0531c4c  |  orca-assets/print_control_resume.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/print_control_resume.svg
+f0d72291019634d21e9733917d089a4340f84c3f732bd3a250dac63aa7d316d2  |  orca-assets/print_control_stop.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/print_control_stop.svg
+cbb38b5e20741e771119164e09d9102dc42e3c0f49605a73c635eefe5596edb8  |  orca-assets/tab_monitor_active.svg  |  https://github.com/OrcaSlicer/OrcaSlicer/blob/74449c731fb5ebcbb13dd950aa2016feef83a76c/resources/images/tab_monitor_active.svg

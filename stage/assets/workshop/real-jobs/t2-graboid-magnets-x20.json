@@ -1,0 +1,51 @@
+{
+  "points": 1121236,
+  "layers": 395,
+  "plate": 1,
+  "dimensionsMm": [
+    330,
+    320,
+    325
+  ],
+  "material": [
+    "PETG"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.8,
+  "colors": [
+    "#1E1E1E"
+  ],
+  "moveSeconds": 31070.457,
+  "depositionSegments": 661272,
+  "depositionBoundsMm": [
+    [
+      3.653,
+      326.392
+    ],
+    [
+      24.172,
+      295.826
+    ],
+    [
+      0.24,
+      94.8
+    ]
+  ],
+  "extrusionMm": 209730.961,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "sourceName": "Graboid Magnets x20 · Titan-2 · 0.8 · PETG.orca.3mf",
+  "sourceSHA256": "2889da95c847587e537e8737b87d81260e88c1c827c5d5f438aa484849c34549",
+  "dataSHA256": "565ff24fd1d125502dd3f7eea7d62f01c43d34cd68e03687b4f1296fd1aa97fe",
+  "format": "sweatshop-replay-f32-v1",
+  "estimatedTimeSeconds": 49222,
+  "estimatedMaterialGrams": 625.54,
+  "slicer": "OrcaSlicer 2.5.0 on 2026-12-17 at 02:17:00",
+  "physicalTested": false,
+  "printer": "titan-2",
+  "name": "Graboid magnets ×20 · A2L PETG",
+  "simplified": {
+    "fromPoints": 4505553,
+    "toleranceMm": 0.671,
+    "method": "Ramer-Douglas-Peucker inside each extrusion run; kept points keep their own time and filament"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "points": 678317,
+  "layers": 26,
+  "plate": 1,
+  "dimensionsMm": [
+    330.0,
+    320.0,
+    325.0
+  ],
+  "material": [
+    "PLA",
+    "PLA"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.8,
+  "colors": [
+    "#000000",
+    "#AB5900"
+  ],
+  "moveSeconds": 7194.326,
+  "depositionSegments": 429771,
+  "depositionBoundsMm": [
+    [
+      38.368,
+      291.633
+    ],
+    [
+      2.527,
+      317.479
+    ],
+    [
+      0.4,
+      10.4
+    ]
+  ],
+  "extrusionMm": 35737.826,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "name": "Graboid Frame \u00d72 \u00b7 A2L PLA",
+  "sourceName": "Graboid_Frame.A2L-0.8N-1H.PLA-2C.x2.gcode.3mf",
+  "sourceDriveId": "1KHPva8yNSfr04sa618pEHmet7cGpnjF8",
+  "sourceSHA256": "3887f78253f0dc65e23e109c4348a22df1cc9d72ea5e242b44675f7350ad41fa",
+  "dataSHA256": "e7581d17a9f285d74bc97ccd5016b7a0aa6b4aac16d4b672085ce11a19dbfd58",
+  "format": "sweatshop-replay-f32-v1"
+}

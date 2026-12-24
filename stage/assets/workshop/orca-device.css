@@ -1,0 +1,514 @@
+#workshop.mobile-flow.orca-device[data-screen="titan"] {
+  --orca-title: #262e30;
+  --orca-tabs: #3b4446;
+  --orca-bg: #eee;
+  --orca-strip: #f8f8f8;
+  --orca-white: #fff;
+  --orca-text: #303a3c;
+  --orca-muted: #6b6b6b;
+  --orca-border: #cecece;
+  --orca-teal: #009688;
+  --orca-selected: #badedc;
+  color-scheme: light;
+  color: var(--orca-text);
+  background: var(--orca-bg);
+  font: 14px system-ui, sans-serif;
+  grid-template-columns: clamp(155px, 13.1vw, 220px) minmax(0, 1.32fr) minmax(320px, 1fr);
+  grid-template-rows: 38px 36px 36px auto 34px auto minmax(12px, 1fr) 52px;
+  gap: 0 9px;
+  overflow: auto;
+}
+.orca-device button, #orcaOptions button {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+}
+.orca-device button:focus-visible, .orca-device a:focus-visible, .orca-device input:focus-visible,
+#orcaOptions :is(button, input):focus-visible {
+  outline: 2px solid #007c72;
+  outline-offset: -2px;
+}
+.orca-device button:hover:not(:disabled), .orca-device button[aria-pressed=true] {
+  background: #d8efed;
+  color: #163f3e;
+}
+.orca-device button:disabled {opacity: .52; cursor: default}
+.orca-icon {flex: none; width: 21px; height: 21px; object-fit: contain}
+#workshop.mobile-flow.orca-device[data-screen="titan"] .header {grid-area: 1 / 1 / 2 / -1; height: 38px; background: var(--orca-title); color: #fff; padding: 0 12px}
+.orca-device .header .identity {display: none}
+#orcaWindowTitle:not([hidden]) {display: flex; align-items: center; gap: 8px; font-size: 13px; white-space: nowrap}
+#orcaWindowTitle img {width: 23px; height: 23px}
+#orcaWindowTitle small {color: #c9d0d0; font-size: 10px}
+#orcaWindowTitle .orca-build {margin-inline-start: 6px; font-size: 9px; letter-spacing: .035em}
+#orcaWindowTitle strong {color: #cbe7e3; margin-left: 14px; font-size: 12px}
+.orca-device .header #titanMode:not([hidden]) {padding: 0; gap: 0; border-color: #566365; border-radius: 4px; background: var(--orca-title)}
+.orca-device .header #titanMode button {min-height: 31px; padding: 0 11px; border-radius: 2px; font-size: .73rem}
+.orca-device .header #titanMode button[aria-pressed=true] {background: var(--orca-teal); color: white}
+#orcaToolbar {grid-area: 2 / 1 / 3 / -1; background: var(--orca-tabs); color: white; display: flex; align-items: stretch; padding-left: 32px}
+#orcaToolbar > span {padding: 0 20px; display: flex; gap: 7px; align-items: center}
+#orcaTab {background: var(--orca-teal)}
+#orcaTab .orca-icon {width: 17px; height: 17px}
+#orcaRail {grid-area: 3 / 1 / 8 / 2; background: #fdffff}
+.orca-machine {display: flex; align-items: center; min-height: 43px; padding: 0 13px; gap: 9px; font-weight: 600}
+.orca-machine small {color: var(--orca-muted); font-size: .73rem; margin-left: 4px}
+#orcaSignal {margin-inline-start: auto}
+#orcaSignal img, #orcaPrinterMark img {width: 17px; height: 17px}
+.orca-location {display: flex; justify-content: space-between; padding: 12px 15px; min-height: 41px}
+.orca-location span {color: #7b888a}
+.orca-location.active {background: var(--orca-selected); font-weight: 700}
+.orca-source {color: #526263; display: inline-block; padding: 12px 15px; font-size: 11px}
+.orca-title {
+  min-height: 34px;
+  background: var(--orca-strip, #f8f8f8);
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--orca-muted, #6b6b6b);
+  font-size: 13px;
+}
+#orcaCameraHeader {grid-area: 3 / 2 / 4 / 3; margin-top: 9px}
+#orcaCamIcons {display: flex; gap: 6px}
+#orcaCamIcons button {min-width: 31px; min-height: 27px; display: grid; place-items: center}
+#orcaCamIcons .orca-icon {width: 17px; height: 17px}
+#workshop.mobile-flow.orca-device[data-screen="titan"] #viewport {
+  grid-area: 4 / 2 / 5 / 3;
+  position: relative;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  aspect-ratio: 16 / 9;
+  background: #171e1e;
+  border: 0;
+}
+#workshop.mobile-flow.orca-device[data-screen="titan"] #scene {position:absolute; inset:0; display:block; width:100%; height:100%; min-width:0; min-height:0}
+#workshop.mobile-flow.orca-device[data-screen="titan"][data-orca-camera=off] #scene {visibility: hidden}
+#orcaCameraStrip {
+  grid-area: 5 / 2 / 6 / 3;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 6px;
+}
+#orcaPlayCamera {display: grid; place-items: center; min-width: 32px; min-height: 32px}
+#orcaPlayCamera img {width: 17px; height: 17px}
+#orcaCameraTools {display: flex; flex-wrap: wrap}
+#orcaCameraTools button {font-size: .72rem; padding: 3px 8px; min-height: 30px}
+#workshop.mobile-flow.orca-device[data-screen="titan"] #dock {
+  grid-area: 6 / 2 / 7 / 3;
+  display: block;
+  background: white;
+  color: var(--orca-text);
+  min-height: 0;
+  max-height: none;
+  margin-top: 9px;
+  padding: 0;
+  overflow: visible;
+}
+.orca-task {
+  display: grid;
+  grid-template-columns: clamp(58px, 17%, 104px) minmax(0,1fr) max-content;
+  gap: 14px;
+  align-items: center;
+  min-height: 137px;
+  padding: 12px 13px 16px;
+}
+.orca-thumbnail {background: #eee; aspect-ratio: 1; display: grid; place-items: center}
+.orca-thumbnail img {width: 100%; height: 100%; object-fit: contain}
+.orca-task-data {min-width: 0}
+.orca-task-name {font-size: .92rem; overflow-wrap: anywhere; margin-bottom: 8px}
+.orca-task-values {display: flex; align-items: baseline; gap: 10px; color: #777; font-size: .74rem; flex-wrap: wrap}
+.orca-task-values strong {font-size: 1.2rem; color: var(--orca-teal); margin-right: auto}
+.orca-task-values small {font-size: .72em}
+.orca-task progress {
+  display: block;
+  appearance: none;
+  margin-top: 4px;
+  color: var(--orca-teal);
+  accent-color: var(--orca-teal);
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: #e5e5e5;
+}
+.orca-task progress::-webkit-progress-bar {background: #e5e5e5; border-radius: 8px}
+.orca-task progress::-webkit-progress-value {background: var(--orca-teal); border-radius: 8px}
+.orca-task-phase {text-align: right; color: #6b6b6b; margin-top: 5px; font-size: .73rem}
+.orca-task-buttons {display: flex; gap: 4px; flex-wrap: wrap; align-items: center; justify-content: end; max-width: 125px}
+.orca-task-buttons button {min-width: 28px; min-height: 32px; padding: 3px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: .73rem}
+.orca-task-buttons .orca-icon {width: 17px; height: 17px}
+.orca-device button.orca-pill, #orcaOptions button.orca-pill {
+  border: 0; border-radius: 13px; background: #009688; color: white; padding: 4px 9px; font-size: 11px; min-height: 24px;
+}
+.orca-device button.orca-pill:hover {background: #007d72; color: white}
+#orcaRig {grid-area: 3 / 3 / 8 / 4; margin: 9px 9px auto 0; background: white}
+.orca-control-menu {display: flex; gap: 6px}
+.orca-rig-body {padding: 12px}
+.orca-rig-grid {display: grid; grid-template-columns: minmax(93px,.9fr) minmax(160px,1.55fr) minmax(63px,.65fr); border: 1px solid #e3e3e3; border-radius: 5px}
+.orca-metrics, .orca-motion {border-right: 1px solid #e8e8e8}
+.orca-metrics {display: flex; flex-direction: column; padding: 9px 7px; gap: 6px}
+.orca-temp {display: grid; grid-template-columns: 17px auto 5px minmax(25px,31px) auto; justify-content: start; align-items: center; gap: 2px; min-height: 31px; font-size: 11px}
+.orca-temp .orca-icon {width: 15px; height: 15px}
+.orca-temp input {width: 100%; padding: 3px 1px; border: 1px solid transparent; color: #303a3c; background: white; text-align: center; appearance: textfield}
+.orca-temp input:hover, .orca-temp input:focus {border-color: #a8ceca}
+.orca-temp input::-webkit-inner-spin-button {appearance: none}
+.orca-misc {display: flex; justify-content: space-between}
+.orca-misc button, .orca-fan {display: flex; align-items: center; gap: 4px; min-height: 31px; padding: 3px; font-size: .73rem}
+.orca-misc button {flex-direction: column; gap: 2px}
+.orca-motion {padding: 9px 4px; display: grid; place-items: center; gap: 7px}
+.orca-wheel {
+  width: min(100%, 185px);
+  aspect-ratio: 1;
+  position: relative;
+  border-radius: 50%;
+  background: conic-gradient(from -47deg,#eee 0deg 87deg,#fff 87deg 91deg,#eee 91deg 177deg,#fff 177deg 181deg,#eee 181deg 267deg,#fff 267deg 271deg,#eee 271deg 357deg,#fff 357deg);
+}
+.orca-wheel::before {
+  content: ''; position: absolute; inset: 21.5%; border-radius: 50%;
+  background: conic-gradient(from -47deg,#ccc 0deg 87deg,#fff 87deg 91deg,#ccc 91deg 177deg,#fff 177deg 181deg,#ccc 181deg 267deg,#fff 267deg 271deg,#ccc 271deg 357deg,#fff 357deg);
+}
+.orca-device .orca-wheel button {position: absolute; transform: translate(-50%,-50%); border-radius: 50%; width: 23%; height: 23%; padding: 0; font-size: .77rem}
+.orca-wheel-home {inset: 50% auto auto 50%; background: #f7f7f7!important; display: grid; place-items: center}
+.orca-wheel-home img {width: 20px; height: 20px}
+.orca-wheel .north {left: 50%; top: 12%} .orca-wheel .north.step-1 {top: 29%}
+.orca-wheel .east {left: 88%; top: 50%} .orca-wheel .east.step-1 {left: 71%}
+.orca-wheel .south {left: 50%; top: 88%} .orca-wheel .south.step-1 {top: 71%}
+.orca-wheel .west {left: 12%; top: 50%} .orca-wheel .west.step-1 {left: 29%}
+.orca-bed-control {display: flex; justify-content: center; align-items: center; gap: 2px; width: 100%; font-size: 10px}
+.orca-bed-control button {background: #eee; padding: 3px; display: flex; align-items: center; gap: 2px; min-height: 26px}
+.orca-bed-control img {width: 12px; height: 12px}
+.orca-extruder {padding: 8px 4px; display: flex; align-items: center; justify-content: space-around; flex-direction: column; gap: 5px; font-size: 11px}
+.orca-extruder button {display: grid; place-items: center; background: #eee; border-radius: 8px; width: 36px; height: 33px}
+.orca-filament-line {height: 34px; width: 5px; border-radius: 4px; background: linear-gradient(#e1e1e1,#009688)}
+.orca-ams {margin-top: 13px; border: 1px solid #e7e7e7; padding: 7px}
+.orca-ams-title {background: #eee; padding: 5px 9px; color: #4e5b5f; font-size: .8rem}
+.orca-spools {display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; padding: 10px 0 5px}
+.orca-device .orca-spool {border: 1px solid #e8e8e8; border-radius: 5px; min-height: 46px; padding: 3px; background: #f7f7f7; font-size: .72rem}
+.orca-spool span, .orca-spool b {display: block}
+.orca-spool b {color: #515b5d; background: #fff; border: 1px solid #ccc; border-radius: 3px; padding: 3px; margin-top: 2px; font-weight: 550}
+.orca-device .orca-spool[aria-pressed=true] {background: #ddf0ee; border-color: #009688}
+.orca-ams-actions {display: flex; justify-content: flex-end; gap: 4px; padding-top: 2px}
+.orca-ams-actions button {font-size: 12px; padding: 3px 8px; border-radius: 4px; background: #eee}
+#workshop.mobile-flow.orca-device[data-screen="titan"] #workflow {grid-area: 8 / 1 / 9 / -1; position: sticky; bottom: 0; z-index: 7}
+#orcaOptions {padding: 0; border: 1px solid #cecece; border-radius: 8px; color-scheme: light; color: #303a3c; background: #fff; width: min(360px,calc(100% - 28px))}
+#orcaOptions::backdrop {background: #16222380}
+#orcaOptions button {min-height: 32px; min-width: 30px}
+#orcaOptionBody {padding: 12px; font-size: .85rem}
+.orca-speed-list {display: grid; gap: 5px}
+.orca-speed-list button {text-align: left; display: flex; justify-content: space-between; padding: 4px 8px}
+.orca-speed-list button[aria-pressed=true] {background: #d8efed}
+.orca-fan-setting {display: grid; gap: 8px}
+.orca-fan-setting input {accent-color: #009688}
+@media(max-width: 950px){
+  #workshop.mobile-flow.orca-device[data-screen="titan"] {display: flex; flex-direction: column; gap: 0}
+  .orca-device .header, #orcaToolbar, #orcaRail, #orcaCameraHeader, #orcaCameraStrip, #workshop.mobile-flow.orca-device[data-screen="titan"] #dock, #orcaRig {flex: none}
+  #workshop.mobile-flow.orca-device[data-screen="titan"] .header {height: 48px}
+  #orcaWindowTitle {gap: 4px; font-size: .8rem}
+  #orcaWindowTitle img {width: 18px; height: 18px}
+  #orcaWindowTitle .orca-version {display: none}
+  #orcaWindowTitle .orca-build {display: block; margin-inline-start: 0; line-height: 1}
+  #orcaWindowTitle strong {margin-left: 4px; font-size: 0}
+  #orcaToolbar {height: 33px; padding: 0 5px; font-size: .73rem}
+  #orcaToolbar > span {padding: 0 8px}
+  #orcaRail {display: flex; align-items: center; min-height: 34px}
+  #orcaRail .orca-machine {min-height: 35px; padding: 0 9px; font-size: .8rem}
+  #orcaRail .orca-location:not(.active) {display: none}
+  #orcaRail .orca-location {padding: 3px 9px; min-height: 28px; align-items: center; gap: 9px; font-size: .75rem}
+  .orca-source {margin-left: auto; padding: 6px 8px; font-size: 10px}
+  #orcaCameraHeader {margin: 0; min-height: 31px}
+  #workshop.mobile-flow.orca-device[data-screen="titan"] #viewport {flex: none; width: 100%; height: auto; aspect-ratio: 4 / 3}
+  #orcaCameraStrip {min-height: 37px}
+  #workshop.mobile-flow.orca-device[data-screen="titan"] #dock {margin-top: 6px}
+  .orca-task {grid-template-columns: 56px minmax(0,1fr); min-height: 0; padding: 7px 9px; gap: 5px 9px}
+  .orca-task-name {font-size: .83rem; margin-bottom: 4px}
+  .orca-task-values {gap: 6px}
+  .orca-task-buttons {grid-column: 1 / -1; max-width: none}
+  .orca-task-buttons button, #orcaCameraTools button {min-height: 36px}
+  .orca-task-buttons button {min-width: 36px}
+  #orcaRig {margin: 6px 0 0}
+  .orca-rig-body {padding: 7px}
+  .orca-rig-grid {grid-template-columns: minmax(84px,.86fr) minmax(134px,1.40fr) minmax(58px,.60fr)}
+  .orca-temp {font-size: 10px; grid-template-columns: 14px auto 4px minmax(22px,27px) auto}
+  .orca-device #workflow {margin-top: auto; flex: none}
+}
+.orca-device :is(.spool-0,.spool-1) b {color: #fff}
+.orca-device .spool-0 b {background: #000; border-color: #000}
+.orca-device .spool-1 b {background: #ab5900; border-color: #ab5900}
+@media(max-width: 355px) {
+  #orcaToolbar > span {padding-inline: 5px}
+}
+@media(orientation:landscape) and (max-width:950px) {
+  #workshop.mobile-flow.orca-device[data-screen="titan"] #viewport {aspect-ratio:16 / 9}
+}
+
+
+/* Anthony, 19 Dec 2026: “That should take up the whole screen.” */
+#workshop.mobile-flow.orca-device[data-screen=titan]{
+ height:100dvh;margin:0;overscroll-behavior:contain;scroll-padding-block:60px 72px;
+}
+#workshop.mobile-flow.orca-device[data-screen=titan] .header{
+ position:sticky;top:0;z-index:12;gap:5px;padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));height:calc(48px + env(safe-area-inset-top))
+}
+.orca-device .workshop-controls{display:none}
+.orca-device #titanMode{margin-left:auto}
+.orca-device #orcaClose{display:flex;align-items:center;justify-content:center;gap:1px;color:white;min-height:44px;min-width:58px;font-size:14px;font-weight:650;background:transparent;padding:0 3px;border:0}
+#orcaClose svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.3}
+#orcaClose:active{opacity:.65}
+#workshop.mobile-flow.orca-device[data-screen=titan] #workflow{width:100%;z-index:15}
+@media(max-width:950px){
+ #workshop.mobile-flow.orca-device[data-screen=titan] #dock{overflow:visible;max-height:none}
+ .orca-device .header #titanMode button{padding:0 8px;min-height:36px}
+ #orcaWindowTitle strong{display:none}
+ #orcaWindowTitle:not([hidden]){gap:5px}
+}
+@media(max-width:365px){
+ .orca-device .header #titanMode button{font-size:11px;padding:0 5px}
+ #orcaWindowTitle .orca-build{display:none}
+ #orcaWindowTitle:not([hidden]){font-size:12px}
+}
+@media(max-width:335px){#orcaWindowTitle img{display:none}}
+@media(min-width:951px){#workshop.mobile-flow.orca-device[data-screen=titan]{grid-template-rows:48px 36px 36px max-content 34px max-content minmax(12px,1fr) auto}}
+
+
+#workshop[data-device] .header>:not(#printerModes){display:none!important}
+#workshop[data-device] .header{padding-inline:max(5px,env(safe-area-inset-left)) max(5px,env(safe-area-inset-right));background:#20352e}
+#workshop[data-device] #printerModes{width:min(100%,660px);margin:auto;display:grid;grid-template-columns:1.17fr .88fr 1.19fr .71fr 44px;gap:3px;align-items:center}
+#printerModes button{color:white;border:none;background:transparent;padding:0;min-width:0;min-height:44px;font:650 clamp(11px,3.35vw,15px)/1.1 system-ui;letter-spacing:-.035em;white-space:nowrap;border-radius:8px}
+#printerModes [aria-pressed=true]{color:#173328;background:#d1e7be}
+#workshop.orca-device #printerModes [aria-pressed=true]{background:#008d83;color:white}
+#printerModes #deviceExit{font-size:28px;font-weight:400}
+#workshop[data-device] #selectionDone,#workshop[data-device=touch] #dock,#orcaRig [hidden]{display:none!important}
+#workshop.mobile-flow:is([data-device=touch],[data-device=camera])[data-screen=printers]:not([data-demo]){grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}
+#workshop:is([data-device=touch],[data-device=camera]) #workflow{grid-row:3}
+#workshop[data-device=camera] #scene{visibility:hidden}
+#workshop[data-device=camera] ~ #b19Keys{display:none!important}
+#workshop[data-device=quick] .print-actions{display:flex;gap:8px}
+#workshop[data-device=quick] .print-actions button{flex:1}
+@media(max-width:380px){#workshop:is([data-fleet],[data-screen=live]) .identity>div{display:none}}
+
+#workshop[data-device] .print-profile{color:#455769;font-weight:550}
+#workshop[data-device] .header{overflow-anchor:none}
+#workshop[data-device=orca]{overflow-anchor:none}
+
+@media(max-width:350px){
+ #workshop:not([data-device]) .header #titanMode button{padding-inline:5px;font-size:11px}
+ #workshop[data-device=orca] #orcaRail .orca-machine{padding-inline:5px;gap:4px;font-size:12px}
+ #workshop[data-device=orca] #orcaRail .orca-location.active{gap:4px;padding-inline:5px}
+ #workshop[data-device=orca] #orcaToolbar>span{padding-inline:5px}
+}
+
+/* Product marks and the exact Archivo wordmark treatment from the OrcaSlicer header. */
+#printerModes button:not(#deviceExit){display:flex;align-items:center;justify-content:center;gap:4px;font-size:clamp(11px,3.35vw,14px);letter-spacing:-.02em}
+#printerModes [data-action="device:quick"] span{white-space:normal;line-height:1.1;font-size:clamp(11px,3vw,14px)}
+#printerModes img{width:1.75em;height:1.75em;object-fit:contain}
+#printerModes :is(.maker-elegoo,.maker-bambu){display:none}
+#printerModes[data-maker=bambu] .maker-bambu,#printerModes[data-maker=elegoo] .maker-elegoo{display:block}
+#printerModes[data-maker=elegoo] .maker-elegoo{width:54px;height:12px}
+#printerModes[data-maker=elegoo] [data-action="device:touch"]{flex-direction:column;gap:3px;background:#e3ebfc;color:#12204d}
+#workshop #printerModes[data-maker=elegoo] [data-action="device:touch"][aria-pressed=true]{background:white;box-shadow:inset 0 -3px #0058de}
+#workshop #printerModes[data-maker=bambu] [data-action="device:touch"][aria-pressed=true]{background:#00ae42;color:#061d0c}
+#workshop #printerModes [data-action="device:orca"]{font:700 clamp(11px,3.55vw,16px)/1 ArchivoOrca,Arial,sans-serif;letter-spacing:-.01em;gap:.42em}
+#workshop #printerModes [data-action="device:orca"][aria-pressed=true]{background:#3cb8a4;color:#0f1412}
+#workshop #printerModes #deviceExit{min-width:40px}
+#workshop #orcaPrinterMark img{display:block;width:28px;height:28px;object-fit:contain}
+#orcaPrinterMark :is(.mark-bones,.mark-hawk){border-radius:50%;background:#364841;padding:1px}
+#workshop.orca-device #orcaCameraHeader{display:none}
+#orcaCamIcons{margin-right:auto;gap:0}
+#orcaCamIcons .orca-icon{filter:contrast(2)}
+#orcaCamIcons button{min-width:36px;min-height:34px}
+.orca-device .orca-task-buttons [aria-label=Stop]:disabled{display:none}
+@media(max-width:950px){
+ #workshop.mobile-flow.orca-device[data-screen=titan]{--wheel:clamp(135px,20dvh,176px);--btn:38px;--slot:45px;--cam-min:116px}
+ #workshop.mobile-flow.orca-device[data-screen=titan] #viewport{aspect-ratio:auto;flex:1 0 var(--cam-min);min-height:var(--cam-min);height:auto}
+ #workshop.mobile-flow.orca-device[data-screen=titan] #dock{margin:0;border-block:1px solid #dce3e3}
+ #orcaToolbar{height:28px;justify-content:space-evenly;padding:0}
+ #orcaToolbar>span{padding-inline:5px}
+ #orcaRail{min-height:34px}
+ #orcaCameraStrip{min-height:var(--btn);padding:0 5px;gap:1px}
+ #orcaCameraTools{flex-wrap:nowrap}
+ #orcaCameraTools button{min-height:var(--btn);font-size:12px}
+ #orcaCameraStrip button{min-width:var(--btn);min-height:var(--btn)}
+ .orca-task{display:flex;align-items:center;gap:8px;padding:5px 9px;min-height:52px}
+ .orca-thumbnail{width:39px;flex:none;border-radius:5px;overflow:hidden}
+ .orca-task-data{flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 4px}
+ .orca-task-name{grid-area:1/1/2/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:600;margin:0}
+ .orca-task-values{grid-area:2/1/3/-1;gap:6px;font-size:11px;line-height:1.3;flex-wrap:nowrap;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .orca-task-values strong{font-size:12px;margin:0;color:#00675b}
+ .orca-task-values small{font-size:1em}
+ .orca-task-phase{grid-area:1/2;font-size:11px;color:#4b6060;background:white;padding-left:3px;margin:0}
+ .orca-task-data:has([data-orca-phase=ready]) .orca-task-phase{display:none}
+ .orca-task-data:has([data-orca-phase]:not([data-orca-phase=ready])) .orca-task-name{grid-column:1}
+ .orca-task progress{grid-area:3/1/4/-1;height:3px;margin:0}
+ .orca-task-buttons{flex:none;flex-wrap:nowrap;gap:3px}
+ .orca-task-buttons button.orca-pill,.orca-control-menu button.orca-pill{background:#007f74;min-height:calc(var(--btn) - 4px);border-radius:20px;font-size:12px;font-weight:600}
+ .orca-task-buttons button.orca-pill{min-height:var(--btn)}
+ .orca-task-buttons .orca-task-action:not(.orca-pill){background:#e3f4f1;border-radius:50%}
+ #orcaRig{margin:0}
+ #orcaRig .orca-title{min-height:var(--btn);font-size:13px;padding:0 9px}
+ .orca-rig-body{padding:0}
+ .orca-rig-grid{grid-template-columns:1fr minmax(134px,1.55fr) .56fr;border:none}
+ .orca-metrics{justify-content:space-evenly;gap:0;padding:1px 5px;min-width:0}
+ .orca-temp{grid-template-columns:16px auto 4px 29px auto;min-height:31px;justify-content:center;font-size:11px}
+ .orca-temp input{background:#f0f5f5;min-height:29px;font-size:13px;border-radius:5px}
+ .orca-misc{justify-content:space-around}
+ .orca-misc button,.orca-fan{justify-content:center;min-width:38px;min-height:34px}
+ .orca-motion{padding:3px 2px;gap:3px;grid-template-rows:var(--wheel) var(--btn)}
+ .orca-wheel{width:var(--wheel);max-width:100%;align-self:center}
+ .orca-wheel button{touch-action:manipulation}
+ .orca-device .orca-wheel button{width:19.8%;height:19.8%}
+ .orca-wheel .east{left:90%}.orca-wheel .west{left:10%}.orca-wheel .north{top:10%}.orca-wheel .south{top:90%}
+ .orca-wheel .east.step-1{left:70%}.orca-wheel .west.step-1{left:30%}.orca-wheel .north.step-1{top:30%}.orca-wheel .south.step-1{top:70%}
+ .orca-bed-control{gap:2px}
+ .orca-bed-control button{min-height:var(--btn);flex:1;justify-content:center;gap:1px;border-radius:6px;padding:2px;font-size:11px}
+ .orca-extruder{padding:4px;gap:2px}
+ .orca-extruder button{height:calc(var(--btn) + 2px);width:min(44px,100%)}
+ .orca-ams{display:flex;align-items:center;margin:0;border-width:1px 0 0;padding:4px 5px;gap:4px}
+ .orca-ams-title{background:none;font-size:11px;font-weight:650;padding:0;width:28px;text-align:center}
+ .orca-spools{flex:1;gap:3px;padding:0}
+ .orca-ams-actions{padding:0;gap:3px}
+ .orca-ams-actions button{padding:0 6px;font-size:11px;min-height:var(--slot)}
+ .orca-device .orca-spool{padding:1px;min-height:var(--slot);font-size:11px}
+ .orca-spool b{padding:1px}
+}
+@media(max-width:450px){ #workshop[data-device] #printerModes[data-maker=bambu] [data-action="device:touch"]{flex-direction:column;gap:1px} }
+@media(max-width:370px){
+ #workshop[data-device] #printerModes{gap:1px}
+ #workshop[data-device] #printerModes button:not(#deviceExit){font-size:11px}
+ #workshop[data-device] #printerModes img{width:1.35em;height:1.35em}
+ #workshop[data-device] #printerModes button{gap:3px}
+ #orcaCameraTools button{padding:0 6px;font-size:11px}
+ .orca-ams-title{display:none}
+ .orca-metrics{padding-inline:2px}
+ .orca-task{gap:5px;padding-inline:6px}
+ .orca-task-buttons button.orca-pill{padding-inline:6px;font-size:11px}
+ .orca-task-values{font-size:10px;gap:4px}
+ .orca-task-values [data-orca-time]:empty{display:none}
+ .orca-temp{gap:1px;font-size:10px}
+ .orca-bed-control img{width:10px}
+}
+@media(max-width:950px) and (max-height:735px){
+ #workshop.mobile-flow.orca-device[data-screen=titan]{--wheel:132px;--btn:32px;--slot:36px;--cam-min:102px}
+ #orcaRig .orca-title button{min-height:28px}
+ .orca-task{min-height:45px;padding-block:3px}
+ .orca-extruder{font-size:10px}
+}
+@media(max-width:950px) and (max-height:615px){
+ #workshop.orca-device #orcaToolbar{display:none}
+ .orca-thumbnail{display:none}
+}
+
+
+.orca-device .orca-task-action.orca-pill .orca-icon{filter:brightness(0) invert(1)}
+.orca-device :is(.orca-metrics,.orca-extruder,.orca-bed-control,#orcaCamIcons) img{filter:contrast(1.5) brightness(.65)}
+#workshop #printerModes [aria-pressed=false][data-action="device:touch"]{background:#324348;color:#fff}
+#workshop #printerModes[data-maker=elegoo] [aria-pressed=false][data-action="device:touch"]{background:#e3ebfc;color:#12204d}
+@media(max-width:950px) and (max-height:615px){
+ #workshop.mobile-flow.orca-device[data-screen=titan]{--cam-min:90px;--wheel:128px}
+ #workshop.mobile-flow.orca-device[data-screen=titan] #workflow{padding-block:2px max(2px,env(safe-area-inset-bottom))}
+ #workshop.mobile-flow.orca-device[data-screen=titan] #workflow button{min-height:44px}
+}
+@media(orientation:landscape) and (min-width:550px) and (max-width:950px) and (max-height:615px){
+ #workshop.mobile-flow.orca-device[data-screen=titan]{
+   display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,49%);
+   grid-template-rows:auto auto minmax(90px,1fr) auto auto auto;
+   padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);gap:0;background:#fff;
+   --wheel:clamp(116px,calc(100dvh - 235px),170px);--btn:34px;
+ }
+ #workshop.mobile-flow.orca-device[data-screen=titan] .header{padding-inline:4px}
+ #workshop.mobile-flow.orca-device[data-screen=titan] #orcaRail{grid-area:2/1/3/2}
+ #workshop.mobile-flow.orca-device[data-screen=titan] #viewport{grid-area:3/1/4/2;height:100%}
+ #workshop.mobile-flow.orca-device[data-screen=titan] #orcaCameraStrip{grid-area:4/1/5/2}
+ #workshop.mobile-flow.orca-device[data-screen=titan] #dock{grid-area:5/1/6/2}
+ #workshop.mobile-flow.orca-device[data-screen=titan] #orcaRig{grid-area:2/2/6/3;border-left:1px solid #e4ebeb;display:flex;flex-direction:column}
+ #workshop.mobile-flow.orca-device[data-screen=titan] #workflow{grid-area:6/1/7/-1;margin:0;padding-block:1px max(1px,env(safe-area-inset-bottom))}
+ #workshop.mobile-flow.orca-device[data-screen=titan] #workflow button{flex-direction:row;min-height:42px}
+ #orcaRig .orca-rig-body,#orcaRig .orca-rig-grid{flex:1}
+ #orcaRig .orca-rig-body{display:flex;flex-direction:column}
+ #orcaRig .orca-motion{align-content:center}
+ #orcaRig .orca-metrics{padding:0 3px}
+ #orcaRig .orca-extruder{justify-content:center;gap:6px}
+ #orcaRail .orca-machine{font-size:12px;gap:4px;padding-inline:4px}
+ #orcaRail .orca-location.active{gap:3px;padding-inline:5px}
+ #orcaCameraTools button{padding-inline:5px;font-size:11px}
+ .orca-task{gap:5px;padding-inline:5px}
+ .orca-source{padding-inline:4px}
+ .orca-ams-title,.orca-thumbnail{display:none}
+ .orca-task-values{gap:3px;font-size:10px}
+ .orca-ams-actions button{padding-inline:5px}
+ .orca-task-buttons button.orca-pill{padding-inline:7px;font-size:11px}
+ .orca-ams{padding:2px 4px}
+ .orca-bed-control button{padding:0}
+}
+@media(orientation:landscape) and (min-width:550px) and (max-width:665px) and (max-height:615px){
+ #orcaRail .orca-location.active{display:none}
+ .orca-source{font-size:10px}
+ .orca-task-buttons button.orca-pill{padding-inline:5px}
+ #orcaCameraStrip button{min-width:28px}
+ #orcaCameraTools button{padding-inline:4px}
+ .orca-task-buttons .orca-task-action.orca-pill .orca-icon{display:none}
+ .orca-task-values{gap:3px;font-size:9px}
+}
+@media(orientation:landscape) and (min-width:550px) and (max-width:950px) and (max-height:355px){
+ #workshop.mobile-flow.orca-device[data-screen=titan]{--wheel:115px;--btn:30px;--slot:34px}
+ .orca-motion{gap:2px;padding-block:1px}
+ .orca-ams{padding-block:1px}
+ .orca-misc button,.orca-fan,.orca-temp{min-height:30px}
+ .orca-misc button{padding-block:1px}
+}
+
+@media(min-width:951px){
+ #workshop.orca-device #orcaCameraHeader{display:flex}
+ #workshop.orca-device #orcaCameraStrip{height:38px}
+}
+@media(max-width:950px){
+ .orca-task-values{color:#525f60}
+ #orcaRig .orca-metrics input{font-variant-numeric:tabular-nums}
+ .orca-rig-grid{border-top:1px solid #e6ebea}
+ .orca-task-data:has([data-orca-phase=ready]) .orca-task-values span[data-print-detail]{display:none}
+}
+/* Make the maker's selected state unambiguous on light and dark marks. */
+#workshop #printerModes[data-maker=elegoo] [data-action="device:touch"][aria-pressed=false] {background:#e3ebfc;color:#12204d;opacity:.86}
+#workshop #printerModes[data-maker=bambu] [data-action="device:touch"][aria-pressed=false] {background:transparent}
+.orca-task-buttons .orca-task-action:not(.orca-pill) img{filter:brightness(.47)}
+.orca-task-buttons [aria-label=Stop] img{filter:brightness(.48)}
+.orca-task-data{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:950px){
+ #orcaRig .orca-metrics input{padding-inline:0}
+ #orcaRig .orca-title,#orcaRig .orca-metrics,#orcaRig .orca-motion,#orcaRig .orca-extruder,#orcaRig .orca-ams{min-width:0}
+}
+
+/* iPhone app (20 Dec 2026, Claude): the app's page runs edge to edge, so every screen's top bar (Workshop, Orders,
+   Printers, each printer mode page) starts below the status bar. Anthony's phone screenshots (20 Dec 2026, relayed)
+   showed the Touchscreen / Quick Simulation / OrcaSlicer bar under the clock. The usual 6px top padding stays, and the
+   inset is 0 on a computer or a phone browser, so nothing moves there. The OrcaSlicer page keeps its own rule
+   (#workshop...orca-device[data-screen=titan] .header), which already had the inset. */
+#workshop.mobile-flow[data-screen] .header{padding-top:calc(6px + env(safe-area-inset-top,0px));height:calc(53px + env(safe-area-inset-top,0px))}
+/* Gabe's copy: the yellow REAL PRINTERS bar (b19/control-gate.mjs) is 14px + the inset tall, so the header keeps 20px + the inset above it. */
+html[data-control] #workshop.mobile-flow[data-screen] .header{padding-top:calc(20px + env(safe-area-inset-top,0px));height:auto;min-height:calc(53px + env(safe-area-inset-top,0px))}
+#workshop.mobile-flow[data-device] .header:has(.bed-alerts-button:not([hidden])){height:auto;min-height:53px}
+
+
+@media(max-width:340px){
+  #workshop[data-device=touch] #b19ScreenX{top:calc(var(--printer-header-bottom,53px) + 8px)!important}
+  body #b19ScreenBar .name{left:78px}
+}
+
+.native-orca {
+  position: fixed; inset: 0; margin: 0; padding: 0; border: 0; max-width: none; max-height: none;
+  width: 100%; height: 100%; background: #f2f3f4; color: #182520;
+}
+.native-orca[open] {display: flex; flex-direction: column}
+.native-orca header {
+  display: flex; align-items: center; gap: clamp(4px, 2vw, 12px); min-height: 48px; padding: 0 8px;
+  background: #fff; border-bottom: 1px solid #cdd8d4; touch-action: manipulation;
+}
+.native-orca header strong {margin-right: auto}
+.native-orca button {
+  background: #fff; color: #193c32; border: 1px solid #a4b6b0; border-radius: 8px;
+  min-width: 44px; min-height: 44px; padding: 0 8px; font: inherit; touch-action: manipulation;
+}
+.native-orca main {display: flex; align-items: center; flex: 1; min-height: 0; flex-direction: column}
+.native-orca main p {margin: 24px 16px 12px; text-align: center}
+.native-orca iframe {width: 100%; flex: 1; border: 0}

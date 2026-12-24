@@ -1,0 +1,52 @@
+{
+  "points": 703493,
+  "layers": 215,
+  "plate": 1,
+  "dimensionsMm": [
+    810,
+    805,
+    1000
+  ],
+  "material": [
+    "PLA",
+    "PETG"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 1,
+  "colors": [
+    "#1E1E1E"
+  ],
+  "moveSeconds": 30108.843,
+  "depositionSegments": 608284,
+  "depositionBoundsMm": [
+    [
+      74.439,
+      735.561
+    ],
+    [
+      178.354,
+      476.676
+    ],
+    [
+      0.4,
+      128.8
+    ]
+  ],
+  "extrusionMm": 303147.022,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "sourceName": "RIBLESS SPINE LAMP A.gcode",
+  "sourceSHA256": "993f3e93cbb1a65a2c97b22d5ca785874e31451e9936c2eb825db34b987ae563",
+  "dataSHA256": "4770fbaf6d05b5d0f1dfa3b7790f8a85afe9a146be671bfc523a53660e81aa46",
+  "format": "sweatshop-replay-f32-v1",
+  "estimatedTimeSeconds": 36496,
+  "estimatedMaterialGrams": 911.55,
+  "slicer": "OrcaSlicer 2.5.3 on 2026-12-05 at 12:19:43",
+  "physicalTested": false,
+  "printer": "godzilla-2",
+  "name": "Ribless spine lamp halves ×2 · Giga PLA",
+  "simplified": {
+    "fromPoints": 1345228,
+    "toleranceMm": 0.262,
+    "method": "Ramer-Douglas-Peucker inside each extrusion run; kept points keep their own time and filament"
+  }
+}

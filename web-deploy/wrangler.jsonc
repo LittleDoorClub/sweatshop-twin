@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sweatshop-twin",
+  "compatibility_date": "2026-12-16",
+  "observability": {
+    "enabled": true
+  },
+  // 19 Dec 2026 (Wyze session): a small Worker runs ONLY for /cam (SkyView 1 live picture, sign-in required).
+  // Every other page is still served straight from the static files, public, as before
+  // (20 Dec 2026: except Gabe's models and real print plates, listed in run_worker_first below).
+  "main": "public-worker.mjs",
+  "assets": {
+    "directory": "workshop",
+    "binding": "ASSETS",
+    // 20 Dec 2026: also /api/me and Gabe's models and real print plates (signed-in only; MEMBERS_ONLY in public-worker.mjs).
+    // Addresses with % or // come here too, so an odd spelling of a members-only path is still checked.
+    // 21 Dec 2026: /home/* (Gabe's home print room, signed-in only; MEMBERS_ONLY in public-worker.mjs).
+    "run_worker_first": ["/", "/index.html", "/door", "/door/*", "/cam", "/cam/*", "/api/ask-gabe", "/api/ask-gabe/*", "/api/orders", "/api/orders/*", "/api/me", "/api/orca-workspace", "/orca-desktop/*",
+      "/static/m/*", "/real-jobs/*", "/jobs/*", "/batch-jobs/*", "/gabe-jobs/*", "/wall-models/*", "/white-wall-models/*",
+      "/rehearsal/assets/*", "/logos/*", "/home/*", "/thumbs/*", "/corner-shelves/corner_shelves.glb",
+      "/assets/graboid-solid-cozy-backing.glb", "/assets/paint-area/paint_area.glb", "/*%*", "//*", "/*//*"]
+  },
+  // Shared orders Worker (21 Dec 2026, hub + backup; Anthony's pick relayed by orchestrator 3): orders, labels and keys
+  // live there, one copy for all three apps. Deploy sweatshop-orders (web-deploy-orders/) before this Worker.
+  "services": [ { "binding": "DOOR", "service": "sweatshop-camera-relay", "entrypoint": "PrinterView" }, { "binding": "CAM", "service": "sweatshop-camera-relay", "entrypoint": "ShopCamera" }, { "binding": "ORDERS", "service": "sweatshop-orders" }, { "binding": "ORCA_DESKTOP", "service": "sweatshop-orca-desktop", "entrypoint": "GabeWorkspace" }, { "binding": "ORCA_PERSONAL_DESKTOP", "service": "sweatshop-orca-desktop", "entrypoint": "AnthonyWorkspace" } ],
+  // Virtual Gabe spending meter: ONE namespace bound to both Workers so the $10 cap counts both (20 Dec 2026).
+  "kv_namespaces": [ { "binding": "ASK_GABE_METER", "id": "1f84eb73f96c4ac58f3ff181487c0902" } ],
+  "vars": {
+    "LABEL_BUY": "hub",
+    // Anthony, 20 Dec 2026 (to Gemini, summary): Gabe gets a free 10 days or $10 on Anthony's key, then it switches to Gabe's key
+    // (secret GABE_GEMINI_API_KEY) and Anthony's key turns off. First live deploy 20 Dec ~9:45 AM EST + 10 days. Keep this
+    // SAME value on every later deploy; recomputing it restarts the 10 days.
+    "ASK_GABE_TRIAL_END_ISO": "2026-12-30T14:45:00Z",
+    "ASK_GABE_TRIAL_MAX_USD": "10",
+    "ACCESS_ISSUER": "https://still-haze-d53e.cloudflareaccess.com",
+    // AUD tag of the Access app "SWEATSHOP twin - SkyView 1 live camera" (path /cam). An identifier, not a secret.
+    "ACCESS_AUDIENCE": "3774c409bed66b40b031f51d9fb36ef997428444b1c227efad84465b1ba950b5",
+    "ORCA_WORKSPACE_EMAILS": "gabrieljtao@gmail.com,cozyafllc@gmail.com",
+    "ORCA_PERSONAL_EMAIL": "mommylovesanthony0311@gmail.com",
+    "SAFETY_EMAILS": "mommylovesanthony0311@gmail.com",
+    "ALLOWED_EMAILS": "gabrieljtao@gmail.com,cozyafllc@gmail.com,mommylovesanthony0311@gmail.com,littledoorclub@gmail.com"
+  }
+}

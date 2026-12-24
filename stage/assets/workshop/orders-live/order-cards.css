@@ -1,0 +1,73 @@
+/* SWEATSHOP Build 19: photo order cards (order-cards.mjs, 20 Dec 2026). Same look as Ask Gabe's order cards (Gemini 4
+   Virtual Gabe rebuild): white card, real product photo, white "1" chip, big yellow "×N" badge bottom right. */
+.oc-card{--oc-ink:#111c17;--oc-muted:#52665d;--oc-line:#d7e0dc;--oc-forest:#1d4e3e;
+  background:#fff;color:var(--oc-ink);border:1px solid var(--oc-line);border-radius:13px;padding:9px 10px 10px;
+  display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 3px rgba(17,28,23,.04);min-width:0}
+.oc-card[data-when=late]{border-color:#eab0b0}
+.oc-card[data-when=today]{border-color:#9fd3bd}
+.oc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.oc-id{display:flex;align-items:baseline;gap:4px 6px;min-width:0;flex-wrap:wrap}
+.oc-id strong{font-size:14px;font-weight:840;letter-spacing:-.01em;line-height:1.25;color:var(--oc-ink);font-variant-numeric:tabular-nums}
+.oc-id span{font-size:11.5px;font-weight:650;color:var(--oc-muted)}
+.oc-pills{display:flex;align-items:center;gap:4px;flex:none}
+.oc-pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;line-height:1.2}
+.oc-pill.green{background:#e9f6f0;color:#146c51}
+.oc-pill.amber{background:#fef3c7;color:#b45309}
+.oc-pill.red{background:#fee2e2;color:#c53030}
+.oc-single{display:flex;align-items:center;gap:10px}
+.oc-single-info{flex:1;min-width:0}
+.oc-single-info strong{display:block;font-size:13.8px;font-weight:760;line-height:1.25;color:var(--oc-ink);overflow-wrap:anywhere}
+.oc-single-info small{display:block;font-size:12px;color:var(--oc-muted);margin-top:2px;line-height:1.3}
+.oc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.oc-tile{display:flex;flex-direction:column;gap:3px;min-width:0}
+.oc-thumb{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#f2f5f4;border:1px solid #d9e2de}
+.oc-single .oc-thumb{width:64px;height:64px;flex:none}
+.oc-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
+.oc-thumb>svg{position:absolute;inset:22%;width:56%;height:56%;fill:none;stroke:#6b8076;stroke-width:1.6;stroke-linejoin:round}
+.oc-qty{position:absolute;right:3px;bottom:3px;display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:16px;padding:0 4px;
+  border-radius:5px;background:rgba(255,255,255,.93);color:#3c4f46;border:1px solid rgba(17,28,23,.18);font-size:9.5px;font-weight:780;line-height:1;
+  box-shadow:0 1px 2px rgba(0,0,0,.18);font-variant-numeric:tabular-nums}
+.oc-qty[data-multi="1"]{background:#facc15;color:#0f150e;min-width:28px;height:24px;padding:0 6.5px;border-radius:6px;border:2px solid #fff;
+  font-size:13px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.38);letter-spacing:-.02em}
+.oc-cap{font-size:10.5px;font-weight:680;color:#364940;line-height:1.18;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.oc-cap-more{color:var(--oc-forest);font-weight:780}
+.oc-more{position:relative;width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;padding:0;border:1.5px solid var(--oc-forest);
+  background:#1a2d25;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;font:inherit}
+.oc-more img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;filter:blur(1px)}
+.oc-more-text{position:relative;z-index:1;text-align:center;padding:4px}
+.oc-more-text b{display:block;font-size:15px;font-weight:900;line-height:1.05;color:#facc15;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.oc-more-text small{display:block;margin-top:2px;font-size:10px;font-weight:760;color:#fff}
+.oc-less{align-self:flex-start;border:1px solid #cfe0d8;background:#f3f6f5;color:var(--oc-forest);border-radius:999px;font:inherit;
+  font-size:11.5px;font-weight:780;padding:6px 12px;min-height:32px;cursor:pointer}
+.oc-guide{display:flex;flex-wrap:wrap;gap:5px}
+.oc-single-info .oc-guide{margin-top:6px}
+.oc-card .guide-entry{min-height:32px;padding:3px 11px;font-size:11.5px}
+.oc-tile .oc-guide-mini{justify-content:center;min-height:30px;width:100%;padding:2px 4px;border-radius:8px;font-size:10.5px;line-height:1.1;white-space:nowrap}
+.oc-locked{display:flex;flex-direction:column;gap:3px;padding:8px 11px;border-radius:11px;background:#26392c;border:1px solid #c9b46a;color:#f1f5ef}
+.oc-locked strong{font-size:.92rem}
+.oc-locked p{margin:0;font-size:.78rem;line-height:1.3;color:#d7e3d9}
+@media (max-width:374px){.oc-card{padding:8px 9px;gap:7px}.oc-single .oc-thumb{width:58px;height:58px}.oc-grid{gap:5px}.oc-cap{font-size:10px}}
+
+/* Practice (sample) orders in the Orders tab (mobile.mjs .mobile-orders list): same photo cards, quantity on the photo.
+   CSS only, so mobile.mjs is unchanged. The photo sits in a fixed 64 px column, centered, so the badge can sit on its
+   bottom right corner. */
+.mobile-orders{gap:6px}
+.mobile-orders .mobile-order{position:relative;grid-template-columns:64px minmax(0,1fr);gap:10px;min-height:80px;padding:7px 10px;
+  background:#fff;color:#111c17;border:1px solid #d7e0dc;border-radius:13px}
+.mobile-flow .mobile-orders .mobile-order{min-height:80px}
+.mobile-orders .mobile-order[data-selected=true]{border-color:#198868;box-shadow:0 0 0 2px #19886833}
+.mobile-orders .mobile-order img,.mobile-orders .magnet-order img{width:64px;height:64px;object-fit:cover;object-position:center;border-radius:10px;
+  border:1px solid #d9e2de;background:#f2f5f4}
+.mobile-orders .mobile-order strong{font-size:13.8px;font-weight:760;color:#111c17;line-height:1.25}
+.mobile-orders .mobile-order small{font-size:12px;color:#52665d}
+.mobile-orders .order-quantity{position:absolute;left:calc(10px + 64px - 3px);top:calc(50% + 32px - 3px);transform:translate(-100%,-100%);
+  min-width:28px;min-height:24px;height:24px;padding:0 6.5px;display:inline-flex;align-items:center;justify-content:center;gap:0;
+  background:#facc15;color:#0f150e;border:2px solid #fff;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.38)}
+.mobile-orders .order-quantity[data-quantity="2"]{min-width:28px;min-height:24px}
+.mobile-orders .order-quantity>span{display:none}
+.mobile-orders .mobile-order .order-quantity strong,.mobile-orders .mobile-order .order-quantity[data-quantity="2"] strong{font-size:13px;font-weight:900;
+  line-height:1;color:#0f150e;letter-spacing:-.02em}
+.mobile-orders .order-quantity[data-quantity="1"]{min-width:17px;min-height:16px;height:16px;padding:0 4px;border-radius:5px;background:rgba(255,255,255,.93);
+  border:1px solid rgba(17,28,23,.18);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.mobile-orders .order-quantity[data-quantity="1"] strong{display:none}
+.mobile-orders .order-quantity[data-quantity="1"]::after{content:"1";font-size:9.5px;font-weight:780;color:#3c4f46;line-height:1}

@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Shared orders Worker for all three SWEATSHOP apps (21 Dec 2026, Claude orders-labels side session).
+  // Deploy this one FIRST: the three apps bind to it by name (service binding ORDERS).
+  "name": "sweatshop-orders",
+  "main": "orders-service.mjs",
+  "compatibility_date": "2026-12-16",
+  // No public address: only the three apps' service bindings reach it.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  // One Durable Object: the shared order feed, the label log, the per-order buy lock and the hub sync timer.
+  "durable_objects": { "bindings": [ { "name": "DESK", "class_name": "OrdersDesk" } ] },
+  "migrations": [ { "tag": "orders-desk-v1", "new_sqlite_classes": [ "OrdersDesk" ] } ]
+  // Secrets on this Worker (names only; entered through the api-key-setup pop-up, never in a file or chat):
+  //   SHOP_HUB_READ_KEY, SHOP_HUB_BUY_KEY        the twin's own login on Gabe's order hub (main source)
+  //   SHOP_HUB_KEEPER_PIN                       Dallas keeper PIN for the production ledger GET route only
+  //   SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET   the twin's own Shopify app (backup), or SHOPIFY_ADMIN_TOKEN
+  //   SHIPPO_TOKEN                               the twin's own Shippo token (backup)
+  //   SHIPPO_FROM                                ship-from address (saved Shippo address ID, or the address as JSON)
+  // Variables (wrangler deploy --var or the dashboard):
+  //   SHOPIFY_STORE      xxxx.myshopify.com         SHIPPO_PARCEL   default box as JSON (the hub's usual box)
+  //   SHOPIFY_WRITEBACK  'off' to skip posting tracking to Shopify after a backup buy (default on)
+  //   SHOPIFY_NOTIFY_CUSTOMER  'on' to let Shopify email the customer that tracking (default off)
+  //   HUB_WORKER_IDS   JSON map of 'anthony', 'gabe', or 'crew:<PIN name>' to an active Dallas worker ID.
+  //   HUB_SYNC_PATH      the hub route that takes back labels bought while it was down (default /api/label-ledger)
+}

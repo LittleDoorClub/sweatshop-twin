@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-12-19T03:36:04.851Z",
+  "origin": "https://sweatshop-owner.littledoorclub.workers.dev",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "browser": "WebKit 27.2",
+  "initialStorage": "fresh isolated context",
+  "emailFieldVisible": true,
+  "codeForm": "Send login code",
+  "pageTitle": "Sign in ・ Cloudflare Access",
+  "pageStatus": 200,
+  "requests": [
+    {
+      "path": "/",
+      "status": 302,
+      "target": "https://still-haze-d53e.cloudflareaccess.com/cdn-cgi/access/login/sweatshop-owner.littledoorclub.workers.dev"
+    },
+    {
+      "path": "/review/",
+      "status": 302,
+      "target": "https://still-haze-d53e.cloudflareaccess.com/cdn-cgi/access/login/sweatshop-owner.littledoorclub.workers.dev"
+    },
+    {
+      "path": "/workshop/",
+      "status": 302,
+      "target": "https://still-haze-d53e.cloudflareaccess.com/cdn-cgi/access/login/sweatshop-owner.littledoorclub.workers.dev"
+    },
+    {
+      "path": "/workshop/tv-remote.mjs",
+      "status": 302,
+      "target": "https://still-haze-d53e.cloudflareaccess.com/cdn-cgi/access/login/sweatshop-owner.littledoorclub.workers.dev"
+    },
+    {
+      "path": "/workshop/kiosk/",
+      "status": 302,
+      "target": "https://still-haze-d53e.cloudflareaccess.com/cdn-cgi/access/login/sweatshop-owner.littledoorclub.workers.dev"
+    },
+    {
+      "path": "/device/",
+      "status": 302,
+      "target": "https://still-haze-d53e.cloudflareaccess.com/cdn-cgi/access/login/sweatshop-owner.littledoorclub.workers.dev"
+    },
+    {
+      "path": "/live/",
+      "status": 302,
+      "target": "https://still-haze-d53e.cloudflareaccess.com/cdn-cgi/access/login/sweatshop-owner.littledoorclub.workers.dev"
+    },
+    {
+      "path": "/api/titan-2/status",
+      "status": 302,
+      "target": "https://still-haze-d53e.cloudflareaccess.com/cdn-cgi/access/login/sweatshop-owner.littledoorclub.workers.dev"
+    },
+    {
+      "path": "/source/",
+      "status": 302,
+      "target": "https://still-haze-d53e.cloudflareaccess.com/cdn-cgi/access/login/sweatshop-owner.littledoorclub.workers.dev"
+    },
+    {
+      "path": "/source/build-18-source.zip",
+      "status": 302,
+      "target": "https://still-haze-d53e.cloudflareaccess.com/cdn-cgi/access/login/sweatshop-owner.littledoorclub.workers.dev"
+    },
+    {
+      "path": "/review/SWEATSHOP-Build11-backing-orientation.mp4",
+      "status": 302,
+      "target": "https://still-haze-d53e.cloudflareaccess.com/cdn-cgi/access/login/sweatshop-owner.littledoorclub.workers.dev"
+    }
+  ]
+}

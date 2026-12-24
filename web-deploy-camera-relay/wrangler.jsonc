@@ -1,0 +1,11 @@
+{
+  "name": "sweatshop-camera-relay",
+  "main": "relay.mjs",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vpc_services": [
+    {"binding": "CAM", "service_id": "01a28e54-e731-7c10-9f39-c1a0ccfae66a"},
+    {"binding": "DOOR", "service_id": "01a296ff-c243-7840-9704-b80851f72f5a"}
+  ]
+}

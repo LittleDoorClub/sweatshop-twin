@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>OrcaSlicer Desktop</title>
+<link rel="stylesheet" href="./desktop.css">
+</head>
+<body>
+<main id="screen" aria-label="Private OrcaSlicer desktop"></main>
+<div id="connection">
+  <p id="status" role="status">Opening your OrcaSlicer desktop…</p>
+  <button id="reconnect" hidden>Reconnect</button>
+</div>
+<button type="button" id="phoneKeyboard" aria-pressed="false" hidden>Keyboard</button>
+<textarea id="remoteTyping" tabindex="-1" aria-label="Type in OrcaSlicer" rows="1"
+  inputmode="text" enterkeyhint="go" autocomplete="off" autocapitalize="none"
+  spellcheck="false" autocorrect="off"></textarea>
+<script type="module" src="./client.mjs"></script>
+</body>
+</html>

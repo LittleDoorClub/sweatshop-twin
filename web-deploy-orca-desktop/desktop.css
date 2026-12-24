@@ -1,0 +1,12 @@
+html,body {margin:0;height:100%;background:#17222a;color:#f4f7f8;font:15px system-ui,sans-serif}
+#screen {height:100%;width:100%;overflow:hidden}
+#connection {position:fixed;top:12px;left:50%;translate:-50% 0;max-width:90%;width:max-content;background:#202d34;color:#fff;border:1px solid #6d7f83;border-radius:9px;padding:8px 12px;text-align:center}
+#connection p {margin:4px 0}
+button {background:#def2ef;color:#143c3c;border:0;border-radius:6px;min-height:44px;padding:0 12px;font:inherit}
+
+#phoneKeyboard {display:none;position:fixed;bottom:8px;right:8px;touch-action:manipulation}
+#remoteTyping {position:fixed;bottom:8px;right:8px;width:1px;height:1px;opacity:0;pointer-events:none;font-size:16px}
+#phoneKeyboard[aria-pressed=true] {background:#009688;color:#fff}
+@media (any-pointer:coarse) {
+  #phoneKeyboard:not([hidden]) {display:block}
+}

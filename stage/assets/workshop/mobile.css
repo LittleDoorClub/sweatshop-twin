@@ -1,0 +1,575 @@
+#workshop.mobile-flow{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(145px,1fr) auto}
+.mobile-flow .header{height:53px;padding-inline:12px}
+.mobile-flow .identity small{font-weight:550}
+.mobile-flow #printerNav svg{width:17px;height:17px}
+.mobile-flow #workflow{padding:2px 9px 7px;gap:5px}
+.mobile-flow #workflow .tab{flex:1 1 0;min-width:0;font-size:.74rem;font-weight:730}
+.mobile-flow #workflow .tab:nth-child(2){flex:1.65 1 0}
+.mobile-flow #dock{min-height:0;gap:6px;padding-top:7px;padding-inline:10px}
+.mobile-flow .mobile-order{width:100%;display:grid;grid-template-columns:54px minmax(0,1fr) minmax(66px,auto);gap:9px;
+  justify-items:start;align-items:center;text-align:left;padding:4px 8px;color:#f1f5ef;background:#26392c;min-height:61px}
+.mobile-order img{width:54px;height:53px;object-fit:contain}
+.mobile-order strong,.mobile-order small{display:block}
+.mobile-order strong{font-size:.94rem}
+.mobile-order small{font-size:.71rem;margin-top:3px;color:var(--muted)}
+.mobile-action,.mobile-secondary{font-weight:800;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;padding:3px 8px}
+.mobile-action{width:100%;background:var(--active);color:#18261b;border-color:#d2e8bc;font-size:.84rem}
+.mobile-action img{width:37px;height:36px;object-fit:contain}
+.mobile-action img[src$="/mailer.webp"]{background:#faf5e9;border-radius:6px;padding:2px}
+.mobile-action svg,.mobile-secondary svg{width:18px;height:18px}
+.mobile-secondary{color:#edf6e8;background:#26392d;font-size:.76rem}
+.mobile-two-actions{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:5px}
+.mobile-flow .part-row>.object-card{min-height:62px;gap:1px;padding:4px}
+.mobile-flow .part-row>.object-card img{height:38px}
+.mobile-flow .part-row>.object-card[aria-pressed=true]{color:#eef6e8;background:#344c39;outline:2px solid #cbe5a5;outline-offset:-2px}
+.mobile-flow .part-row .badge{right:3px;top:3px}
+.mobile-location{display:flex;align-items:center;gap:6px;min-height:34px;color:#d6e5d6;font-size:.76rem;padding:0 2px}
+.mobile-location>svg,.mobile-location button svg{width:16px;height:16px}
+.mobile-location button{margin-left:auto;padding:4px 7px;min-height:40px;display:flex;align-items:center;gap:4px;font-weight:750}
+.mobile-pack-actions{display:flex;gap:5px}
+.mobile-pack-actions .mobile-secondary{flex:0 0 auto}
+.mobile-flow #inspectionTools{position:absolute;top:8px;left:9px;right:9px;display:flex;gap:5px;justify-content:center;pointer-events:none}
+.mobile-flow #inspectionTools button{pointer-events:auto;padding:7px 9px;font-size:.74rem;min-height:38px;
+  background:#20342bf5;display:flex;gap:5px;align-items:center}
+.mobile-flow #inspectionTools svg{height:17px;width:17px}
+.mobile-flow #spreadControl{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;
+  color:#e7f1e6;background:#202d26ed;border:1px solid #618169;border-radius:7px;padding:5px 9px;font-size:.72rem}
+.mobile-flow #spreadControl input{width:min(30vw,130px);accent-color:#d0e6b7}
+.mobile-flow .printers button{min-height:44px}
+@media(min-width:830px){
+  #workshop.mobile-flow{grid-template-columns:minmax(0,1fr) min(345px,35vw);grid-template-rows:auto auto minmax(0,1fr)}
+  .mobile-flow #viewport{grid-column:1;grid-row:3}
+  .mobile-flow #dock{grid-column:2;grid-row:3;padding-top:13px;justify-content:flex-start}
+  .mobile-flow #workflow{max-width:490px;width:100%}
+}
+@media(max-width:355px){
+  .mobile-flow #workflow .tab{font-size:.68rem;gap:3px}
+  .mobile-flow #workflow .tab svg{width:15px;height:15px}
+  .mobile-flow .mobile-secondary{font-size:.68rem;padding-inline:5px}
+}
+
+.mobile-flow[data-inspection=true] #motionCue{top:54px}
+
+.order-quantity{justify-self:end;min-width:66px;min-height:54px;padding:4px 8px;display:grid;place-content:center;justify-items:center;gap:1px;
+  background:#f1dfac;color:#24291c;border:1px solid #f7ebc6;border-radius:8px;font-variant-numeric:tabular-nums}
+.order-quantity>span{font-size:.65rem;font-weight:850;line-height:1.1;text-transform:uppercase;letter-spacing:.08em}
+.mobile-order .order-quantity strong{font-size:1.6rem;font-weight:900;line-height:1}
+.mobile-packing-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#dock .mobile-packing-strip .pack-step{min-height:66px;padding:4px 2px 3px;gap:2px}
+#dock .mobile-packing-strip .pack-step img{height:34px;width:min(48px,100%);object-fit:contain}
+#dock .mobile-packing-strip .pack-step[data-preview=true]{outline:2px solid #d4c388;outline-offset:-2px}
+#dock .mobile-packing-strip .badge{right:3px;top:3px;width:15px;height:15px}
+#dock .mobile-packing-strip .badge svg{width:9px;height:9px}
+@media(max-width:355px){#dock .mobile-packing-strip .pack-step{font-size:.59rem}}
+
+.mobile-flow .recent{min-width:76px;justify-content:center;white-space:nowrap}
+.mobile-orders{display:grid;gap:4px;max-height:min(33dvh,260px);overflow:auto;overscroll-behavior:contain}
+.mobile-orders .mobile-order{min-height:54px;grid-template-columns:42px minmax(0,1fr) minmax(58px,auto);gap:6px}
+.mobile-orders .mobile-order[data-selected=true]{border-color:#9fbd91}
+.mobile-orders .mobile-order img{width:42px;height:41px}
+.mobile-orders .order-quantity{min-height:42px;min-width:58px;padding-block:3px}
+.mobile-orders .mobile-order .order-quantity strong{font-size:1.24rem}
+.mobile-orders .order-quantity[data-quantity="2"]{min-width:67px;min-height:47px}
+.mobile-orders .mobile-order .order-quantity[data-quantity="2"] strong{font-size:1.58rem}
+.packing-unit{display:flex;justify-content:space-between;gap:4px;align-items:center;padding:0 2px;color:#eef8e8;font-size:.75rem}
+.packing-unit>span{color:#bdd1bf;font-size:.68rem}
+.mobile-pack-actions{align-items:stretch}
+.packed-count{flex:none;min-width:54px;padding:3px 5px;display:grid;place-content:center;justify-items:center;
+  color:#eef7e6;border:1px solid #51735a;border-radius:8px;background:#2a4031;font-variant-numeric:tabular-nums}
+.packed-count strong{font-size:.92rem;line-height:1}
+.packed-count small{font-size:.62rem}
+.mobile-pack-actions .mobile-secondary{min-width:74px;max-width:98px;flex:0 1 auto;line-height:1.1;padding-inline:4px}
+.mobile-pack-actions .mobile-action{padding-inline:4px;font-size:.76rem;line-height:1.12;min-width:0}
+.mobile-flow .printers.plate-lanes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mobile-flow .plate-lanes button{display:grid;justify-items:center;align-content:center;gap:3px;font-size:.77rem}
+.plate-lanes small{font-size:.67rem;opacity:.86}
+.mobile-orders{max-height:min(37dvh,260px)}
+
+#scenePoster{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;border-radius:0;background:#a5b4a7;overflow:hidden}
+#scenePoster img{width:100%;height:100%;min-height:0;object-fit:contain}
+.mobile-flow:not([data-model-ready=true]) #scene{visibility:hidden}
+.mobile-flow #startup{z-index:1}
+.mobile-flow .mobile-orders .mobile-order{min-height:59px}
+.mobile-orders .magnet-order img,.selected-order img[src$="order-magnet.webp"]{object-fit:cover;object-position:center 59%;border-radius:6px}
+.selected-order{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 7px;border:1px solid #68816d;background:#293b30;border-radius:10px}
+.selected-order img{width:50px;height:51px;object-fit:contain}
+.selected-order strong,.selected-order small{display:block}
+.selected-order small{font-size:.69rem;color:var(--muted);margin-top:2px}
+.selected-order .order-quantity{min-height:45px;min-width:60px}
+.mobile-flow .selected-order .order-quantity strong{font-size:1.5rem}
+
+.mobile-header-actions{display:flex;align-items:center;gap:5px}
+#demoButton{padding-inline:7px;background:#d3e8bb;color:#203221;white-space:nowrap;border:1px solid #d3e8bb}
+#demoButton svg{width:15px;height:15px}
+.mobile-flow[data-demo] .tab:disabled{opacity:1;cursor:default}
+.mobile-flow[data-demo] #scene{pointer-events:none}
+@media(max-width:365px){
+  .mobile-flow .header{padding-inline:7px;gap:5px}
+  .mobile-header-actions{gap:4px}
+  .mobile-header-actions .subtle{padding-inline:5px;gap:3px}
+}
+
+.navigation-mode{display:inline-flex;flex:none;align-items:center;padding:2px;gap:1px;border:1px solid #476554;
+  border-radius:8px;background:#203229}
+.navigation-mode button{min-height:36px;padding:3px 6px;border:0;border-radius:5px;
+  font-size:.67rem;font-weight:780;background:transparent;color:#e1eee2}
+.navigation-mode button[aria-pressed=true]{background:#d3e8bb;color:#203221}
+@media(max-width:475px){
+  .mobile-flow .header{gap:5px;padding-inline:8px}
+  .mobile-flow .header .identity{gap:5px}
+  .mobile-flow .header .brand{width:29px;height:29px;font-size:.97rem;border-radius:7px}
+  .mobile-flow .header .identity strong{font-size:.70rem}
+  .mobile-flow .header .identity small{display:none}
+  .mobile-header-actions .subtle{font-size:.70rem;padding-inline:7px;white-space:nowrap}
+  .mobile-header-actions #printerNav svg,.mobile-header-actions #demoButton svg{display:none}
+}
+@media(max-width:372px){
+  .mobile-flow .header .identity>div{display:none}
+  .mobile-flow .header .identity strong{font-size:.65rem}
+  .navigation-mode button{padding-inline:6px}
+}
+
+.device-nav,.camera-angles,.print-actions{display:flex;gap:6px}
+.device-nav button,.camera-angles button,.print-actions button{flex:1 1 0;min-width:0}
+.device-nav button[aria-pressed=true],.camera-angles button[aria-pressed=true]{background:#d3e8bb;color:#203221}
+.saved-print{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;font-size:.76rem;font-weight:750}
+.saved-print select{width:100%;min-height:44px;border:1px solid #63816b;border-radius:8px;padding:3px 7px;
+  background:#26392d;color:#f1f6ec;font:700 .85rem system-ui}
+.print-profile,.print-readout span{font-size:.72rem;color:#d3e1d3}
+.print-readout{display:flex;align-items:center;min-height:20px;gap:8px}
+.print-readout progress{flex:1 1 auto;min-width:0;accent-color:#c9dfbc}
+.print-readout span{flex:none;font-variant-numeric:tabular-nums}
+.mobile-flow[data-screen=titan] #viewport{container-type:size;display:grid;place-items:center;background:#17241c}
+.mobile-flow[data-screen=titan] #scene{width:min(100cqw,177.78cqh);height:min(56.25cqw,100cqh);pointer-events:none}
+#cameraStamp{position:absolute;top:8px;left:9px;background:#20342bf5;border:1px solid #63816b;
+  border-radius:7px;padding:5px 8px;color:#edf6e8;font-size:.76rem}
+.mobile-flow[data-demo=assembly] #motionCue{top:auto;bottom:8px;width:max-content;max-width:calc(100% - 20px)}
+.mobile-flow[data-demo=assembly] #motionCue svg{flex:none}
+
+/* Device workspace uses the shop palette in a separate, high-contrast console. */
+.mobile-flow:is([data-screen=printers]:not([data-demo]),[data-screen=titan]) #dock{
+  --device-ink:#e8f3f0;
+  --device-muted:#a8c1bd;
+  --device-line:#355653;
+  --device-teal:#8fe4cd;
+  color:var(--device-ink);
+  background:#142524;
+  gap:8px;
+  padding:9px 10px max(9px,env(safe-area-inset-bottom));
+}
+.mobile-flow:is([data-screen=printers]:not([data-demo]),[data-screen=titan]) #viewport{background-color:#142524}
+.device-top,.device-title,.lane-name,.lane-state,.console-job-title,.console-estimate,.console-summary{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.device-title{justify-content:flex-start;flex-wrap:wrap}
+.device-title strong{font-size:1.12rem;line-height:1.05;letter-spacing:-.02em}
+.device-title small,.console-summary small{font-size:.69rem;color:var(--device-muted)}
+.device-top .device-nav{gap:2px;padding:2px;border:1px solid var(--device-line);border-radius:10px;background:#0f1c1f}
+.device-top .device-nav button{min-height:40px;padding:3px 8px;background:transparent;border:0;font-size:.7rem;flex:none;color:var(--device-muted)}
+.device-top .device-nav button[aria-pressed=true]{background:#2b4a48;color:var(--device-ink)}
+.device-top .device-nav svg{width:15px;height:15px}
+.console-printers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.console-printer{display:grid;min-width:0;min-height:60px;gap:5px;padding:7px 6px 6px;text-align:left;
+  background:#203636;color:var(--device-ink);border:1px solid var(--device-line);border-radius:9px}
+.console-printer[aria-pressed=true]{background:#294642;border-color:var(--device-teal);box-shadow:inset 0 0 0 1px #8fe4cd40}
+.lane-name strong{font-size:.8rem;white-space:nowrap}
+.lane-name small{color:var(--device-muted);font-size:.61rem}
+.lane-state{justify-content:flex-start;gap:3px;color:var(--device-muted);line-height:1;font-size:.62rem}
+.lane-state [data-lane-percent]{margin-left:auto;font-variant-numeric:tabular-nums}
+.phase-dot{display:inline-block;flex:none;width:6px;height:6px;border-radius:50%;background:#89a5a0}
+[data-phase=printing] .phase-dot,[data-phase=complete] .phase-dot{background:#91efcb}
+[data-phase=paused] .phase-dot{background:#f6cd84}
+[data-phase=cancelled] .phase-dot,[data-phase=error] .phase-dot{background:#f4a49b}
+.console-printer progress{width:100%;height:4px;accent-color:var(--device-teal)}
+.console-summary,.console-job{border:1px solid var(--device-line);border-radius:11px;background:#192e2e;padding:8px}
+.console-summary strong,.console-summary small{display:block}
+.console-job{display:grid;gap:6px}
+.console-job-title strong{font-size:.91rem}
+.console-job-title strong small{font-size:.68rem;color:var(--device-muted);font-weight:650}
+.console-status{display:flex;gap:5px;align-items:center;color:var(--device-ink);font-weight:750;font-size:.68rem}
+.console-estimate{color:var(--device-muted);font-size:.69rem;font-variant-numeric:tabular-nums}
+.console-job .saved-print{grid-template-columns:auto minmax(0,1fr);color:var(--device-muted);font-size:.72rem;gap:7px}
+.console-job .saved-print select{min-height:40px;background:#122727;border-color:var(--device-line);color:var(--device-ink)}
+.console-job .saved-print select:disabled{opacity:.95}
+.console-job .print-readout progress{accent-color:var(--device-teal)}
+.console-job .print-readout span{color:var(--device-muted)}
+.console-job .mobile-action{background:var(--device-teal);border-color:var(--device-teal);color:#102b25}
+.console-job .mobile-secondary,.console-summary .mobile-secondary{border-color:var(--device-line);background:#24403f}
+.console-job .console-stop{color:#ffd0c9;background:#432d2c;border-color:#744743}
+.console-summary .console-start-all{min-width:92px}
+#printerStamp,#cameraStamp{position:absolute;top:10px;left:10px;background:#162c2aee;border:1px solid #52746f;
+  border-radius:8px;color:#e6f6f4;padding:5px 8px;font-size:.72rem;font-weight:730}
+.mobile-flow[data-screen=titan] .camera-angles button[aria-pressed=true]{background:#8fe4cd;color:#102b25}
+@media(max-width:365px){
+  .console-printer{padding-inline:5px}
+  .lane-name{gap:2px}
+  .lane-name strong{font-size:.72rem}
+  .device-top .device-nav button{padding-inline:6px}
+}
+@media(min-width:830px){
+  #workshop.mobile-flow:is([data-screen=printers]:not([data-demo]),[data-screen=titan]){
+    grid-template-columns:minmax(0,1fr) min(420px,39vw)
+  }
+  .mobile-flow:is([data-screen=printers]:not([data-demo]),[data-screen=titan]) #dock{padding:14px;gap:11px}
+  .device-top .device-nav button{min-height:44px}
+  .console-printer{min-height:70px;padding:9px}
+}
+.console-printer[aria-pressed=true],.console-printer[aria-pressed=true] .lane-name strong{color:#e8fff8}
+
+/* The workshop viewport is the home surface. Tools live in a persistent dock. */
+#workshop.mobile-flow{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(140px,1fr) auto auto;
+}
+.mobile-flow .header{grid-column:1/-1;grid-row:1;padding-inline:12px}
+.mobile-flow #viewport{grid-column:1;grid-row:2}
+.mobile-flow #dock{grid-column:1;grid-row:3;max-height:min(47dvh,365px);overflow:auto}
+.mobile-flow #workflow{
+  grid-column:1/-1;grid-row:4;align-self:end;width:100%;max-width:none;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:5px;padding:5px 8px max(6px,env(safe-area-inset-bottom));
+  border-top:1px solid #566e5c;background:#17261e;
+}
+.mobile-flow #workflow .tab{
+  border-radius:8px;min-height:48px;gap:3px;flex:none;padding:3px;
+  font-size:.68rem;display:flex;flex-direction:column;background:#21372a;color:#eff7ef;
+}
+.mobile-flow #workflow .tab[aria-current=true]{background:#d1e7be;color:#233622}
+.mobile-flow #workflow .tab svg{width:17px;height:17px}
+/* Bottom-tab pictures (tab-icons, 20 Dec 2026): one matched set of color pictures on a light tile, so the black mailer and
+   the dark camera read on the dark tabs too. The chosen tab keeps its light green and gets a green ring round its picture. */
+.mobile-flow #workflow .tab{gap:2px;padding:3px 3px 2px}
+.mobile-flow #workflow .tab-pic{width:36px;height:36px;flex:none;display:block;border-radius:9px;overflow:hidden;
+  background:linear-gradient(#fbf8f0,#e3ddcf);box-shadow:inset 0 0 0 1px #0000001a,0 1px 2px #0006}
+.mobile-flow #workflow .tab-pic img{width:100%;height:100%;display:block;pointer-events:none}
+.mobile-flow #workflow .tab[aria-current=true] .tab-pic{box-shadow:inset 0 0 0 1px #0000001a,0 0 0 2px #2f5a37}
+@media(max-width:355px),(max-height:680px){.mobile-flow #workflow .tab-pic{width:32px;height:32px;border-radius:8px}}
+@media(min-width:830px){.mobile-flow #workflow .tab-pic{width:30px;height:30px;border-radius:8px}}
+/* Anthony, 19 Dec 2026 (summary): joysticks and height stay on screen in Orbit too, next to finger orbit, pan and zoom. */
+#shopGuide{
+  position:absolute;top:10px;left:10px;margin:0;padding:5px 8px;pointer-events:none;
+  color:#f2f9f2;background:#20382bf0;border:1px solid #64806a;border-radius:8px;font-size:.72rem;font-weight:700;
+}
+.tv-panel-head{display:flex;justify-content:space-between;align-items:center;padding:1px 3px 3px}
+.tv-panel-head strong,.tv-panel-head small{display:block}
+.tv-panel-head small{font-size:.67rem;color:#bed2c3;margin-top:2px}
+.tv-panel-head svg{color:#d1e7be}
+.mobile-flow .tv-back{
+  width:max-content;min-height:40px;display:flex;align-items:center;gap:5px;
+  padding:4px 8px;font-size:.78rem;font-weight:750;
+}
+.tv-back svg{width:15px;height:15px}
+@media(max-width:370px){
+  .mobile-flow .header .identity>div{display:block}
+}
+@media(min-width:830px){
+  #workshop.mobile-flow,#workshop.mobile-flow:is([data-screen=printers]:not([data-demo]),[data-screen=titan]){
+    grid-template-columns:minmax(0,1fr) min(390px,35vw);grid-template-rows:auto minmax(0,1fr) auto;
+  }
+  #workshop.mobile-flow[data-screen=shop]{grid-template-columns:minmax(0,1fr)}
+  .mobile-flow #viewport{grid-row:2;grid-column:1}
+  .mobile-flow #dock{grid-row:2;grid-column:2;max-height:100%}
+  .mobile-flow #workflow{grid-row:3;grid-column:1/-1;grid-template-columns:repeat(4,minmax(90px,145px));justify-content:center}
+  .mobile-flow #workflow .tab{flex-direction:row;gap:7px;font-size:.76rem}
+}
+
+/* A compact, light device console paired with the virtual scene monitor. */
+.mobile-flow:is([data-screen=printers]:not([data-demo]),[data-screen=titan]) #dock{
+  color-scheme:light;--device-ink:#1c2935;--device-muted:#455769;--device-line:#cbd5de;--device-teal:#2159aa;
+  color:var(--device-ink);background:#edf2f6;border-color:#c0ced9;
+}
+.mobile-flow :is(.console-printer,.console-summary,.console-job){
+  color:var(--device-ink);background:#fff;border-color:var(--device-line);border-radius:7px;
+}
+.mobile-flow .console-printer[aria-pressed=true]{
+  color:var(--device-ink);background:#eef6ff;border-color:#5283c6;box-shadow:inset 0 0 0 1px #5283c629
+}
+.mobile-flow .console-printer[aria-pressed=true] .lane-name strong{color:#1c2935}
+.mobile-flow .device-top .device-nav{border-color:var(--device-line);background:#e3eaf1;border-radius:7px}
+.mobile-flow .device-top .device-nav button{color:var(--device-muted);border-radius:5px}
+.mobile-flow .device-top .device-nav button[aria-pressed=true]{color:#153d74;background:#fff}
+.mobile-flow .console-job .saved-print select{color:var(--device-ink);background:#f6f8fb;border-color:var(--device-line);font-size:.8rem}
+.mobile-flow .console-job .mobile-action,.mobile-flow[data-screen=titan]:not([data-demo]) #dock > .mobile-action{
+  background:#2159aa;color:white;border-color:#2159aa;border-radius:6px;
+}
+.mobile-flow .console-job .mobile-secondary,.mobile-flow .console-summary .mobile-secondary,
+.mobile-flow .camera-angles button{background:#f6f8fb;color:#253854;border-color:#bbcad9;border-radius:6px}
+.mobile-flow .console-job .console-stop{background:#fceeed;color:#842f30;border-color:#e5b4b4}
+.mobile-flow .camera-angles button[aria-pressed=true]{background:#e4f1ff;color:#153d74;border-color:#5182c8}
+.mobile-flow[data-screen=titan] .packing-unit,.mobile-flow[data-screen=titan] .packing-unit span,
+.mobile-flow[data-screen=titan] .print-readout span{color:var(--device-ink)}
+.mobile-flow[data-screen=titan] .print-readout progress{accent-color:#2159aa}
+.mobile-flow .phase-dot{background:#668096}
+.mobile-flow [data-phase=printing] .phase-dot,.mobile-flow [data-phase=complete] .phase-dot{background:#198868}
+.mobile-flow [data-phase=paused] .phase-dot{background:#965c00}
+.mobile-flow :is([data-phase=cancelled],[data-phase=error]) .phase-dot{background:#a93c40}
+
+.tv-print-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-block:3px 6px}
+.tv-print-summary[hidden]{display:none}
+.tv-print-summary span{border-radius:6px;background:#25484c;padding:4px 6px}
+.tv-print-summary strong,.tv-print-summary small{display:block}
+.tv-print-summary strong{font-size:.73rem}
+.tv-print-summary small{font-size:.68rem;color:#d2e8df}
+
+#paintPending{position:absolute;z-index:4;right:8px;top:10px;min-height:42px;background:#233e30;color:white;font:600 13px system-ui;border-radius:9px;border:1px solid #ffffff55;padding:0 12px}
+#workshop:not([data-screen=shop]) #paintPending,body:has(#b19ScreenX:not([hidden])) #paintPending{display:none}
+#workshop .console-printers{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#workshop .console-printer{min-height:50px;padding:5px 6px;gap:2px;align-content:center}
+#workshop .console-printer .lane-name strong{font-size:.82rem}
+#workshop .console-printer .lane-state{font-size:.69rem;white-space:nowrap}
+#workshop .console-printer:last-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding-inline:12px;min-height:44px}
+#workshop .console-printer:active,#workflow .tab:active{filter:brightness(.88)}
+#workshop.mobile-flow[data-screen=printers]:not([data-demo]) #dock{max-height:53dvh;gap:6px;padding:8px 10px;overflow-y:auto}
+@media(max-height:690px){#workshop.mobile-flow[data-screen=printers]:not([data-demo]) #dock{gap:4px;padding:5px 8px}.mobile-flow .console-summary{padding:5px 8px}}
+
+/* Keep the TV and the original remote unobstructed in the modal. Anthony, 20 Dec 2026 (summary): nothing behind the
+   remote while it is in use, so the tabs, the Ask Gabe pill and any open card step aside too until it closes. */
+body:has(#tvRemote[open]) :is(#selectionDone,#controls,#shopGuide,#paintPending,#paintArea,#workflow,.ag-float-pill,.paint-card,#cornerShelfCard){visibility:hidden!important}
+
+#workshop .console-printer .lane-name small{line-height:1.15}
+#workshop .console-printer .lane-state{color:#465963}
+#workshop .console-printer[aria-pressed=true] .lane-state{color:#214c65}
+#workshop .console-printer .lane-name strong{font-size:clamp(13px,3.7vw,15px)}
+#workshop .console-printer progress{max-width:100%;min-width:0}
+#workshop .console-printer{touch-action:manipulation}
+
+/* The shop connection chip belongs on the shop overview, away from tool controls. */
+@media(max-width:950px){
+body:has(#workshop:not([data-screen=shop]),#b19ScreenX:not([hidden]),#tvRemote[open],.paint-card:not([hidden]),#cornerShelfCard:not([hidden])) :is(#b19ShopLink,#b19ShopLinkNote){display:none!important}
+body #b19ShopLink{top:calc(env(safe-area-inset-top,0px) + 116px)!important}
+body #b19ShopLinkNote{top:calc(env(safe-area-inset-top,0px) + 150px)!important}
+body:has(#b19ScreenX:not([hidden])) :is(#controls,#selectionDone,#shopGuide){visibility:hidden!important}
+#workshop[data-screen=printers] #selectionDone{bottom:6px;left:auto;right:6px;transform:none;min-width:76px;padding-inline:9px}
+}
+/* Keep the actual printer display free of practice controls, even on the short phone. */
+@media(max-width:650px) {
+ body #b19ScreenBar:not([hidden]){bottom:calc(70px + env(safe-area-inset-bottom));flex-direction:row;align-items:center;gap:5px}
+ body #b19ScreenBar .name{position:fixed;top:calc(var(--printer-header-bottom,53px) + 8px);left:10px;max-width:calc(100vw - 92px);line-height:1.18;background:#161916ed;border-radius:6px;padding:4px 7px}
+ body #b19ScreenBar .row{align-self:center;gap:4px}
+ body #b19ScreenBar .row:empty{display:none}
+ body #b19ScreenBar .row button,body #b19ScreenBar .row .hint{min-width:44px;height:44px;padding-inline:6px}
+ body #b19ScreenBar .row .hint{box-sizing:border-box}
+ body #tvRemote{width:min(368px,calc(100% - 12px))}
+ body #tvRemote .twin-status{gap:3px;font-size:10px}
+ body #tvRemote .twin-status strong{letter-spacing:0}
+ body #tvRemote .remote-footer a{white-space:nowrap}
+}
+
+/* Option A. The printer device and live-camera routes are independent. */
+#workshop.mobile-flow[data-screen=cameras],#workshop.mobile-flow[data-screen=bulb]{height:100dvh;max-height:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;margin:0;gap:0;padding:0;background:#090e0e;overflow:hidden}
+#workshop[data-screen=cameras]>.header,#workshop[data-screen=bulb]>.header{display:none}
+#workshop[data-screen=cameras] #viewport{grid-area:1/1;visibility:hidden;pointer-events:none}
+#workshop:is([data-screen=cameras],[data-screen=bulb]) #workflow{grid-area:2/1;margin:0;position:relative;align-self:stretch;max-width:none}
+#workshop[data-camera-full] #workflow{display:none}
+#shopCams{grid-area:1/1;position:relative;min-height:0;min-width:0;z-index:20;color:#fff;background:#090e0e}
+#workshop.mobile-flow[data-screen=bulb]{grid-template-rows:minmax(96px,29dvh) minmax(0,1fr) auto}
+#workshop[data-screen=bulb] #viewport{grid-area:1/1}
+#workshop[data-screen=bulb] #bulbcamPanel{grid-area:2/1;overflow:auto;min-height:0}
+#workshop[data-screen=bulb] #workflow{grid-row:3}
+
+/* Actual printer model renders share the same actions in all three layouts. */
+#workshop .fleet-back{display:flex;align-items:center;justify-content:flex-start;padding:0 10px;min-height:44px;background:white;color:#13564e;border:1px solid #cfdad9;font-weight:650}
+#workshop[data-fleet]{--slot:clamp(42px,6dvh,60px);--gutter:clamp(4px,0.8dvh,8px)}
+#workshop[data-fleet] #dock{background:#eef3f3;display:flex;flex-direction:column;gap:var(--gutter);padding:var(--gutter) 10px;max-height:65dvh}
+#workshop[data-fleet] .console-printers{gap:var(--gutter)}
+#workshop[data-fleet] .console-printer{
+ position:relative;display:grid;align-items:center;justify-items:center;justify-content:stretch;
+ grid-template-columns:minmax(0,1fr);gap:3px;min-height:0;background:white;border:1px solid #d0dcdb;border-radius:11px;
+ color:#172d2c;padding:6px;box-shadow:0 1px 2px #1429210a;touch-action:manipulation
+}
+#workshop[data-fleet] .console-printer:active{background:#d9f1ec;border-color:#45897f}
+.machine-icon{width:100%;height:var(--slot);object-fit:contain;filter:drop-shadow(0 2px 1px #0f201421)}
+#workshop[data-fleet] .lane-name strong{font-weight:710;line-height:1.14;font-size:clamp(13px,3.7vw,16px);letter-spacing:-.02em}
+#workshop[data-fleet] .lane-name small{display:none}
+#workshop[data-fleet] .lane-state{font-size:11px;line-height:1.15;gap:4px;font-weight:510;color:#526869}
+#workshop[data-fleet] .phase-dot{background:#148573}
+#workshop[data-fleet] .console-printer:not([data-phase=printing]):not([data-phase=paused]) :is(progress,[data-lane-percent]){display:none}
+#workshop[data-fleet] .console-printer progress{position:absolute;bottom:1px;left:8%;width:84%;height:3px}
+#workshop[data-fleet] .console-printer:last-child{grid-column:1/-1;grid-template-columns:1fr auto auto;justify-items:start;gap:10px;padding:3px 12px;min-height:45px}
+#workshop[data-fleet] .console-printer:last-child .machine-icon{height:calc(var(--slot)*.9);object-position:right center}
+#workshop[data-fleet] .console-printer:last-child .lane-state{margin-right:auto;min-width:31vw}
+#workshop[data-fleet] .console-summary{padding:0 2px 0 4px;border:0;background:none;min-height:44px;gap:8px;flex:none}
+#workshop[data-fleet] .console-summary strong{font-size:15px}
+#workshop[data-fleet] .console-summary small{font-size:11px;color:#496063}
+#workshop[data-fleet] .console-summary button{background:#1d4941;color:#fff;min-height:44px;border:none;padding-inline:14px}
+#workshop[data-fleet][data-layout=b] .console-printers{grid-template-columns:repeat(2,minmax(0,1fr))}
+#workshop[data-fleet][data-layout=b] .console-printer{grid-template-columns:minmax(38px,34%) 1fr;grid-template-rows:auto auto;gap:3px 5px;justify-items:start;text-align:left;padding:4px 6px}
+#workshop[data-fleet][data-layout=b] .console-printer .machine-icon{grid-row:1/3;height:clamp(43px,6.5dvh,66px)}
+#workshop[data-fleet][data-layout=b] .lane-name{align-self:end}
+#workshop[data-fleet][data-layout=b] .lane-state{align-self:start;min-width:0}
+#workshop[data-fleet][data-layout=b] .console-printer:last-child{grid-template-columns:calc((100% - 19px)*.17) 1fr}
+#workshop[data-fleet][data-layout=b] .console-printer:last-child .machine-icon{object-position:center}
+#workshop[data-fleet][data-layout=c] .console-printers{grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+#workshop[data-fleet][data-layout=c] .console-printer{grid-column:span 3;padding:5px 2px;gap:4px}
+#workshop[data-fleet][data-layout=c] .console-printer:nth-child(n+5){grid-column:span 4}
+#workshop[data-fleet][data-layout=c] .console-printer:last-child{display:grid;grid-template-columns:1fr;justify-items:center}
+#workshop[data-fleet][data-layout=c] .machine-icon{height:clamp(43px,7.9dvh,80px);object-position:center}
+#workshop[data-fleet][data-layout=c] .lane-name strong{font-size:clamp(11px,3.2vw,15px)}
+#workshop[data-fleet][data-layout=c] .console-printer .lane-state{margin:0;min-width:0;font-size:10px}
+#workshop[data-fleet][data-layout=c] .console-printer:last-child .machine-icon{object-position:center;height:clamp(43px,7.9dvh,80px)}
+@media(max-height:690px){
+ #workshop[data-fleet] .console-printer{padding:4px;gap:2px}
+ #workshop[data-fleet] #dock{padding:5px 8px;gap:4px}
+}
+@media(min-width:830px){#workshop[data-fleet] .console-printer:last-child .lane-state{min-width:0}#workshop[data-fleet] #dock{max-height:none}}
+
+#workshop[data-fleet][data-layout=b] .console-printer:last-child{grid-template-columns:calc((100% - 19px)*.17) 1fr auto}
+#workshop[data-fleet][data-layout=b] .console-printer:after{content:"";position:absolute;right:10px;top:calc(50% - 4px);width:6px;height:6px;border:solid #8b9c9a;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+#workshop[data-fleet][data-layout=b] .console-printer[data-phase=printing]:after{display:none}
+#workshop[data-fleet][data-layout=c] .console-printer:nth-child(4){grid-column:span 3}
+#workshop[data-fleet][data-layout=c] .console-printer:nth-child(4) .lane-name strong{font-size:clamp(11px,3.2vw,15px)}
+/* 20 Dec 2026: Titan-4 makes 8 printers, two rows of four */
+#workshop[data-fleet][data-layout=c] .console-printers:has(>.console-printer:nth-child(8)) .console-printer{grid-column:span 3}
+#workshop[data-fleet][data-layout=c] .console-printer:last-child .lane-state{margin:0;min-width:0}
+#workshop.mobile-flow[data-fleet][data-screen=printers]:not([data-demo]) #dock{max-height:61dvh}
+@media(max-height:600px){#workshop[data-fleet]{--slot:37px}#workshop[data-fleet] .console-printers{gap:3px}#workshop[data-fleet][data-layout=b] .console-printer .machine-icon{height:38px}}
+#workshop[data-fleet][data-layout=b] .console-printer:last-child{grid-template-columns:calc((100% - 19px)*.17) 1fr;grid-template-rows:auto auto}
+#workshop[data-fleet][data-layout=b] .console-printer:last-child .lane-state{grid-column:2;grid-row:2;margin:0}
+@media(max-width:355px){#workshop[data-fleet][data-layout=b] .console-printer:after{display:none}}
+/* Use the existing shop marks with a clean view of the printer. Only the thumbnails omit spools. */
+.machine-art{display:flex;width:100%;min-width:0;height:var(--slot);align-items:center;justify-content:center;gap:4px;position:relative;pointer-events:none}
+#workshop[data-fleet] .console-printer .machine-art .machine-icon{width:auto;height:100%;max-width:100%;object-position:center;min-width:0}
+.machine-logo{height:100%;width:auto;max-width:48%;object-fit:contain;min-width:0}
+#workshop[data-layout=a] .machine-art:has(.machine-logo) .machine-icon{max-width:51%}
+#workshop[data-layout=a] .console-printer:last-child .machine-art{justify-content:flex-end;height:calc(var(--slot)*.9)}
+#workshop[data-layout=b] .machine-art{grid-row:1/3;height:clamp(43px,6.5dvh,66px)}
+#workshop[data-layout=b] .machine-art:has(.machine-logo) .machine-icon{display:none}
+#workshop[data-layout=b] .machine-logo{max-width:100%;width:100%;height:96%}
+#workshop[data-layout=c] .machine-art{height:clamp(43px,7.9dvh,80px)}
+#workshop[data-layout=c] .machine-art:has(.machine-logo){padding-right:12px}
+#workshop[data-layout=c] .machine-logo{position:absolute;top:-2px;right:0;width:clamp(27px,8.5vw,39px);height:auto;aspect-ratio:1;background:white;border:1px solid #d6dfdc;border-radius:50%;padding:1px;box-shadow:0 1px 2px #1e332415}
+@media(max-height:600px){#workshop[data-layout=b] .machine-art{height:38px}}
+/* A fine dark edge keeps the ivory emblems legible on white. */
+.machine-logo:is([src*="mark-hawk"],[src*="mark-bones"]){filter:drop-shadow(0 0 .7px #494234) drop-shadow(0 1px 1px #2b302c70)}
+#workshop[data-fleet][data-layout=c] .machine-logo:is([src*="mark-hawk"],[src*="mark-bones"]){filter:none;background:#3b4745;border-color:white;padding:2px}
+
+.workshop-info{width:min(360px,100%);max-height:min(45dvh,320px);overflow:auto;overscroll-behavior:contain;padding:12px 14px 0;
+  background:#fff;color:#172d28;border:1px solid #d8e4df;border-radius:17px;box-shadow:0 4px 18px #081b2230;font:500 13px/1.4 system-ui,sans-serif}
+.workshop-info header{display:flex;align-items:center;gap:12px}
+.workshop-info .paint-sample{display:grid;place-items:center;width:42px;height:48px;background:#f1f5f3;border-radius:11px;flex:none}
+.workshop-info .paint-sample svg{width:25px;height:25px;color:#33564b}
+.workshop-info .paint-sample i{width:29px;height:29px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002,0 0 0 3px white}
+.workshop-info small{display:block;color:#49665b;font-size:11px;letter-spacing:.055em;font-weight:700;text-transform:uppercase}
+.workshop-info h3{font-size:16px;line-height:1.2;letter-spacing:-.025em;margin:3px 0 0;color:#192c29}
+.workshop-info .paint-x{align-self:flex-start;min-height:44px;min-width:44px;margin:-8px -10px 0 auto;font:500 25px/1 system-ui;color:#34544b;border:0;background:transparent;cursor:pointer}
+.workshop-info details{margin-top:10px;border-top:1px solid #e2ebe7}
+.workshop-info summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:44px;gap:6px;color:#4c655d;font-size:12px;list-style:none}
+.workshop-info summary::-webkit-details-marker{display:none}
+.workshop-info summary strong{margin-left:auto;color:#096759;white-space:nowrap}
+.workshop-info summary strong:after{content:' ＋'}
+.workshop-info details[open] summary strong:after{content:' −'}
+.workshop-info dl{margin:0 0 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px}
+.workshop-info dt{color:#4c655d;font-weight:650}
+.workshop-info dd{margin:0;overflow-wrap:anywhere}
+
+#cornerShelfCard{position:absolute;top:60px;right:10px;z-index:3;width:min(360px,calc(100% - 20px))}
+#viewport:has(#cornerShelfCard:not([hidden])) #selectionDone{display:none}
+.workshop-info[hidden]{display:none}
+
+/* Individual can details. Keep navigation and the selected can unobstructed. */
+.paint-card[data-card]{margin-inline:auto;padding:0;max-height:min(52dvh,398px);border-radius:18px;box-shadow:0 5px 20px #0b191f35;scrollbar-width:thin}
+.paint-card[data-card] header{gap:11px;padding:12px}
+.paint-card[data-card] small{font-size:11px;text-transform:none;letter-spacing:.01em}
+.paint-card[data-card] h3{font-size:16px;line-height:1.18;margin:3px 0 0}
+.paint-card[data-card] .paint-x{flex:none;margin:-7px -9px 0 auto}
+.paint-card[data-card] details{margin:0;padding:0 13px}
+.paint-card[data-card] summary{gap:7px;font-size:12px}
+.paint-card[data-card] dl{font-size:13px;grid-template-columns:auto minmax(0,1fr);gap:9px;padding:9px 0}
+.can-visual{display:grid;place-items:center;flex:none}
+.can-visual svg{width:23px;height:23px}
+.cap-dot{display:block;flex:none;width:17px;height:17px;border-radius:50%;box-shadow:0 0 0 1px #101b2526,inset 0 0 0 1px #fffa}
+.can-facts,.cap-fact{display:flex;align-items:center;gap:6px}
+.can-facts>span+span:before{content:'·';padding-right:5px}
+.mini-can{display:flex;flex-direction:column;width:30px;align-items:center;filter:drop-shadow(0 3px 2px #1020202b)}
+.mini-can:before{content:'';width:98%;height:17px;background:linear-gradient(90deg,#0002,#fff3 24%,transparent 45%,#0001 94%),var(--sample);box-shadow:inset 0 0 0 1px #343c421c;border-radius:4px 4px 1px 1px}
+.mini-can.uncapped:before{width:8px;height:9px;border-radius:2px;border-bottom:5px solid #acb6bc}
+.mini-can i{width:100%;aspect-ratio:.61;background-color:#fafaf8;box-shadow:inset 5px 0 5px -4px #0006,inset -6px 0 6px -4px #0005;border-radius:4px;border-block:2px solid #bac1c4}
+.paint-card[data-card=a]{background:#142727f7;border-color:#ffffff35;color:white;border-radius:15px}
+.paint-card[data-card=a] :is(h3,.paint-x,dt,dd){color:white}
+.paint-card[data-card=a] :is(small,summary strong){color:#bfe9dc}
+.paint-card[data-card=a] .can-visual{width:30px}
+.paint-card[data-card=a] .cap-dot{width:25px;height:25px;box-shadow:0 0 0 2px white}
+.paint-card[data-card=a] header{padding:10px 92px 10px 12px;min-height:68px;gap:10px}
+.paint-card[data-card=a] h3{font-size:14px}
+.paint-card[data-card=a] .paint-x{position:absolute;right:0;top:0;margin:0;height:66px}
+.paint-card[data-card=a] details{border:0}
+.paint-card[data-card=a]>details>summary{position:absolute;right:43px;top:0;min-height:66px;width:44px;justify-content:center}
+.paint-card[data-card=a] summary strong{font-size:0;margin:0;display:grid;place-items:center;width:30px;height:30px;border:1px solid #bfe9dc88;border-radius:50%}
+.paint-card[data-card=a] summary strong:after{content:'i';font:700 17px Georgia}
+.paint-card[data-card=a] details[open] summary strong:after{content:'−';font:500 19px system-ui}
+.paint-card[data-card=a] :is(.cap-fact,.can-facts){display:none}
+.paint-card[data-card=a] dl{border-top:1px solid #fff3}
+.paint-card[data-card=a]{position:relative}
+#paintArea:has([data-card=b]:not([hidden])){bottom:78px;top:auto}
+.paint-card[data-card=b] header{padding:12px 12px 10px 16px;gap:16px}
+.paint-card[data-card=b] .mini-can{width:25px}
+.paint-card[data-card=b] .cap-fact{display:none}
+.paint-card[data-card=b] small{font-size:12px;color:#196552}
+.paint-card[data-card=b] summary{background:#f5f8f7;margin:0 -13px;padding:0 15px}
+.paint-card[data-card=c]{background:white}
+.paint-card[data-card=c] .can-visual{padding:10px 16px;background:#f1f5f6;border-radius:10px}
+.paint-card[data-card=c] h3{font-size:17px}
+.paint-card[data-card=c] .can-facts{position:relative}
+.paint-card[data-card=c] summary{flex-wrap:wrap;font-size:11px;padding:4px 0}
+.paint-card[data-card=c] .can-facts span+span:before{display:none}
+.paint-card[data-card=c] .can-facts span+span{background:#e7f3ef;border-radius:5px;padding:4px;color:#174f40}
+@media(max-width:365px){
+ .paint-card[data-card=c] .can-facts span:first-child{display:none}
+ .paint-card[data-card=c] h3{font-size:15px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #paintArea:has([data-card]:not([hidden])){top:5px;bottom:auto;align-items:flex-end}
+ .paint-card[data-card]{margin:0;width:44%;max-height:calc(100dvh - 190px)}
+ .paint-card[data-card] h3{font-size:13px}
+ .paint-card[data-card=c] .can-visual{padding:6px 9px}
+ .paint-card[data-card] header{gap:6px}
+}
+
+#viewport:has(.paint-card:not([hidden])) #shopGuide{display:none}
+.paint-card[data-card=c] .can-facts{display:none}
+.paint-card[data-card=c] .quick-facts{display:flex;gap:4px;justify-content:space-between;padding:0 14px 11px}
+.paint-card[data-card=c] .quick-facts>div+div{border-left:1px solid #e0e7e5;padding-left:10px}
+.paint-card[data-card=c] .quick-facts b{display:block;font-size:12px;margin-top:2px;letter-spacing:-.01em}
+.paint-card[data-card=c] summary{font-size:12px}
+.paint-card[data-card=a]{background:#162929}
+@media(max-width:350px){.paint-card[data-card=c] .quick-facts b{font-size:11px}}
+@media(orientation:landscape) and (max-height:520px){
+ .paint-card[data-card=c] .quick-facts{display:none}
+ .paint-card[data-card=c] .can-visual{display:none}
+ .paint-card[data-card] header{padding-block:6px}
+ .paint-card[data-card] summary{font-size:11px;min-height:40px}
+}
+
+.paint-card[data-card] .can-notes{padding:0;border-top:1px solid #78958d40}
+.paint-card[data-card] .can-notes summary{position:static;min-height:38px;width:auto;margin:0;padding:0;justify-content:space-between;font-weight:650;color:#146456;background:none}
+.paint-card[data-card] .can-notes summary:after{content:'+';font-size:18px}
+.paint-card[data-card] .can-notes[open] summary:after{content:'−'}
+.paint-card[data-card=a] .can-notes summary{color:#bfe9dc}
+.paint-card[data-card] dl{margin-bottom:0}
+/* Codex visual review, Rec 04 (21 Dec 2026, relayed by orchestrator 4). Anthony's standard: text at least 12 px, and fit by
+   shrinking before scrolling. The bottom tab words, the guide hint and the header wordmark go to 12 px. On narrow phones the
+   header's gaps shrink and the square "S" hides (the SWEATSHOP wordmark stays), so the name, Shop | Home and TV remote fit
+   on one row (at 320 px wide TV remote was cut off). Walk / Orbit / Recenter / Menu sizes are in camera-rig.mjs. */
+#workshop.mobile-flow #workflow .tab{font-size:.75rem}
+#workshop #shopGuide{font-size:.75rem}
+#workshop.mobile-flow .header .identity strong,#workshop.mobile-flow .header .identity .device-build{font-size:.75rem}
+@media(max-width:400px){
+  #workshop.mobile-flow .header{padding-inline:8px;gap:4px}
+  #workshop.mobile-flow .header .identity{gap:5px}
+  #workshop.mobile-flow .header .workshop-controls{gap:4px}
+}
+@media(min-width:341px) and (max-width:400px){#workshop #openTvRemote{padding-inline:10px}}
+@media(max-width:372px){
+  #workshop.mobile-flow .header .identity strong,#workshop.mobile-flow .header .identity .device-build{letter-spacing:.03em}
+}
+@media(max-width:355px){#workshop.mobile-flow .header .brand{display:none}}
+
+/* Add-on to the rec04-buttons-camera kit (Claude rec04-12px, 21 Dec 2026), for when that kit is applied instead of the
+   rec04-12px kit. Orchestrator 4's ask: the signed-out sign-in hint 11.84 -> 12 px, and the Bambu Handy and OrcaSlicer
+   screens kept exactly as they are.
+   - Tab words keep a 13 px line box (as before), so the tab row keeps its height and the 3D view and printer screens above
+     it do not move (with 12 px words and no line height, the row grows 2 px and every printer screen shifts).
+   - The header's narrower gap stays off the Printers screen. */
+#workshop.mobile-flow #workflow .tab .word{white-space:nowrap;line-height:13px}
+.mobile-flow #signinHint{font-size:12px}
+@media(max-width:400px){#workshop.mobile-flow[data-screen=printers]>.header{gap:5px}}

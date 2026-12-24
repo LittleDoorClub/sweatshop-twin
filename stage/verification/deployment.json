@@ -1,0 +1,16 @@
+{
+  "id": "0891f7bb-6c2f-44fa-aa5c-826622796d30",
+  "source": "wrangler",
+  "strategy": "percentage",
+  "author_email": "littledoorclub@gmail.com",
+  "annotations": {
+    "workers/triggered_by": "deployment"
+  },
+  "versions": [
+    {
+      "version_id": "0a1a6ba3-ea53-44f4-9ea6-07cf90d775c1",
+      "percentage": 100
+    }
+  ],
+  "created_on": "2026-12-19T03:35:52.067384Z"
+}

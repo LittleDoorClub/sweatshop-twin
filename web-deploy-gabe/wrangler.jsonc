@@ -1,0 +1,41 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sweatshop-gabe-b19",
+  "main": "gabe-worker.mjs",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "assets": { "directory": "workshop", "binding": "ASSETS", "run_worker_first": true },
+  // Gabe's own cloud slicer (20 Dec 2026): Worker sweatshop-slicer-gabe has no public address; this binding is the only way in.
+  // Secrets on this Worker: SLICER_GATE (same value as on sweatshop-slicer-gabe), PACK_SYNC_KEY (settings-sync helper).
+  // Shared orders Worker (21 Dec 2026, hub + backup; Anthony's pick relayed by orchestrator 3): orders, labels and keys
+  // live there, one copy for all three apps. Deploy sweatshop-orders (web-deploy-orders/) before this Worker.
+  "services": [ { "binding": "DOOR", "service": "sweatshop-camera-relay", "entrypoint": "PrinterView" }, { "binding": "CAM", "service": "sweatshop-camera-relay", "entrypoint": "ShopCamera" }, { "binding": "SLICER_GABE", "service": "sweatshop-slicer-gabe" }, { "binding": "ORCA_DESKTOP", "service": "sweatshop-orca-desktop", "entrypoint": "GabeWorkspace" }, { "binding": "ORCA_PERSONAL_DESKTOP", "service": "sweatshop-orca-desktop", "entrypoint": "AnthonyWorkspace" }, { "binding": "ORDERS", "service": "sweatshop-orders" } ],
+  // Virtual Gabe spending meter: ONE namespace bound to both Workers so the $10 cap counts both (20 Dec 2026).
+  "kv_namespaces": [ { "binding": "ASK_GABE_METER", "id": "1f84eb73f96c4ac58f3ff181487c0902" },
+    // Agent print requests (20 Dec 2026): KV sweatshop-print-requests, shared with the sweatshop-print-agent Worker.
+    { "binding": "PRINT_REQUESTS", "id": "6bfd4acb59964288911aca2bd741f924" } ],
+  "vars": {
+    "LABEL_BUY": "hub",
+    // Anthony, 20 Dec 2026 (to Gemini, summary): Gabe gets a free 10 days or $10 on Anthony's key, then it switches to Gabe's key
+    // (secret GABE_GEMINI_API_KEY) and Anthony's key turns off. First live deploy 20 Dec ~9:45 AM EST + 10 days. Keep this
+    // SAME value on every later deploy; recomputing it restarts the 10 days.
+    "ASK_GABE_TRIAL_END_ISO": "2026-12-30T14:45:00Z",
+    "ASK_GABE_TRIAL_MAX_USD": "10",
+    // 21 Dec 2026 (orchestrator 3, from vgabe-preview tests): same price as gemini-4-hydrogen, scored 99/120 vs 93/120 on the hardest questions, 94/94 recall.
+    "ASK_GABE_MODEL": "gemini-4-helium",
+    "ACCESS_ISSUER": "https://still-haze-d53e.cloudflareaccess.com",
+    "ACCESS_AUDIENCE": "225bfaa1ebe47ca1d59f7a38b9f4bdf76c376ef8ce1013f45f0cb27e99be3b27",
+    "ALLOWED_EMAILS": "gabrieljtao@gmail.com,cozyafllc@gmail.com,mommylovesanthony0311@gmail.com,littledoorclub@gmail.com",
+    // Only Gabe controls the real printers (Anthony, 19 Dec 2026, relayed). Everyone else signed in watches only.
+    // For Anthony's own login that changed on 21 Dec 2026 (Anthony, relayed by orchestrator 4): "I want to have a safety
+    // setting in my menu so that it is simulated by default, but that if I turn that off, then I can actually print".
+    // So his login is a control login too, and SAFETY_EMAILS gives it the "Safety: simulate prints" switch (ON at every
+    // app open); /api/me answers safety:true only for a control login listed there. Gabe's logins get no switch.
+    "CONTROL_EMAILS": "gabrieljtao@gmail.com,cozyafllc@gmail.com,mommylovesanthony0311@gmail.com",
+    "ORCA_WORKSPACE_EMAILS": "gabrieljtao@gmail.com,cozyafllc@gmail.com",
+    "ORCA_PERSONAL_EMAIL": "mommylovesanthony0311@gmail.com",
+    "SAFETY_EMAILS": "mommylovesanthony0311@gmail.com"
+  }
+}

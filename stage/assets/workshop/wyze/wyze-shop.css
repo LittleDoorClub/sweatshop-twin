@@ -1,0 +1,73 @@
+/* Build 19 Cameras screen: the camera picker (Titan camera | SkyView 1) and the Bulb Cam panel slot.
+   The Wyze panel itself is in a shadow root with wyze-bulbcam.css, so nothing here reaches inside it. */
+#cameraFeedPicker{display:inline-flex;margin:0 auto 0 12px;border:1px solid #cecece;border-radius:4px;overflow:hidden;background:#fff}
+#cameraFeedPicker[hidden]{display:none}
+#cameraFeedPicker button{min-height:27px;padding:0 11px;font-size:.75rem;font-weight:600;color:#303a3c;background:#fff;border:0;border-radius:0;white-space:nowrap}
+#cameraFeedPicker button+button{border-left:1px solid #cecece}
+#cameraFeedPicker button[aria-pressed=true]{background:#009688;color:#fff}
+#cameraFeedPicker button:hover:not([aria-pressed=true]){background:#d8efed;color:#163f3e}
+/* SkyView 1 picked: Titan-only controls step aside, the 3D view shows the shop, the Wyze panel takes the control column. */
+#workshop[data-camera-feed=skyview] :is(#orcaCamIcons,#orcaCameraStrip,#dock,#orcaRig){display:none!important}
+#workshop[data-camera-feed=skyview] #scene{visibility:visible!important;pointer-events:auto}
+/* Keep the SkyView 3D view 16:9 on phones too (the canvas otherwise keeps the full-screen height and is cropped). */
+#workshop.mobile-flow.orca-device[data-screen=cameras][data-camera-feed=skyview] #scene{width:100%;height:auto;aspect-ratio:16/9}
+#bulbcamPanel{grid-area:3/3/8/4;margin:9px 9px 9px 0;contain:size;min-height:0;border-radius:6px;overflow:hidden}
+#bulbcamPanel[hidden]{display:none}
+@media(max-width:950px){
+  #orcaCameraHeader:has(#cameraFeedPicker:not([hidden])){flex-wrap:wrap;row-gap:4px;padding-bottom:6px}
+  #cameraFeedPicker{order:3;flex:1 0 100%;margin:0}
+  #cameraFeedPicker button{flex:1 1 0;min-height:40px;font-size:.8rem}
+  #bulbcamPanel{flex:none;contain:none;margin:6px 0 0;border-radius:0}
+}
+
+/* BOTH CAMERAS ON ONE SCREEN (Anthony, 19 Dec 2026, summary: when the camera is on, the panel comes all the way up,
+   and both cameras are completely on the screen: box 1 on top, box 2 below). shop-mount.mjs sets data-cam-view:
+   both = box 1 printer camera (#viewport) + box 2 SkyView 1 (#bulbcamPanel as a picture box); sky = SkyView 1 controls.
+   While a camera shows, the Orca panel is full height again (the 70%-height panel stays only with the camera off). */
+#workshop.mobile-flow.orca-device[data-screen=cameras]:is([data-cam-view=both],[data-cam-view=sky]){
+  height:100dvh;margin-top:0;border-radius:0;box-shadow:none}
+#workshop[data-cam-view] #orcaClose{top:var(--cam-x-top,60px);width:48px;height:48px;min-width:48px}
+#workshop[data-cam-view] #orcaClose svg{width:26px;height:26px}
+/* Each feed fills its half and keeps its 16:9 shape (contain, no stretch). */
+#workshop.mobile-flow:is(.orca-device[data-screen=cameras],[data-screen=live])[data-cam-view=both] #viewport{container-type:size;min-height:0;aspect-ratio:auto}
+#workshop.orca-device[data-cam-view=both] #scene{position:absolute;inset:0;margin:auto;
+  width:min(100cqw,100cqh * 16 / 9)!important;height:min(100cqh,100cqw * 9 / 16)!important;aspect-ratio:auto}
+#workshop[data-cam-view=both] #viewport{background:#0d1212}
+#workshop[data-cam-view=both] #bulbcamPanel{margin:0;border-radius:0;contain:size;min-height:0}
+@media(max-width:950px){
+  #workshop.mobile-flow.orca-device[data-screen=cameras][data-cam-view=both] #viewport{height:var(--cam-box,36dvh)}
+  #workshop.mobile-flow.orca-device[data-screen=cameras][data-cam-view=both] #bulbcamPanel{order:1;height:var(--cam-box,36dvh)}
+  #workshop.mobile-flow.orca-device[data-screen=cameras][data-cam-view=both] :is(#orcaCameraStrip,#dock,#orcaRig){order:2}
+  #workshop.mobile-flow.orca-device[data-screen=cameras][data-cam-view=both] #workflow{order:3}
+  #workshop[data-cam-view=both] #orcaCameraHeader{display:none}
+}
+@media(min-width:951px){
+  #workshop.mobile-flow.orca-device[data-screen=cameras][data-cam-view=both]{
+    grid-template-rows:38px 36px 36px minmax(0,1fr) 34px minmax(0,1fr) 9px 52px;overflow:hidden}
+  #workshop.mobile-flow.orca-device[data-screen=cameras][data-cam-view=both] #viewport{grid-area:4/2/5/3;height:auto}
+  #workshop.mobile-flow.orca-device[data-screen=cameras][data-cam-view=both] #bulbcamPanel{grid-area:6/2/7/3}
+  #workshop.mobile-flow.orca-device[data-screen=cameras][data-cam-view=both] #dock{grid-area:3/3/5/4;margin:9px 9px 0 0;overflow:auto}
+  #workshop.mobile-flow.orca-device[data-screen=cameras][data-cam-view=both] #orcaRig{grid-area:5/3/8/4;margin:9px 9px 9px 0;overflow:auto}
+}
+/* Live status: box 1 is the printer's status card (no camera picture from the shop yet), box 2 is SkyView 1. */
+#workshop.mobile-flow[data-screen=live][data-cam-view=both]{
+  height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto}
+#workshop.mobile-flow[data-screen=live][data-cam-view=both] #viewport{grid-area:2/1/3/-1}
+#workshop.mobile-flow[data-screen=live][data-cam-view=both] #bulbcamPanel{grid-area:3/1/4/-1}
+#workshop.mobile-flow[data-screen=live][data-cam-view=both] #workflow{grid-row:4}
+
+/* THREE BOXES (19 Dec 2026, Anthony: "I would like both cameras to work properly in the app"): box 3 is the shop's
+   second Wyze camera, Sky Cam 2 (#skyCam2Box), under SkyView 1. Phones: three equal boxes. Desktop: SkyView 1 and
+   Sky Cam 2 side by side under the printer camera. */
+#skyCam2Box[hidden]{display:none!important}
+#workshop[data-cam-view=both] #skyCam2Box{margin:0;border-radius:0;contain:size;min-height:0;overflow:hidden}
+@media(max-width:950px){
+  #workshop.mobile-flow.orca-device[data-screen=cameras][data-cam-view=both] #skyCam2Box{order:1;height:var(--cam-box,24dvh);flex:none}
+}
+@media(min-width:951px){
+  #workshop.mobile-flow.orca-device[data-screen=cameras][data-cam-view=both] #bulbcamPanel{width:calc(50% - 3px);justify-self:start}
+  #workshop.mobile-flow.orca-device[data-screen=cameras][data-cam-view=both] #skyCam2Box{grid-area:6/2/7/3;width:calc(50% - 3px);justify-self:end}
+}
+#workshop.mobile-flow[data-screen=live][data-cam-view=both]{grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto}
+#workshop.mobile-flow[data-screen=live][data-cam-view=both] #skyCam2Box{grid-area:4/1/5/-1}
+#workshop.mobile-flow[data-screen=live][data-cam-view=both] #workflow{grid-row:5}

@@ -1,0 +1,105 @@
+/* Wyze Bulb Cam panel for the SWEATSHOP twin. All rules are scoped to .wbc. */
+.wbc{--wbc-bg:#121416;--wbc-card:#1c1f22;--wbc-line:#2c3136;--wbc-ink:#eef1f3;--wbc-dim:#9aa3aa;--wbc-acc:#39d0ff;--wbc-red:#ff3b30;
+  background:var(--wbc-bg);color:var(--wbc-ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;min-height:0;height:100%}
+.wbc *{box-sizing:border-box;min-width:0}
+.wbc-head{display:flex;align-items:center;gap:10px;padding:10px 12px 6px}
+.wbc-title{flex:1;display:flex;flex-direction:column}.wbc-title b{font-size:17px}.wbc-title small{color:var(--wbc-dim);font-size:13px}
+.wbc-chip{display:inline-flex;align-items:center;gap:7px;background:var(--wbc-card);border:1px solid var(--wbc-line);border-radius:99px;padding:5px 11px;font-size:13px;white-space:nowrap}
+.wbc-chip i{width:12px;height:12px;border-radius:50%;background:#000;box-shadow:0 0 8px currentColor;border:1px solid #444}
+.wbc-x{width:44px;height:44px;border-radius:50%;border:0;background:var(--wbc-card);color:var(--wbc-ink);font-size:26px;line-height:1}
+.wbc-tabs{display:flex;gap:4px;padding:0 10px;border-bottom:1px solid var(--wbc-line);overflow-x:auto}
+.wbc-tabs button{flex:1 0 auto;min-height:44px;border:0;background:none;color:var(--wbc-dim);font:600 14px/1 inherit;padding:0 10px;border-bottom:3px solid transparent}
+.wbc-tabs button[aria-selected=true]{color:var(--wbc-ink);border-color:var(--wbc-acc)}
+.wbc-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wbc-pane{padding:10px 12px 18px}
+.wbc-video{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.wbc-video canvas,.wbc-video video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.wbc-veil{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.72);color:#fff;font-weight:600;text-align:center;padding:12px}
+.wbc-veil[hidden]{display:none}
+.wbc-badge,.wbc-rec,.wbc-night{position:absolute;top:8px;font:700 12px/1 system-ui;padding:5px 7px;border-radius:5px;background:rgba(0,0,0,.55)}
+.wbc-badge{left:8px}.wbc-rec{right:8px;color:var(--wbc-red)}.wbc-night{right:68px;color:#ddd}
+.wbc-rec[hidden],.wbc-night[hidden]{display:none}
+.wbc-menu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.wbc-menu button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:58px;border:1px solid var(--wbc-line);border-radius:10px;background:var(--wbc-card);color:var(--wbc-ink);font:12px/1.15 inherit;padding:6px 2px}
+.wbc-menu button.on{border-color:var(--wbc-acc);color:var(--wbc-acc)}
+.wbc-ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wbc-meaning{margin:10px 0 4px;color:var(--wbc-dim);font-size:13px}
+.wbc-log{list-style:none;margin:0;padding:0;font-size:13px;color:var(--wbc-dim)}
+.wbc-log li{padding:4px 0;border-top:1px solid var(--wbc-line)}.wbc-log time{color:var(--wbc-ink);margin-right:6px}
+.wbc h4{margin:16px 0 6px;font-size:13px;color:var(--wbc-acc);font-weight:700}
+.wbc-row{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--wbc-line);font-size:14px;flex-wrap:wrap}
+.wbc-row>span:first-child,.wbc-row{justify-content:space-between}
+.wbc-row input[type=range]{flex:1 1 140px;accent-color:var(--wbc-acc);min-height:32px}
+.wbc-row output{min-width:58px;text-align:right;color:var(--wbc-dim);font-variant-numeric:tabular-nums}
+.wbc-row select{font-size:16px;background:var(--wbc-card);color:var(--wbc-ink);border:1px solid var(--wbc-line);border-radius:8px;min-height:38px;padding:0 8px}
+.wbc-row input[type=checkbox]{width:24px;height:24px;accent-color:var(--wbc-acc)}
+.wbc-btn{min-height:40px;border-radius:9px;border:1px solid var(--wbc-line);background:var(--wbc-card);color:var(--wbc-ink);font:600 14px inherit;padding:0 14px}
+.wbc-hold:active{background:var(--wbc-acc);color:#000}
+.wbc-switch{width:58px;height:34px;border-radius:99px;border:0;background:#444;position:relative}
+.wbc-switch i{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .15s}
+.wbc-switch[aria-pressed=true]{background:#30c25a}.wbc-switch[aria-pressed=true] i{left:27px}
+.wbc-zone-row{flex-direction:column;align-items:stretch;padding:8px 0}
+.wbc-zone{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}
+.wbc-zone button{border:0;background:rgba(57,208,255,.12)}.wbc-zone button[aria-pressed=true]{background:rgba(57,208,255,.42)}
+.wbc-note{color:var(--wbc-dim);font-size:13px}
+.wbc-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.wbc-levels button{min-height:44px;border-radius:9px;border:1px solid var(--wbc-line);background:var(--wbc-card);color:var(--wbc-ink);font:600 14px inherit}
+.wbc-levels button[aria-pressed=true]{background:var(--wbc-acc);color:#00161f;border-color:var(--wbc-acc)}
+.wbc-parts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.wbc-tree,.wbc-tree ul{list-style:none;margin:0;padding:0}.wbc-tree ul{padding-left:14px;border-left:1px solid var(--wbc-line);margin-left:6px}
+.wbc-tree button{display:block;width:100%;text-align:left;min-height:38px;border:0;background:none;color:var(--wbc-ink);font:14px inherit;padding:4px 8px;border-radius:7px}
+.wbc-tree button[aria-current=true]{background:rgba(57,208,255,.18);color:var(--wbc-acc);font-weight:700}
+.wbc-tree .wbc-l-board{color:#ffd166}.wbc-tree .wbc-l-chip{color:#ff9f7a}.wbc-tree .wbc-l-inside{color:#b8f0c8}
+.wbc-card{background:var(--wbc-card);border:1px solid var(--wbc-line);border-radius:12px;padding:12px}
+.wbc-card h3{margin:0 0 4px;font-size:17px}.wbc-card ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.wbc-basis{margin:0;font-size:12px;font-weight:700;color:var(--wbc-dim)}
+.wbc-b-read,.wbc-b-measured,.wbc-b-label,.wbc-b-fcc{color:#30c25a}.wbc-b-inferred{color:#ffb020}
+.wbc-photo img{width:100%;margin-top:8px;border-radius:8px;display:block}
+@media(min-width:900px){.wbc-parts{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+@media(prefers-reduced-motion:reduce){.wbc-switch i{transition:none}}
+.wbc-livebar{display:flex;gap:8px;margin:8px 0}.wbc-livebar .wbc-btn{flex:1;text-align:center;text-decoration:none;min-height:44px;display:flex;align-items:center;justify-content:center}.wbc-live-img,.wbc-video video{width:100%;height:100%;object-fit:cover;display:block}
+/* SkyView 1 LIVE picture (skyview-live.mjs, 19 Dec 2026): the real video sits over the simulated picture. */
+.wbc-video video.wbc-live-video{position:absolute;inset:0;object-fit:contain;background:#000;z-index:1}
+.wbc-video video.wbc-live-video[hidden]{display:none}
+.wbc-video.wbc-is-live .wbc-veil,.wbc-video.wbc-is-live .wbc-rec,.wbc-video.wbc-is-live .wbc-night{display:none}
+.wbc-video .wbc-badge{z-index:2}.wbc-badge[data-live="1"]{background:#c62828;color:#fff}
+.wbc-skylive{flex-wrap:wrap;align-items:center}.wbc-skylive[hidden]{display:none}
+.wbc-skylive-msg{flex:1 1 100%;font:600 13px/1.3 system-ui;color:var(--wbc-ink)}
+.wbc-skylive [hidden]{display:none!important}
+.wbc-badge[data-live="1"]{font-size:0}.wbc-badge[data-live="1"]::after{content:"● LIVE";font-size:12px}
+/* 19 Dec 2026: the live bar sits INSIDE the picture (it was pushed under the phone's bottom menu). */
+.wbc-video .wbc-skylive{position:absolute;left:8px;right:8px;bottom:8px;margin:0;z-index:3;gap:6px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.62);color:#fff}
+.wbc-video .wbc-skylive .wbc-skylive-msg{color:#fff;flex:1 1 auto}
+.wbc-video .wbc-skylive .wbc-btn{flex:0 0 auto;min-height:36px;background:#fff;color:#111;border-color:#fff}
+.wbc-video .wbc-skylive.wbc-skylive-big{inset:0;border-radius:0;flex-direction:column;justify-content:center;text-align:center;background:rgba(0,0,0,.82);padding:14px}
+.wbc-video .wbc-skylive.wbc-skylive-big .wbc-skylive-msg{flex:0 0 auto;font-size:15px}
+.wbc-video .wbc-skylive.wbc-skylive-big .wbc-btn{min-height:46px;padding:0 20px;font-size:16px;background:#1fb5ad;color:#fff;border-color:#1fb5ad}
+/* 19 Dec 2026: short phone screens (and the iPhone app) get a slimmer panel header so the camera picture fits. */
+@media (max-width:950px) and (max-height:780px){
+  .wbc-head{padding:4px 10px 2px;gap:8px}.wbc-title b{font-size:15px}.wbc-title small{font-size:12px}
+  .wbc-x{width:36px;height:36px;font-size:22px}.wbc-chip{padding:3px 9px;font-size:12px}
+  .wbc-tabs button{min-height:36px;font-size:13px}.wbc-pane{padding-top:6px}
+}
+.wbc-video:has(.wbc-skylive-big:not([hidden])) .wbc-veil{display:none}
+/* BOTH CAMERAS ON ONE SCREEN (19 Dec 2026): in box mode the panel is only the SkyView 1 picture, filling its half
+   of the screen at 16:9 (contain). "SkyView 1 controls" opens the full panel. */
+.wbc-boxbar{display:none}
+/* Still pictures, shown until the video plays (19 Dec 2026). */
+.wbc-video img.wbc-live-still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:1}
+.wbc-video img.wbc-live-still[hidden]{display:none}
+:host([data-view=box]) :is(.wbc-head,.wbc-tabs,.wbc-menu,.wbc-meaning,.wbc-log){display:none}
+:host([data-view=box]) .wbc-body{overflow:hidden}
+:host([data-view=box]) .wbc-pane[data-pane=live]{height:100%;padding:0;position:relative;container-type:size}
+:host([data-view=box]) .wbc-video{position:absolute;inset:0;margin:auto;border-radius:0;aspect-ratio:auto;
+  width:min(100cqw,100cqh * 16 / 9);height:min(100cqh,100cqw * 9 / 16)}
+:host([data-view=box]) .wbc-boxbar{display:block;position:absolute;top:6px;right:6px;z-index:4;min-height:34px;padding:0 11px;
+  border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(0,0,0,.62);color:#fff;font:600 13px/1 system-ui;cursor:pointer}
+:host([data-view=box]) .wbc-rec{right:auto;left:72px}
+:host([data-view=box]) .wbc-night{right:auto;left:132px}
+
+:host([data-view=box]) .wbc-video .wbc-skylive.wbc-skylive-big{padding:36px 4px 4px;gap:3px}
+:host([data-view=box]) .wbc-video .wbc-skylive.wbc-skylive-big .wbc-skylive-msg{font-size:13px;line-height:1.15}
+:host([data-view=box]) .wbc-video .wbc-skylive.wbc-skylive-big .wbc-btn{min-height:42px;font-size:14px;padding:0 12px}
+
+.wbc-video:has(.wbc-skylive:not([hidden])) .sky2-note{visibility:hidden}
+.wbc-video:has(.wbc-skylive-big:not([hidden])) .wbc-badge{visibility:hidden}

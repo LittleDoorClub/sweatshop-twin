@@ -1,0 +1,57 @@
+{
+  "origin": "http://127.0.0.1:9056",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "manifestRoutes": 143,
+  "routeManifestSha256": "8824b292d581dd2cf72543434311a9c2c23963b220d8890dff015c75d2cd376a",
+  "directRemote": {
+    "title": "Workshop TV",
+    "crossPad": true,
+    "disabledUtilityCount": 5,
+    "guide": true,
+    "transport": true,
+    "muteAndVolume": true
+  },
+  "samplePlateThumbnail": true,
+  "angles": [
+    "oblique",
+    "high"
+  ],
+  "titan2": {
+    "printerId": "titan-2",
+    "key": "backings-batch",
+    "count": 4,
+    "phase": "complete",
+    "playing": false,
+    "done": true,
+    "progress": 1,
+    "layer": 37,
+    "totalLayers": 37,
+    "commandedMm": [
+      80.66699981689453,
+      88.74400329589844,
+      7.800000190734863
+    ],
+    "sourceSeconds": 8747.4462890625
+  },
+  "kiosk": {
+    "onePacked": true,
+    "fullyPacked": true,
+    "anchoredTicketVisible": true
+  },
+  "statuses": {
+    "/workshop/kiosk/offline.mjs": 404,
+    "/workshop/orca-assets/titan-2-replay-plate.png": 404,
+    "/workshop/?capture=1": 404,
+    "/room/capture/exact.spz": 404,
+    "/workshop/editor.html": 404,
+    "POST /api/titan-2/status": 405,
+    "POST /api/titan-2/command": 405,
+    "POST /api/printers/titan-2/actions/pause": 405
+  },
+  "videoRange": 206,
+  "sourceDownload": 200,
+  "browserErrors": []
+}

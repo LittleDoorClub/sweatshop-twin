@@ -1,0 +1,53 @@
+{
+  "points": 460138,
+  "layers": 24,
+  "plate": 1,
+  "dimensionsMm": [
+    330,
+    320,
+    325
+  ],
+  "material": [
+    "PLA",
+    "PLA"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.8,
+  "colors": [
+    "#000000",
+    "#EFB067"
+  ],
+  "moveSeconds": 17264.157,
+  "depositionSegments": 387741,
+  "depositionBoundsMm": [
+    [
+      1.393,
+      322.478
+    ],
+    [
+      0.771,
+      317.375
+    ],
+    [
+      0.5,
+      10.1
+    ]
+  ],
+  "extrusionMm": 81037.414,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "sourceName": "Graboid frames keyhole A2L.0.8.PLA.3mf",
+  "sourceSHA256": "6962e99f856c8617c516376071322323d4e732cf6348f8f6f29ab87ed6813b3b",
+  "dataSHA256": "de4b440965617ae0a10dfbbeba571067adae6db528754b369d87a2ba81498150",
+  "format": "sweatshop-replay-f32-v1",
+  "estimatedTimeSeconds": 19448,
+  "estimatedMaterialGrams": 241.94,
+  "slicer": "OrcaSlicer 2.5.4 on 2026-12-19 at 05:01:04",
+  "physicalTested": false,
+  "printer": "titan-2",
+  "name": "Graboid keyhole frames ×4 · A2L PLA",
+  "simplified": {
+    "fromPoints": 632895,
+    "toleranceMm": 0.04,
+    "method": "Ramer-Douglas-Peucker inside each extrusion run; kept points keep their own time and filament"
+  }
+}

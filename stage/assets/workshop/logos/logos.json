@@ -1,0 +1,40 @@
+{
+ "vampire": {
+  "model": "vampire.glb",
+  "image": "vampire.png",
+  "sizeMm": 28,
+  "color": "#1b1b1b",
+  "note": "Closest match until Gabe reslices: the vampire emblem from Gabe's Drive file '01 Products/Vampire and Werewolf - shared designs/Vampire and Werewolf - two emblems.stl' (bat-wing shape, like the black bat on an A1 head in the 15 Dec 360 photo; simplified to 6,000 triangles for phones). Position 19 Dec 2026: kept on the face, not over the corner.",
+  "across": 0.42,
+  "up": 0.7
+ },
+ "werewolf": {
+  "model": "werewolf.glb",
+  "image": "werewolf.png",
+  "sizeMm": 28,
+  "color": "#2b2b2b",
+  "note": "Closest match until Gabe reslices: the werewolf emblem from the same Drive file as the vampire one. Its real color on the printer is not known; shown black like Gabe's other prints. Position 19 Dec 2026: below the knob, centred on it (upper-worktop photo).",
+  "across": 0.62,
+  "up": 0.12
+ },
+ "bones": {
+  "model": "bones.glb",
+  "image": "bones.png",
+  "sizeMm": 22,
+  "color": "#e6dcc4",
+  "front": "z",
+  "note": "Closest match until Gabe reslices: the skull from Gabe's Drive file '01 Products/Maya Skull earring/Skull Earring - skull with bow recess.stl' (simplified from 2.37 million to 30,000 triangles), like the cream skull on an A1 head in the 15 Dec 360 photo. Position 19 Dec 2026: left of and slightly above the knob, fully on the face (IMG_065).",
+  "across": 0.4,
+  "up": 0.58
+ },
+ "hawk": {
+  "model": "hawk.glb",
+  "image": "hawk.png",
+  "sizeMm": 38,
+  "color": "#e9e4d2",
+  "front": "z",
+  "across": 0.33,
+  "up": 0.74,
+  "note": "Hawk's logo is a cream-gold death's-head hawk moth (pale skull-like head, wings spread) on the upper left of the head front, about 38 mm across, boxed in Anthony's 19 Dec 2026 screenshot of the 15 Dec 360 photo IMG_066. Gabe's Drive and his Dec 14 model bundle were searched (19 Dec 2026): the only moth there is his Moth Man of Mayhem product (red eyes, round frame), a different design. So this is drawn from the photo; best match, not Gabe's file. Gabe should send or reslice the real one."
+ }
+}

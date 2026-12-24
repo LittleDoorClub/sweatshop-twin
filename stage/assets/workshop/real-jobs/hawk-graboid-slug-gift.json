@@ -1,0 +1,51 @@
+{
+  "points": 49795,
+  "layers": 141,
+  "plate": 1,
+  "dimensionsMm": [
+    256,
+    256,
+    256
+  ],
+  "material": [
+    "PLA"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.6,
+  "colors": [
+    "#F2754E"
+  ],
+  "moveSeconds": 1488.248,
+  "depositionSegments": 38660,
+  "depositionBoundsMm": [
+    [
+      115.69,
+      140.31
+    ],
+    [
+      102.911,
+      153.093
+    ],
+    [
+      0.3,
+      42.3
+    ]
+  ],
+  "extrusionMm": 2004.454,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "sourceName": "Graboid-Slug-Gift-2in-Solid.Hawk-0.6N-1H.PLA.gcode.3mf",
+  "sourceSHA256": "0ad081b928dbf8b868079deb0bd60d563188d81e19f3a63149a561c19d62fa98",
+  "dataSHA256": "1403b28a1f89e7fd8e66d53735707fd0407936aba3a0da6470c050b6b50b0976",
+  "format": "sweatshop-replay-f32-v1",
+  "estimatedTimeSeconds": 2070,
+  "estimatedMaterialGrams": 5.62,
+  "slicer": "OrcaSlicer 2.5.4 on 2026-12-16 at 14:31:09",
+  "physicalTested": false,
+  "printer": "hawk",
+  "name": "Graboid slug gift ×1 · A1 PLA",
+  "simplified": {
+    "fromPoints": 88896,
+    "toleranceMm": 0.04,
+    "method": "Ramer-Douglas-Peucker inside each extrusion run; kept points keep their own time and filament"
+  }
+}

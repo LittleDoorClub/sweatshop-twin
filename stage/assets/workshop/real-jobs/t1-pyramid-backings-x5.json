@@ -1,0 +1,51 @@
+{
+  "points": 82304,
+  "layers": 5,
+  "plate": 1,
+  "dimensionsMm": [
+    330,
+    320,
+    325
+  ],
+  "material": [
+    "PLA"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.8,
+  "colors": [
+    "#1E1E1E"
+  ],
+  "moveSeconds": 8186.057,
+  "depositionSegments": 39982,
+  "depositionBoundsMm": [
+    [
+      3.41,
+      326.59
+    ],
+    [
+      6.91,
+      313.09
+    ],
+    [
+      0.2,
+      1.8
+    ]
+  ],
+  "extrusionMm": 59129.825,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "sourceName": "BACKING_V13_TITAN1_A2L08_PLA_X5_THUMB.gcode.3mf",
+  "sourceSHA256": "5648487f0243f3cea8639e900e9c1f5031acf7396795405c8164517764ae0461",
+  "dataSHA256": "bae54d3084032248134d27bb0a21fbd5d0ca9fe2485a2cd6c3540abf4ed303d9",
+  "format": "sweatshop-replay-f32-v1",
+  "estimatedTimeSeconds": 9584,
+  "estimatedMaterialGrams": 179.21,
+  "slicer": "OrcaSlicer 2.5.0 on 2026-11-25 at 18:30:14",
+  "physicalTested": false,
+  "printer": "titan-1",
+  "name": "Pyramid Head backings ×5 · A2L PLA",
+  "simplified": {
+    "fromPoints": 87038,
+    "toleranceMm": 0.04,
+    "method": "Ramer-Douglas-Peucker inside each extrusion run; kept points keep their own time and filament"
+  }
+}

@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.cozyaf.sweatshop",
+    "sha256_cert_fingerprints": [
+      "23:8C:A5:40:36:1A:CB:C5:76:F0:9F:90:7A:62:A7:0C:71:A9:51:D4:01:D9:00:B2:DE:93:18:F2:FE:3B:95:50"
+    ]
+  }
+}]

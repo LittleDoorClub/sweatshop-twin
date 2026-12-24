@@ -1,0 +1,38 @@
+name: Check SWEATSHOP editions
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sweatshop-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test live printer settings and native Orca access
+        run: node --test _tools/ci/test-live-printer-settings.mjs _tools/ci/test-employee-review.mjs
+      - name: Pack and test the three editions
+        run: |
+          cp -R _tools/ci "$RUNNER_TEMP/sweatshop-tools"
+          (cd "$RUNNER_TEMP/sweatshop-tools" && npm ci --no-audit --no-fund)
+          TOOLS="$RUNNER_TEMP/sweatshop-tools" bash _tools/pack/build-packed-editions.sh \
+            stage/assets/workshop "$GITHUB_WORKSPACE" "$RUNNER_TEMP/sweatshop"
+          cd "$RUNNER_TEMP/sweatshop-tools"
+          node gate-serve.mjs "$RUNNER_TEMP/sweatshop/practice" 9297 &
+          gate_pid=$!
+          trap 'kill "$gate_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..25}; do
+            if curl -fsS -o /dev/null http://127.0.0.1:9297/api/me 2>/dev/null; then break; fi
+            sleep 1
+          done
+          node test-members-gate.mjs "$RUNNER_TEMP/sweatshop/practice" \
+            http://127.0.0.1:9297/ "$RUNNER_TEMP/sweatshop/twin.members.txt"

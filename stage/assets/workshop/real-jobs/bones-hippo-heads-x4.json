@@ -1,0 +1,51 @@
+{
+  "points": 659813,
+  "layers": 460,
+  "plate": 1,
+  "dimensionsMm": [
+    256,
+    256,
+    256
+  ],
+  "material": [
+    "PLA"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.6,
+  "colors": [
+    "#A4AAAC"
+  ],
+  "moveSeconds": 20586.751,
+  "depositionSegments": 511490,
+  "depositionBoundsMm": [
+    [
+      0.31,
+      245.526
+    ],
+    [
+      6.528,
+      249.687
+    ],
+    [
+      0.3,
+      92.1
+    ]
+  ],
+  "extrusionMm": 87791.552,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "sourceName": "Hippo Heads x4 · Bones · 0.6 · PLA #A4AAAC",
+  "sourceSHA256": "51c7feafc020628873d3c38c6c49569dfe7b2d215bf15d39775b812fcb49ebf1",
+  "dataSHA256": "656ee0d1c4e8babc7cceb7c7f12ab1b7420c4c910655bbb404a1483939386fe7",
+  "format": "sweatshop-replay-f32-v1",
+  "estimatedTimeSeconds": 27431,
+  "estimatedMaterialGrams": 261.48,
+  "slicer": "OrcaSlicer 2.4.2 on 2026-12-08 at 23:40:35",
+  "physicalTested": false,
+  "printer": "bones",
+  "name": "Hippo heads ×4 · A1 PLA",
+  "simplified": {
+    "fromPoints": 3053003,
+    "toleranceMm": 0.262,
+    "method": "Ramer-Douglas-Peucker inside each extrusion run; kept points keep their own time and filament"
+  }
+}

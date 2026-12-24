@@ -1,0 +1,50 @@
+{
+  "points": 954661,
+  "layers": 237,
+  "plate": 1,
+  "dimensionsMm": [
+    330.0,
+    320.0,
+    325.0
+  ],
+  "material": [
+    "PLA",
+    "PLA"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.8,
+  "colors": [
+    "#000000",
+    "#AB5900"
+  ],
+  "moveSeconds": 11015.687,
+  "depositionSegments": 586284,
+  "depositionBoundsMm": [
+    [
+      71.858,
+      258.145
+    ],
+    [
+      58.495,
+      261.546
+    ],
+    [
+      0.4,
+      94.8
+    ]
+  ],
+  "extrusionMm": 50279.506,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "name": "30\u00b0 Graboid \u00b7 Sculptures \u00d74",
+  "format": "sweatshop-replay-f32-v1",
+  "profile": "Titan-2 GABS R2 A2L \u00b7 0.8 mm nozzle \u00b7 0.40 mm layers \u00b7 PLA \u00b7 Gyroid 5%",
+  "sourceName": "Graboid-batch-sliced.3mf",
+  "sourceSHA256": "00b3de715e00e6dfcbd987163529122cc13ee88f5c37f750afba569f2964fbc7",
+  "projectSHA256": "68bd71bee7bf47d98bb2d227c52b3cc2f224bf43577ed238e93bca8b2d3e7b9d",
+  "dataSHA256": "4538f8509575df9abe4140a8dea0459eb8561bad37ae684d5b698771cf4f7b56",
+  "inputPlate": 1,
+  "batchCopies": 4,
+  "estimatedTimeSeconds": 13441,
+  "estimatedMaterialGrams": 149.97,
+  "physicalTested": false
+}

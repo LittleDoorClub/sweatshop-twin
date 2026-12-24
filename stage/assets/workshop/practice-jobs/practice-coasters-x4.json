@@ -1,0 +1,47 @@
+{
+  "points": 6157,
+  "layers": 12,
+  "plate": 1,
+  "dimensionsMm": [
+    256,
+    256,
+    256
+  ],
+  "material": [
+    "PLA"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.6,
+  "colors": [
+    "#9AA3A8"
+  ],
+  "moveSeconds": 5147.354,
+  "depositionSegments": 4368,
+  "depositionBoundsMm": [
+    [
+      60.309,
+      195.691
+    ],
+    [
+      80.309,
+      175.691
+    ],
+    [
+      0.3,
+      3.6
+    ]
+  ],
+  "extrusionMm": 7178.208,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "sourceName": "Practice coasters x4.gcode",
+  "sourceSHA256": "2aeca421a85305a71e41631a0cc32a68de471e4064d0f87efbd74ac1624e8289",
+  "dataSHA256": "770c2bacdeda3518e80be0acb0212f62f422f8fe2d30de2c68d99251ff409195",
+  "format": "sweatshop-replay-f32-v1",
+  "estimatedTimeSeconds": 1690,
+  "estimatedMaterialGrams": 21.41,
+  "slicer": "OrcaSlicer 2.4.2 (practice sample)",
+  "physicalTested": false,
+  "printer": "any",
+  "name": "Practice coasters ×4 · made-up practice plate",
+  "practice": true
+}

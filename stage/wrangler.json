@@ -1,0 +1,24 @@
+{
+  "name": "sweatshop-owner",
+  "account_id": "e82a7be249d119d2a1f54fce432538c5",
+  "main": "./owner-worker.mjs",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./assets",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "vars": {
+    "REVIEW_HOST": "sweatshop-owner.littledoorclub.workers.dev",
+    "ACCESS_ISSUER": "https://still-haze-d53e.cloudflareaccess.com",
+    "ACCESS_AUDIENCE": "baa4b18741c7f473ad6da4368ab5b19d8edba9cc41d2c80106680433e13a692e",
+    "REVIEWER_EMAILS": "mommylovesanthony0311@gmail.com"
+  },
+  "observability": {
+    "enabled": false
+  }
+}

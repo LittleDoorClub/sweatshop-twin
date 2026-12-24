@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-12-19T03:35:07.193424+00:00",
+  "routes": 143,
+  "routeManifestSha256": "8824b292d581dd2cf72543434311a9c2c23963b220d8890dff015c75d2cd376a",
+  "everyStagedHashSizeAndAllowlistVerified": true,
+  "ownerConfigSameAs17": true,
+  "workerChangedOnlySourceZipName": true,
+  "statusSnapshot": "waiting",
+  "sourceZipSha256": "fa9aa656f4e9b4385c32517f08cfecbfae31044db8a3b0b09cb0f37c7bee93e7",
+  "zipEntries": 86,
+  "zipRuntimeMatchesStaged": true,
+  "baselineRecipientPathsVerified": 98,
+  "correctedMP4Sha256": "525c84e488af0ee8c77ff49403ed6d61d3573bbba490119b90afa1afecc86f36",
+  "changedRoutesVs17": [
+    "/workshop/",
+    "/workshop/mobile.mjs",
+    "/review/",
+    "/workshop/tv-remote.css",
+    "/workshop/tv-remote.mjs",
+    "/workshop/review-data.mjs",
+    "/workshop/sample-backings-plate.png",
+    "/workshop/orca-source.html",
+    "/source/runtime-manifest.json",
+    "/source/build-18-source.zip",
+    "/source/"
+  ],
+  "removedRoutesVs17": [
+    "/source/build-17-source.zip"
+  ]
+}

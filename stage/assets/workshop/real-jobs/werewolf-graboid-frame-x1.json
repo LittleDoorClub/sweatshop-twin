@@ -1,0 +1,51 @@
+{
+  "points": 452025,
+  "layers": 51,
+  "plate": 1,
+  "dimensionsMm": [
+    256,
+    256,
+    256
+  ],
+  "material": [
+    "PLA"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.6,
+  "colors": [
+    "#D5B6A4"
+  ],
+  "moveSeconds": 4264.972,
+  "depositionSegments": 387755,
+  "depositionBoundsMm": [
+    [
+      45.009,
+      210.99
+    ],
+    [
+      45.138,
+      210.859
+    ],
+    [
+      0.3,
+      10.3
+    ]
+  ],
+  "extrusionMm": 17134.288,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "sourceName": "Graboid Frame x1 · Werewolf · 0.6 · PLA brown",
+  "sourceSHA256": "afcb0d59d2941d38273cc2895eb5681535b47645a7a38d47081253c5c78fe54d",
+  "dataSHA256": "9e16ba06b722549162b314fe2d1eb2cf11aad549683c795d60a3b57f8e8c7541",
+  "format": "sweatshop-replay-f32-v1",
+  "estimatedTimeSeconds": 8330,
+  "estimatedMaterialGrams": 50.74,
+  "slicer": "OrcaSlicer 2.4.2 on 2026-12-09 at 00:57:53",
+  "physicalTested": false,
+  "printer": "werewolf",
+  "name": "Graboid frame ×1 · A1 PLA",
+  "simplified": {
+    "fromPoints": 743052,
+    "toleranceMm": 0.04,
+    "method": "Ramer-Douglas-Peucker inside each extrusion run; kept points keep their own time and filament"
+  }
+}

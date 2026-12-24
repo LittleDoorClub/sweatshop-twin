@@ -1,0 +1,273 @@
+{
+  "platform": "small",
+  "origin": "http://127.0.0.1:9056",
+  "cameraChecks": [
+    {
+      "step": "spare HDMI after gestures",
+      "camera": {
+        "initial": [
+          6.522386133995639,
+          1.8713875391104098,
+          -3.86813070139237
+        ],
+        "final": [
+          6.522386133995639,
+          1.8713875391104098,
+          -3.86813070139237
+        ],
+        "delta": [
+          0,
+          0,
+          0
+        ],
+        "tolerance": 9.268868174666009e-14
+      },
+      "target": {
+        "initial": [
+          6.801009441758017,
+          1.72,
+          -4.557747587490397
+        ],
+        "final": [
+          6.801009441758017,
+          1.72,
+          -4.557747587490397
+        ],
+        "delta": [
+          0,
+          0,
+          0
+        ],
+        "tolerance": 9.664815709354027e-14
+      }
+    },
+    {
+      "step": "return to PC and close",
+      "camera": {
+        "initial": [
+          6.522386133995639,
+          1.8713875391104098,
+          -3.86813070139237
+        ],
+        "final": [
+          6.522386133995639,
+          1.8713875391104098,
+          -3.86813070139237
+        ],
+        "delta": [
+          0,
+          0,
+          0
+        ],
+        "tolerance": 9.268868174666009e-14
+      },
+      "target": {
+        "initial": [
+          6.801009441758017,
+          1.72,
+          -4.557747587490397
+        ],
+        "final": [
+          6.801009441758017,
+          1.72,
+          -4.557747587490397
+        ],
+        "delta": [
+          0,
+          0,
+          0
+        ],
+        "tolerance": 9.664815709354027e-14
+      }
+    }
+  ],
+  "browser": "27.2",
+  "viewport": {
+    "width": 320,
+    "height": 568,
+    "scrollWidth": 320,
+    "scrollHeight": 568
+  },
+  "orderIds": [
+    "S102",
+    "S104",
+    "E101"
+  ],
+  "stages": [
+    "Ready to pack",
+    "1 / 2 packed",
+    "Packed"
+  ],
+  "updatedBothViewsWhileNoSignal": true,
+  "backFromInputReturnsToHome": true,
+  "virtualPowerAudioAndPictureSettings": true,
+  "kioskIndependentOfTvPower": true,
+  "latestPackedVisibleAfterReturn": true,
+  "anchor": [
+    6.801009441758017,
+    1.72,
+    -4.557747587490397
+  ],
+  "rotationY": -0.3839724354387525,
+  "cameraUnchangedThroughRemote": true,
+  "directRemoteLink": true,
+  "mediaShowsSimulationNotice": true,
+  "remoteLayout": {
+    "size": {
+      "x": 3,
+      "y": 54.609375,
+      "width": 314,
+      "height": 507.390625
+    },
+    "tapTargets": [
+      {
+        "key": "close",
+        "height": 44,
+        "width": 44
+      },
+      {
+        "key": "power",
+        "height": 44,
+        "width": 44
+      },
+      {
+        "key": "",
+        "height": 44,
+        "width": 44
+      },
+      {
+        "key": "",
+        "height": 44,
+        "width": 44
+      },
+      {
+        "key": "",
+        "height": 44,
+        "width": 44
+      },
+      {
+        "key": "",
+        "height": 44,
+        "width": 44
+      },
+      {
+        "key": "back",
+        "height": 44,
+        "width": 90.65625
+      },
+      {
+        "key": "guide",
+        "height": 44,
+        "width": 90.671875
+      },
+      {
+        "key": "home",
+        "height": 44,
+        "width": 90.671875
+      },
+      {
+        "key": "remoteType",
+        "height": 44,
+        "width": 116
+      },
+      {
+        "key": "up",
+        "height": 44.625,
+        "width": 53.265625
+      },
+      {
+        "key": "left",
+        "height": 53.265625,
+        "width": 44.625
+      },
+      {
+        "key": "select",
+        "height": 47.515625,
+        "width": 47.515625
+      },
+      {
+        "key": "right",
+        "height": 53.265625,
+        "width": 44.625
+      },
+      {
+        "key": "down",
+        "height": 44.625,
+        "width": 53.265625
+      },
+      {
+        "key": "instantreplay",
+        "height": 44,
+        "width": 92.65625
+      },
+      {
+        "key": "options",
+        "height": 44,
+        "width": 92.671875
+      },
+      {
+        "key": "",
+        "height": 44,
+        "width": 92.671875
+      },
+      {
+        "key": "rewind",
+        "height": 44,
+        "width": 92.65625
+      },
+      {
+        "key": "play-pause",
+        "height": 44,
+        "width": 92.671875
+      },
+      {
+        "key": "fast-forward",
+        "height": 44,
+        "width": 92.671875
+      },
+      {
+        "key": "mute",
+        "height": 44,
+        "width": 92.65625
+      },
+      {
+        "key": "volume-down",
+        "height": 44,
+        "width": 92.671875
+      },
+      {
+        "key": "volume-up",
+        "height": 44,
+        "width": 92.671875
+      }
+    ]
+  },
+  "keyboardAndTouch": "Traditional taps, Swipe drag and tap, multitouch and pointer cancellation",
+  "orca": {
+    "exactReplay": "backings-batch",
+    "layers": 37,
+    "totalLayers": 37,
+    "angles": [
+      "oblique",
+      "high"
+    ],
+    "start": {
+      "buttonTop": 458.328125,
+      "navigationClearance": 24.671875,
+      "tapTarget": true
+    },
+    "pausedPreservedAcrossModes": true,
+    "waitingReadOnly": true,
+    "complete": true
+  },
+  "fullscreen": false,
+  "denied": {
+    "/api/titan-2/status": 405,
+    "/api/titan-2/command": 405,
+    "/api/printers/titan-2/actions/pause": 405
+  },
+  "external": [],
+  "writes": [],
+  "errors": [],
+  "responses": []
+}

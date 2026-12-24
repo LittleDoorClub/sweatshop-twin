@@ -1,0 +1,492 @@
+{
+ "engine": "OrcaSlicer 2.5.4",
+ "catalog": {
+  "a1-0.6": {
+   "label": "Bambu Lab A1, 0.6 mm nozzle",
+   "machine": "Bambu Lab A1 0.6 nozzle",
+   "defaults": {
+    "process": "0.30mm Standard @BBL A1 0.6 nozzle",
+    "filament": "Bambu PLA Basic @BBL A1"
+   },
+   "processes": [
+    "0.18mm Fine @BBL A1 0.6 nozzle",
+    "0.24mm Optimal @BBL A1 0.6 nozzle",
+    "0.30mm Standard @BBL A1 0.6 nozzle",
+    "0.30mm Strength @BBL A1 0.6 nozzle",
+    "0.36mm Draft @BBL A1 0.6 nozzle",
+    "0.42mm Extra Draft @BBL A1 0.6 nozzle"
+   ],
+   "filaments": [
+    "Bambu ABS @BBL A1",
+    "Bambu ABS-GF @BBL A1",
+    "Bambu ASA-Aero @BBL A1",
+    "Bambu ASA-CF @BBL A1",
+    "Bambu PA-CF @BBL A1",
+    "Bambu PA6-CF @BBL A1",
+    "Bambu PA6-GF @BBL A1",
+    "Bambu PAHT-CF @BBL A1",
+    "Bambu PC @BBL A1",
+    "Bambu PC FR @BBL A1",
+    "Bambu PET-CF @BBL A1",
+    "Bambu PETG Basic @BBL A1",
+    "Bambu PETG HF @BBL A1",
+    "Bambu PETG Matte @BBL A1",
+    "Bambu PETG Translucent @BBL A1",
+    "Bambu PLA Aero @BBL A1",
+    "Bambu PLA Basic @BBL A1",
+    "Bambu PLA Dynamic @BBL A1",
+    "Bambu PLA Galaxy @BBL A1",
+    "Bambu PLA Glow @BBL A1",
+    "Bambu PLA Lite @BBL A1",
+    "Bambu PLA Marble @BBL A1",
+    "Bambu PLA Matte @BBL A1",
+    "Bambu PLA Metal @BBL A1",
+    "Bambu PLA Pure @BBL A1",
+    "Bambu PLA Silk @BBL A1",
+    "Bambu PLA Silk+ @BBL A1",
+    "Bambu PLA Sparkle @BBL A1",
+    "Bambu PLA Tough @BBL A1",
+    "Bambu PLA Tough+ @BBL A1",
+    "Bambu PLA Translucent @BBL A1",
+    "Bambu PLA Wood @BBL A1",
+    "Bambu PLA-CF @BBL A1",
+    "Bambu PVA @BBL A1",
+    "Bambu Support For PA/PET @BBL A1",
+    "Bambu Support For PLA @BBL A1",
+    "Bambu Support For PLA/PETG @BBL A1",
+    "Bambu Support G @BBL A1",
+    "Bambu Support W @BBL A1",
+    "Bambu Support for ABS @BBL A1",
+    "Bambu TPU 90A @BBL A1",
+    "Bambu TPU 95A @BBL A1",
+    "Bambu TPU 95A HF @BBL A1",
+    "Bambu TPU for AMS @BBL A1",
+    "Generic ABS @BBL A1",
+    "Generic ASA @BBL A1",
+    "Generic BVOH @BBL A1",
+    "Generic EVA @BBL A1",
+    "Generic HIPS @BBL A1",
+    "Generic PA @BBL A1",
+    "Generic PA-CF @BBL A1",
+    "Generic PC @BBL A1",
+    "Generic PCTG @BBL A1",
+    "Generic PE @BBL A1",
+    "Generic PE-CF @BBL A1",
+    "Generic PETG @BBL A1",
+    "Generic PETG HF @BBL A1",
+    "Generic PETG-CF @BBL A1",
+    "Generic PHA @BBL A1",
+    "Generic PLA @BBL A1",
+    "Generic PLA High Speed @BBL A1",
+    "Generic PLA Silk @BBL A1",
+    "Generic PLA-CF @BBL A1",
+    "Generic PP @BBL A1",
+    "Generic PP-CF @BBL A1",
+    "Generic PP-GF @BBL A1",
+    "Generic PVA @BBL A1",
+    "Generic TPU @BBL A1",
+    "Generic TPU for AMS @BBL A1",
+    "Overture Matte PLA @BBL A1",
+    "Overture PLA @BBL A1",
+    "PolyLite ABS @BBL A1",
+    "PolyLite ASA @BBL A1",
+    "PolyLite PETG @BBL A1",
+    "PolyLite PLA @BBL A1",
+    "PolyTerra PLA @BBL A1",
+    "SUNLU PETG @BBL A1",
+    "SUNLU PLA Marble @BBL A1",
+    "SUNLU PLA Matte @BBL A1",
+    "SUNLU PLA+ 2.0 @BBL A1",
+    "SUNLU PLA+ @BBL A1",
+    "SUNLU Silk PLA+ @BBL A1",
+    "SUNLU Wood PLA @BBL A1",
+    "eSUN PLA+ @BBL A1"
+   ]
+  },
+  "a2l-0.8": {
+   "label": "Bambu Lab A2L, 0.8 mm nozzle",
+   "machine": "Bambu Lab A2L 0.8 nozzle",
+   "defaults": {
+    "process": "0.40mm Standard @BBL A2L 0.8 nozzle",
+    "filament": "Generic PLA @BBL A2L"
+   },
+   "processes": [
+    "0.24mm Balanced Quality @BBL A2L 0.8 nozzle",
+    "0.32mm Balanced Quality @BBL A2L 0.8 nozzle",
+    "0.40mm Standard @BBL A2L 0.8 nozzle"
+   ],
+   "filaments": [
+    "Bambu PETG HF @BBL A2L",
+    "Bambu PETG Translucent @BBL A2L",
+    "Bambu PETG-CF @BBL A2L",
+    "Bambu PLA Aero @BBL A2L",
+    "Bambu PLA Dynamic @BBL A2L",
+    "Bambu PLA Galaxy @BBL A2L",
+    "Bambu PLA Marble @BBL A2L",
+    "Bambu PLA Metal @BBL A2L",
+    "Bambu PLA Pure @BBL A2L",
+    "Bambu PLA Sparkle @BBL A2L",
+    "Bambu PLA Tough @BBL A2L",
+    "Bambu PLA Translucent @BBL A2L",
+    "Bambu PLA Wood @BBL A2L",
+    "Bambu PLA-CF @BBL A2L",
+    "Bambu PVA @BBL A2L",
+    "Bambu Support For PLA @BBL A2L",
+    "Bambu Support For PLA/PETG @BBL A2L",
+    "Bambu Support W @BBL A2L",
+    "Bambu TPU 90A @BBL A2L",
+    "Bambu TPU 95A @BBL A2L",
+    "Bambu TPU 95A HF @BBL A2L",
+    "Bambu TPU for AMS @BBL A2L",
+    "Generic BVOH @BBL A2L",
+    "Generic EVA @BBL A2L",
+    "Generic HIPS @BBL A2L",
+    "Generic PCTG @BBL A2L",
+    "Generic PE @BBL A2L",
+    "Generic PE-CF @BBL A2L",
+    "Generic PETG @BBL A2L",
+    "Generic PETG HF @BBL A2L",
+    "Generic PETG-CF @BBL A2L",
+    "Generic PHA @BBL A2L",
+    "Generic PLA @BBL A2L",
+    "Generic PLA High Speed @BBL A2L",
+    "Generic PLA Silk @BBL A2L",
+    "Generic PLA-CF @BBL A2L",
+    "Generic PP @BBL A2L",
+    "Generic PVA @BBL A2L",
+    "Generic TPU @BBL A2L",
+    "Generic TPU for AMS @BBL A2L"
+   ]
+  },
+  "giga-1.0": {
+   "label": "ELEGOO OrangeStorm Giga, 1.0 mm nozzle",
+   "machine": "Elegoo OrangeStorm Giga 1.0 nozzle",
+   "defaults": {
+    "process": "0.50mm Standard @Elegoo Giga 1.0 nozzle",
+    "filament": "Elegoo PLA @Elegoo Giga"
+   },
+   "processes": [
+    "0.30mm Fine @Elegoo Giga 1.0 nozzle",
+    "0.40mm Optimal @Elegoo Giga 1.0 nozzle",
+    "0.50mm Standard @Elegoo Giga 1.0 nozzle",
+    "0.60mm Draft @Elegoo Giga 1.0 nozzle"
+   ],
+   "filaments": [
+    "Elegoo ASA @Elegoo Giga",
+    "Elegoo PETG @Elegoo Giga",
+    "Elegoo PETG PRO @Elegoo Giga",
+    "Elegoo PETG Translucent @Elegoo Giga",
+    "Elegoo PETG-CF @Elegoo Giga",
+    "Elegoo PETG-GF @Elegoo Giga",
+    "Elegoo PLA @Elegoo Giga",
+    "Elegoo PLA Basic @Elegoo Giga",
+    "Elegoo PLA Galaxy @Elegoo Giga",
+    "Elegoo PLA Marble @Elegoo Giga",
+    "Elegoo PLA Matte @Elegoo Giga",
+    "Elegoo PLA Sparkle @Elegoo Giga",
+    "Elegoo PLA Wood @Elegoo Giga",
+    "Elegoo Rapid PETG @Elegoo Giga",
+    "Elegoo Rapid PLA+ @Elegoo Giga",
+    "Elegoo Rapid TPU 95A @Elegoo Giga"
+   ]
+  },
+  "h2d-0.8": {
+   "label": "Bambu Lab H2D, 0.8 mm nozzle",
+   "machine": "Bambu Lab H2D 0.8 nozzle",
+   "defaults": {
+    "process": "0.40mm Standard @BBL H2D 0.8 nozzle",
+    "filament": "Bambu PLA Basic @BBL H2D 0.8 nozzle"
+   },
+   "processes": [
+    "0.24mm Balanced Quality @BBL H2D 0.8 nozzle",
+    "0.32mm Balanced Strength @BBL H2D 0.8 nozzle",
+    "0.40mm Standard @BBL H2D 0.8 nozzle"
+   ],
+   "filaments": [
+    "Bambu ABS @BBL H2D 0.8 nozzle",
+    "Bambu ASA @BBL H2D 0.8 nozzle",
+    "Bambu PA6-CF @BBL H2D 0.8 nozzle",
+    "Bambu PAHT-CF @BBL H2D 0.8 nozzle",
+    "Bambu PC @BBL H2D 0.8 nozzle",
+    "Bambu PC FR @BBL H2D 0.8 nozzle",
+    "Bambu PETG Basic @BBL H2D 0.8 nozzle",
+    "Bambu PETG HF @BBL H2D 0.8 nozzle",
+    "Bambu PETG Matte @BBL H2D 0.8 nozzle",
+    "Bambu PETG Translucent @BBL H2D 0.8 nozzle",
+    "Bambu PETG-CF @BBL H2D 0.8 nozzle",
+    "Bambu PLA Basic @BBL H2D 0.8 nozzle",
+    "Bambu PLA Dynamic @BBL H2D 0.8 nozzle",
+    "Bambu PLA Galaxy @BBL H2D 0.8 nozzle",
+    "Bambu PLA Lite @BBL H2D 0.8 nozzle",
+    "Bambu PLA Matte @BBL H2D 0.8 nozzle",
+    "Bambu PLA Pure @BBL H2D 0.8 nozzle",
+    "Bambu PLA Silk+ @BBL H2D 0.8 nozzle",
+    "Bambu PLA Tough+ @BBL H2D 0.8 nozzle",
+    "Bambu PLA Translucent @BBL H2D 0.8 nozzle",
+    "Bambu PLA Wood @BBL H2D 0.8 nozzle",
+    "Bambu PLA-CF @BBL H2D 0.8 nozzle",
+    "Bambu PVA @BBL H2D 0.8 nozzle",
+    "Bambu Support For PLA @BBL H2D 0.8 nozzle",
+    "Bambu Support For PLA/PETG @BBL H2D 0.8 nozzle",
+    "Bambu Support for ABS @BBL H2D 0.8 nozzle",
+    "Bambu TPU 90A @BBL H2D 0.8 nozzle",
+    "Bambu TPU 95A HF @BBL H2D 0.8 nozzle",
+    "Bambu TPU for AMS @BBL H2D 0.8 nozzle"
+   ]
+  },
+  "x1c-0.4": {
+   "label": "Bambu Lab X1 Carbon, 0.4 mm nozzle",
+   "machine": "Bambu Lab X1 Carbon 0.4 nozzle",
+   "defaults": {
+    "process": "0.20mm Standard @BBL X1C",
+    "filament": "Bambu PLA Basic @BBL X1C"
+   },
+   "processes": [
+    "0.08mm Extra Fine @BBL X1C",
+    "0.08mm High Quality @BBL X1C",
+    "0.12mm Fine @BBL X1C",
+    "0.12mm High Quality @BBL X1C",
+    "0.16mm High Quality @BBL X1C",
+    "0.16mm Optimal @BBL X1C",
+    "0.20mm Standard @BBL X1C",
+    "0.20mm Strength @BBL X1C",
+    "0.24mm Draft @BBL X1C",
+    "0.28mm Extra Draft @BBL X1C"
+   ],
+   "filaments": [
+    "Bambu ABS @BBL X1C",
+    "Bambu ABS-GF @BBL X1C",
+    "Bambu ASA @BBL X1C",
+    "Bambu ASA-Aero @BBL X1C",
+    "Bambu ASA-CF @BBL X1C",
+    "Bambu PA-CF @BBL X1C",
+    "Bambu PA6-CF @BBL X1C",
+    "Bambu PA6-GF @BBL X1C",
+    "Bambu PAHT-CF @BBL X1C",
+    "Bambu PC @BBL X1C",
+    "Bambu PC FR @BBL X1C",
+    "Bambu PET-CF @BBL X1C",
+    "Bambu PETG Basic @BBL X1C",
+    "Bambu PETG HF @BBL X1C",
+    "Bambu PETG Matte @BBL X1C",
+    "Bambu PETG Translucent @BBL X1C",
+    "Bambu PETG-CF @BBL X1C",
+    "Bambu PLA Aero @BBL X1C",
+    "Bambu PLA Basic @BBL X1C",
+    "Bambu PLA Dynamic @BBL X1C",
+    "Bambu PLA Galaxy @BBL X1C",
+    "Bambu PLA Glow @BBL X1C",
+    "Bambu PLA Lite @BBL X1C",
+    "Bambu PLA Marble @BBL X1C",
+    "Bambu PLA Matte @BBL X1C",
+    "Bambu PLA Metal @BBL X1C",
+    "Bambu PLA Pure @BBL X1C",
+    "Bambu PLA Silk @BBL X1C",
+    "Bambu PLA Silk+ @BBL X1C",
+    "Bambu PLA Sparkle @BBL X1C",
+    "Bambu PLA Tough @BBL X1C",
+    "Bambu PLA Tough+ @BBL X1C",
+    "Bambu PLA Translucent @BBL X1C",
+    "Bambu PLA Wood @BBL X1C",
+    "Bambu PLA-CF @BBL X1C",
+    "Bambu PPA-CF @BBL X1C",
+    "Bambu PVA @BBL X1C",
+    "Bambu Support For PA/PET @BBL X1C",
+    "Bambu Support For PLA @BBL X1C",
+    "Bambu Support For PLA/PETG @BBL X1C",
+    "Bambu Support G @BBL X1C",
+    "Bambu Support W @BBL X1C",
+    "Bambu Support for ABS @BBL X1C",
+    "Bambu TPU 85A @BBL X1C",
+    "Bambu TPU 90A @BBL X1C",
+    "Bambu TPU 95A @BBL X1C",
+    "Bambu TPU 95A HF @BBL X1C",
+    "Bambu TPU for AMS @BBL X1C",
+    "Fiberon PA12-CF @BBL X1C",
+    "Fiberon PA6-CF @BBL X1C",
+    "Fiberon PA6-GF @BBL X1C",
+    "Fiberon PA612-CF @BBL X1C",
+    "Fiberon PET-CF @BBL X1C",
+    "Fiberon PETG-ESD @BBL X1C",
+    "Fiberon PETG-rCF @BBL X1C",
+    "Generic BVOH @BBL X1C",
+    "Generic EVA @BBL X1C",
+    "Generic HIPS @BBL X1C",
+    "Generic PCTG @BBL X1C",
+    "Generic PE @BBL X1C",
+    "Generic PE-CF @BBL X1C",
+    "Generic PETG HF @BBL X1C",
+    "Generic PETG-CF @BBL X1C",
+    "Generic PHA @BBL X1C",
+    "Generic PLA High Speed @BBL X1C",
+    "Generic PP @BBL X1C",
+    "Generic PP-CF @BBL X1C",
+    "Generic PP-GF @BBL X1C",
+    "Generic PPA-CF @BBL X1C",
+    "Generic PPA-GF @BBL X1C",
+    "Generic TPU for AMS @BBL X1C",
+    "Overture Matte PLA @BBL X1C",
+    "Overture PLA @BBL X1C",
+    "PolyLite ABS @BBL X1C",
+    "PolyLite ASA @BBL X1C",
+    "PolyLite PETG @BBL X1C",
+    "PolyLite PLA @BBL X1C",
+    "PolyTerra PLA @BBL X1C",
+    "SUNLU PETG @BBL X1C",
+    "SUNLU PLA Marble @BBL X1C",
+    "SUNLU PLA Matte @BBL X1C",
+    "SUNLU PLA+ 2.0 @BBL X1C",
+    "SUNLU PLA+ @BBL X1C",
+    "SUNLU Silk PLA+ @BBL X1C",
+    "SUNLU Wood PLA @BBL X1C",
+    "eSUN PLA+ @BBL X1C"
+   ]
+  }
+ },
+ "types": {
+  "a1-0.6": {
+   "label": "Bambu Lab A1, 0.6 mm nozzle",
+   "twinKey": "a1-06",
+   "machine": "Bambu Lab A1 0.6 nozzle",
+   "model": "Bambu Lab A1",
+   "nozzle": "0.6",
+   "materials": [
+    {
+     "key": "house-pla",
+     "label": "House PLA (stock Bambu PLA Basic for now)",
+     "filament": "Bambu PLA Basic @BBL A1"
+    },
+    {
+     "key": "pla-basic",
+     "label": "Bambu PLA Basic",
+     "filament": "Bambu PLA Basic @BBL A1"
+    },
+    {
+     "key": "petg-hf",
+     "label": "Bambu PETG HF",
+     "filament": "Bambu PETG HF @BBL A1"
+    }
+   ]
+  },
+  "a2l-0.8": {
+   "label": "Bambu Lab A2L, 0.8 mm nozzle",
+   "twinKey": "a2l-08",
+   "machine": "Bambu Lab A2L 0.8 nozzle",
+   "model": "Bambu Lab A2L",
+   "nozzle": "0.8",
+   "materials": [
+    {
+     "key": "house-pla",
+     "label": "House PLA (stock Generic PLA for now)",
+     "filament": "Generic PLA @BBL A2L"
+    },
+    {
+     "key": "pla-basic",
+     "label": "PLA (Generic PLA; no Bambu PLA Basic preset for the A2L in 2.5.4)",
+     "filament": "Generic PLA @BBL A2L"
+    },
+    {
+     "key": "petg-hf",
+     "label": "Bambu PETG HF",
+     "filament": "Bambu PETG HF @BBL A2L"
+    }
+   ]
+  },
+  "giga-1.0": {
+   "label": "ELEGOO OrangeStorm Giga, 1.0 mm nozzle",
+   "twinKey": "giga-10",
+   "machine": "Elegoo OrangeStorm Giga 1.0 nozzle",
+   "model": "OrangeStorm Giga",
+   "nozzle": "1.0",
+   "materials": [
+    {
+     "key": "house-pla",
+     "label": "House PLA (stock Elegoo PLA for now)",
+     "filament": "Elegoo PLA @Elegoo Giga"
+    },
+    {
+     "key": "pla-basic",
+     "label": "Elegoo PLA Basic",
+     "filament": "Elegoo PLA Basic @Elegoo Giga"
+    },
+    {
+     "key": "petg-hf",
+     "label": "Elegoo PETG (no PETG HF preset for the Giga)",
+     "filament": "Elegoo PETG @Elegoo Giga"
+    }
+   ]
+  },
+  "h2d-0.8": {
+   "label": "Bambu Lab H2D, 0.8 mm nozzle",
+   "twinKey": "h2d-08",
+   "machine": "Bambu Lab H2D 0.8 nozzle",
+   "model": "Bambu Lab H2D",
+   "nozzle": "0.8",
+   "materials": [
+    {
+     "key": "house-pla",
+     "label": "House PLA (stock Bambu PLA Basic for now)",
+     "filament": "Bambu PLA Basic @BBL H2D 0.8 nozzle"
+    },
+    {
+     "key": "pla-basic",
+     "label": "Bambu PLA Basic",
+     "filament": "Bambu PLA Basic @BBL H2D 0.8 nozzle"
+    },
+    {
+     "key": "petg-hf",
+     "label": "Bambu PETG HF",
+     "filament": "Bambu PETG HF @BBL H2D 0.8 nozzle"
+    }
+   ]
+  },
+  "x1c-0.4": {
+   "label": "Bambu Lab X1 Carbon, 0.4 mm nozzle",
+   "twinKey": "x1c-04",
+   "machine": "Bambu Lab X1 Carbon 0.4 nozzle",
+   "model": "Bambu Lab X1 Carbon",
+   "nozzle": "0.4",
+   "materials": [
+    {
+     "key": "house-pla",
+     "label": "House PLA (stock Bambu PLA Basic for now)",
+     "filament": "Bambu PLA Basic @BBL X1C"
+    },
+    {
+     "key": "pla-basic",
+     "label": "Bambu PLA Basic",
+     "filament": "Bambu PLA Basic @BBL X1C"
+    },
+    {
+     "key": "petg-hf",
+     "label": "Bambu PETG HF",
+     "filament": "Bambu PETG HF @BBL X1C"
+    }
+   ]
+  }
+ },
+ "doctrine": {
+  "bedType": "Textured PEI Plate",
+  "default": "gyroid5",
+  "variants": {
+   "gyroid5": {
+    "sparse_infill_density": "5%",
+    "sparse_infill_pattern": "gyroid",
+    "wall_loops": "2",
+    "top_shell_layers": "3",
+    "bottom_shell_layers": "3"
+   },
+   "lightning5": {
+    "sparse_infill_density": "5%",
+    "sparse_infill_pattern": "lightning",
+    "wall_loops": "2",
+    "top_shell_layers": "3",
+    "bottom_shell_layers": "3"
+   }
+  },
+  "supports": {
+   "enable_support": "0",
+   "support_type": "tree(auto)"
+  }
+ }
+}

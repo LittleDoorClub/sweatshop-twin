@@ -1,0 +1,51 @@
+{
+  "points": 296490,
+  "layers": 36,
+  "plate": 1,
+  "dimensionsMm": [
+    810,
+    805,
+    1000
+  ],
+  "material": [
+    "PLA"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 1,
+  "colors": [
+    "#1E1E1E"
+  ],
+  "moveSeconds": 40863.475,
+  "depositionSegments": 216899,
+  "depositionBoundsMm": [
+    [
+      64.844,
+      739.283
+    ],
+    [
+      80.245,
+      749.738
+    ],
+    [
+      0.2,
+      7.2
+    ]
+  ],
+  "extrusionMm": 186964.551,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "sourceName": "house lamp bases buk.gcode",
+  "sourceSHA256": "bae919a4a96c77d0e7f9bfe8a9a7cf039397fc84457c878e2876cc9cd370ff31",
+  "dataSHA256": "9b916b97a1ec890ff84741310598c5f063d953e8f8dd72757115b894111d9751",
+  "format": "sweatshop-replay-f32-v1",
+  "estimatedTimeSeconds": 48527,
+  "estimatedMaterialGrams": 557.74,
+  "slicer": "OrcaSlicer 2.5.0 on 2026-11-12 at 22:25:28",
+  "physicalTested": false,
+  "printer": "godzilla-2",
+  "name": "House lamp bases ×9 · Giga PLA",
+  "simplified": {
+    "fromPoints": 367159,
+    "toleranceMm": 0.04,
+    "method": "Ramer-Douglas-Peucker inside each extrusion run; kept points keep their own time and filament"
+  }
+}

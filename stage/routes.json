@@ -1,0 +1,860 @@
+{
+  "/workshop/": {
+    "asset": "/workshop/index.html",
+    "bytes": 13969,
+    "sha256": "b1b6a932d77f714654747549c05b4f0b996cda8e6fffe871903db0feb1bb6b21",
+    "provenance": "Exact Build 18 mobile entry under existing workshop route"
+  },
+  "/workshop/assembly.mjs": {
+    "asset": "/workshop/assembly.mjs",
+    "bytes": 6831,
+    "sha256": "e951f8c6a7b5d4bce2671d881bb80934ef88575c09a4ab0152de25c3b0d780f9",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/axis-controller.mjs": {
+    "asset": "/workshop/axis-controller.mjs",
+    "bytes": 1790,
+    "sha256": "0636b822f35c0da6d1795484a2938b6dc6665b677fe687da3c971a2f7727cba3",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/furnishings.mjs": {
+    "asset": "/workshop/furnishings.mjs",
+    "bytes": 38164,
+    "sha256": "06de338d13c6cb4784271b0bf99908e119191f2d53c3457e4add6de7dc64c941",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/icons.mjs": {
+    "asset": "/workshop/icons.mjs",
+    "bytes": 2674,
+    "sha256": "351cb4bb1d427e61cf4f76ead24ebfa06f4a0fc98fbc72b86518c5ab336af785",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/machines.mjs": {
+    "asset": "/workshop/machines.mjs",
+    "bytes": 1884,
+    "sha256": "6af6aa5f136e35ee2c2a367b6f15db314de288185e9d528330c9cbcda7b7601f",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/mobile.css": {
+    "asset": "/workshop/mobile.css",
+    "bytes": 20621,
+    "sha256": "5badfee47d9be6edef88d80b805257710af30c0a846d2aa2f6b584d32331f27b",
+    "provenance": "11-shared-simulation"
+  },
+  "/workshop/mobile.mjs": {
+    "asset": "/workshop/mobile.mjs",
+    "bytes": 51393,
+    "sha256": "537e6191990bed097b14417b8a7d8e6583ea12f925bc99b5d6a9cc69a0909e1f",
+    "provenance": "Same workshop UI module served in the private workspace and owner review"
+  },
+  "/workshop/mobile-print-lanes.mjs": {
+    "asset": "/workshop/mobile-print-lanes.mjs",
+    "bytes": 3406,
+    "sha256": "ea1fb09d5c2f0855af65db50219806106a8bb814219d5ff56a13dd43bf164c30",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/print-process.mjs": {
+    "asset": "/workshop/print-process.mjs",
+    "bytes": 1987,
+    "sha256": "6da25445599a9a292d1a29d1077370663c872e27be70fdd73c6b71efae800e27",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/printers.mjs": {
+    "asset": "/workshop/printers.mjs",
+    "bytes": 18884,
+    "sha256": "bf99445db6e80a4a3f895f9fcbf9a9ceb1cdde0cc034fe41912f181848dc0772",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/room.mjs": {
+    "asset": "/workshop/room.mjs",
+    "bytes": 12735,
+    "sha256": "95c2f5ccd0def809fb8bc1e7ec403c9c621dfdf5710d2b4aeaf1704dd1323ea9",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/shell.json": {
+    "asset": "/workshop/shell.json",
+    "bytes": 13417,
+    "sha256": "86b67dd0a2b70e0cee201d3d3425c1bc1dfe188df363f7d3a6dc6cbd48ed9904",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/shop.mjs": {
+    "asset": "/workshop/shop.mjs",
+    "bytes": 30199,
+    "sha256": "3a4996982e80a207fbbdd12610e7af89c675f661973e941a1e897cc6f55363a3",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/simulation.mjs": {
+    "asset": "/workshop/simulation.mjs",
+    "bytes": 16003,
+    "sha256": "bec1056080f285b4b10afd957df8969ae024957b686cf001104413159f75876b",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/walk-collision.mjs": {
+    "asset": "/workshop/walk-collision.mjs",
+    "bytes": 3763,
+    "sha256": "62ce475e04d82891e21f8962dcbf45624bfd8d100da5bfd5029b9b7d0c8f0b23",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-products.mjs": {
+    "asset": "/workshop/wall-products.mjs",
+    "bytes": 1846,
+    "sha256": "82639b7024427d23f4ce3fd085f923b5fe649552e2f7e067c98d54d45b77d8b1",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/white-wall-frames.mjs": {
+    "asset": "/workshop/white-wall-frames.mjs",
+    "bytes": 1642,
+    "sha256": "49589b46a26c48fa5e259ec8d7cddb7f76915339a76feace5da2b9d5fee4f1c9",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/workflow.css": {
+    "asset": "/workshop/workflow.css",
+    "bytes": 10254,
+    "sha256": "2350905fced184fb367ac06a838d88d23e1db1192e4a2c37efaf07e4670a016c",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/graboid-locks/motion.mjs": {
+    "asset": "/workshop/graboid-locks/motion.mjs",
+    "bytes": 1445,
+    "sha256": "ef0017c9b2da7e11df5caa93fe6d255ce003a1b29a1736a53268b82adbab74dd",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/job/packing.mjs": {
+    "asset": "/workshop/job/packing.mjs",
+    "bytes": 27180,
+    "sha256": "ff21481d63c03b39a63d7d644d5a4403499f0b29825d540cd336e05d56495fcd",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/job/route.mjs": {
+    "asset": "/workshop/job/route.mjs",
+    "bytes": 9108,
+    "sha256": "e3fd7213eb8b89421b669733c57c8312e3c0671b8be1888179b347fce2862cb6",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/job/packing-assets/fragile-shop-sticker.webp": {
+    "asset": "/workshop/job/packing-assets/fragile-shop-sticker.webp",
+    "bytes": 7776,
+    "sha256": "e6c5da3abfe38875d0661e656dfbbfbde5f1a3404b3deef1436d27d373bb5f0f",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/rehearsal/scene-data.mjs": {
+    "asset": "/workshop/rehearsal/scene-data.mjs",
+    "bytes": 3097,
+    "sha256": "823cc7a5720af63bec0258d9fae8af8619b98822665dffdfdc65a4eb565ec7fe",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/assets/graboid-solid-cozy-backing.glb": {
+    "asset": "/workshop/assets/graboid-solid-cozy-backing.glb",
+    "bytes": 203840,
+    "sha256": "5939b8b5f5421d97cf6fcf240dbca823040116b0a5b47394fc9289e911113c3d",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/rehearsal/assets/graboid-keyed-exact.glb": {
+    "asset": "/workshop/rehearsal/assets/graboid-keyed-exact.glb",
+    "bytes": 18800380,
+    "sha256": "fc24275abbf39df627dfea60e49e25c7f6296570b1ea8b7361a941bbb34b22a6",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-products-data.mjs": {
+    "asset": "/workshop/wall-models/wall-products-data.mjs",
+    "bytes": 32862,
+    "sha256": "9046b96429eb8306e754508d4a0fdfbba8eafd4f4997f99590bae77b669072eb",
+    "provenance": "Green-wall corrections 19 Dec 2026 (paint-area session, 3D-Builds/2026-12-19_claude_sweatshop-paint-area/green_wall/)"
+  },
+  "/workshop/white-wall-models/white-wall-data.mjs": {
+    "asset": "/workshop/white-wall-models/white-wall-data.mjs",
+    "bytes": 8678,
+    "sha256": "5056da60ee113a36d263d1a14aefc83691c932ba755e87d19dc62a05769a2cbf",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/rehearsal/assets/M020.glb": {
+    "asset": "/workshop/rehearsal/assets/M020.glb",
+    "bytes": 1073248,
+    "sha256": "c6391e7416869eaddcfd51ea088ad891de9195483840288e677abde4925d39b6",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/rehearsal/assets/M021.glb": {
+    "asset": "/workshop/rehearsal/assets/M021.glb",
+    "bytes": 1368824,
+    "sha256": "ffc12fa9a450109249552bdab937dac72cf974e66ebec99caf39926bc0c6e0e6",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/rehearsal/assets/M055.glb": {
+    "asset": "/workshop/rehearsal/assets/M055.glb",
+    "bytes": 376672,
+    "sha256": "06282675cd4f7400e1425eb53a54f75c76807bc32782cc33da8f93d4788abafc",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-02.glb": {
+    "asset": "/workshop/wall-models/wall-02.glb",
+    "bytes": 739708,
+    "sha256": "d551cf486a09a1bbcf56ae558ca3117f11a7b68aede99a504f534ff74602f3e8",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-03.glb": {
+    "asset": "/workshop/wall-models/wall-03.glb",
+    "bytes": 398724,
+    "sha256": "b6a3fab253a400a3a6d4d045432bd3039006f112fd580d7e6ab62840361c7c22",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-04.glb": {
+    "asset": "/workshop/wall-models/wall-04.glb",
+    "bytes": 1597500,
+    "sha256": "e69008d88375f7de9a4e34e4bbc64283e33124b95f0d75e586d31644daa2f7c3",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-05.glb": {
+    "asset": "/workshop/wall-models/wall-05.glb",
+    "bytes": 882860,
+    "sha256": "9c26d210d0f413047e80bd45c65722c3132a704fbf9497ee9dc820db9e0dfddc",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-06.glb": {
+    "asset": "/workshop/wall-models/wall-06.glb",
+    "bytes": 1226720,
+    "sha256": "2b23945ded09bd3f8c3c0e225cb317f0bd5a6e047c813960e9be2ab2481ec5bf",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-10.glb": {
+    "asset": "/workshop/wall-models/wall-10.glb",
+    "bytes": 359960,
+    "sha256": "992c0d760878ce4fdcedd64654089b0cf05b5cdaa323078f08c2546d3368adf8",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-11.glb": {
+    "asset": "/workshop/wall-models/wall-11.glb",
+    "bytes": 746712,
+    "sha256": "690386299c7f45cb224c70bd729a58bfed3d1376d5afcd22fd696ce9ce46851d",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-12.glb": {
+    "asset": "/workshop/wall-models/wall-12.glb",
+    "bytes": 874724,
+    "sha256": "6cef02108decc0f2bf9b012729b333017f77ddb54dd6ea0d7f3955b14d11d630",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-13.glb": {
+    "asset": "/workshop/wall-models/wall-13.glb",
+    "bytes": 731368,
+    "sha256": "95026a041934892b15e07b10b66b25ed661dfd03cac350110e5c82abdafadb41",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-14.glb": {
+    "asset": "/workshop/wall-models/wall-14.glb",
+    "bytes": 733680,
+    "sha256": "69446d4e618cf63af00b2223a5faaf9fd1cd9e78ae222aada72a156950c77116",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-15.glb": {
+    "asset": "/workshop/wall-models/wall-15.glb",
+    "bytes": 758144,
+    "sha256": "3a33eb4bbde66798ab93b282529a49553869c94ec0f2fd0ec6cd4b31cf3b2a56",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-16.glb": {
+    "asset": "/workshop/wall-models/wall-16.glb",
+    "bytes": 396836,
+    "sha256": "50d2535d886f733348a3043f4e68578c4ba0f635468b76e1095842c2ff789b77",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-17.glb": {
+    "asset": "/workshop/wall-models/wall-17.glb",
+    "bytes": 890804,
+    "sha256": "c469d22b6dc314443d21a9d45c3145e6a4db90e0e5817a147078ae0afea4f30d",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-18.glb": {
+    "asset": "/workshop/wall-models/wall-18.glb",
+    "bytes": 542732,
+    "sha256": "e2e303b863e995b4cff0709276e734fe3175f268a516ca2c98236d28d3e1860e",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-19.glb": {
+    "asset": "/workshop/wall-models/wall-19.glb",
+    "bytes": 1752740,
+    "sha256": "b19e2857abaad9bfc2837ea315b2fd6c7aeb0e587e9a8e5fa94dbf79398ce4ee",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-20.glb": {
+    "asset": "/workshop/wall-models/wall-20.glb",
+    "bytes": 764832,
+    "sha256": "e6f4aa3012b557552d6444a47a9f6e91eb0bb3f255c7a3eb9dde6f3260570750",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-21.glb": {
+    "asset": "/workshop/wall-models/wall-21.glb",
+    "bytes": 729044,
+    "sha256": "a436dd650947d4233949f84f8e00e210ad2698489e153d05e0fb3107646a7926",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-22.glb": {
+    "asset": "/workshop/wall-models/wall-22.glb",
+    "bytes": 890528,
+    "sha256": "7b58dab77e10310ec7afa587b801912daed7fbbe9e49d38a138a549a5f1a3c25",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-23.glb": {
+    "asset": "/workshop/wall-models/wall-23.glb",
+    "bytes": 398732,
+    "sha256": "123ca0cdc9a25dea7a37fa90378fce8c6da2b7c457f28be479e6ecbc513cc2cd",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-24.glb": {
+    "asset": "/workshop/wall-models/wall-24.glb",
+    "bytes": 1718464,
+    "sha256": "1c9b12cf701c507af097cf9cd2d522f7a21d1aa1494f5a8cd718b6c8036f5005",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-25.glb": {
+    "asset": "/workshop/wall-models/wall-25.glb",
+    "bytes": 762640,
+    "sha256": "f245cc2fe6ede2a8b910d3e03100c140ad38c5b001e6fd44528ea4d3bf9d2ba3",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-26.glb": {
+    "asset": "/workshop/wall-models/wall-26.glb",
+    "bytes": 751792,
+    "sha256": "1896b5a574ce7090db7787fdc3a962d3d045a4feb5fea29cfce2399e0c9d0be2",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-27.glb": {
+    "asset": "/workshop/wall-models/wall-27.glb",
+    "bytes": 2483572,
+    "sha256": "1fe7b37703bbc3423afe77867b79136627e803034de8ae11d54ffcd2e8dd7628",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-29.glb": {
+    "asset": "/workshop/wall-models/wall-29.glb",
+    "bytes": 764656,
+    "sha256": "1b11946154bebd68af3538b0dd3b8f12a4b66eb159f312dd9a84e6168310b1b5",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/wall-models/wall-30.glb": {
+    "asset": "/workshop/wall-models/wall-30.glb",
+    "bytes": 50184,
+    "sha256": "961705d3562ca654527e55cabecf0b7a8a5c038da41996ac12cc43646f738d6b",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/white-wall-models/M004.glb": {
+    "asset": "/workshop/white-wall-models/M004.glb",
+    "bytes": 432500,
+    "sha256": "7a9df113e8a28f0fa24b14779db523cbee81028cd05d56afa4f637526058e166",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/white-wall-models/M011.glb": {
+    "asset": "/workshop/white-wall-models/M011.glb",
+    "bytes": 1351472,
+    "sha256": "b9370f67941f65809b679d09147fa7755126176179c3d318af6afc5de4c14fb6",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/white-wall-models/M016.glb": {
+    "asset": "/workshop/white-wall-models/M016.glb",
+    "bytes": 432116,
+    "sha256": "9f1b90f5df714cf96240b463eafef1b394d685a45be76039629706efa78cadfd",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/white-wall-models/M026.glb": {
+    "asset": "/workshop/white-wall-models/M026.glb",
+    "bytes": 1145752,
+    "sha256": "25051ef172b65bd431bad6c8e44a1ae072ff26be1ef84dcfa61eccc6ee9d59f9",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/white-wall-models/M030.glb": {
+    "asset": "/workshop/white-wall-models/M030.glb",
+    "bytes": 1022892,
+    "sha256": "00ba1f8d41d5c5d52dd74e3b58fed633e84dc760bf7c7a051a0bc9044000f938",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/white-wall-models/M036.glb": {
+    "asset": "/workshop/white-wall-models/M036.glb",
+    "bytes": 432740,
+    "sha256": "8dc181d595056bd6836745344ca21d107fb56622f67734cff40864bd5efee60a",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/white-wall-models/M074.glb": {
+    "asset": "/workshop/white-wall-models/M074.glb",
+    "bytes": 666988,
+    "sha256": "0d22539a8a7537effb631fc7b767da4075144a5a24ca7c2660168b78334b63fc",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/white-wall-models/M099.glb": {
+    "asset": "/workshop/white-wall-models/M099.glb",
+    "bytes": 432572,
+    "sha256": "c504c3c72673ebff908c08ceb42f22d9434648b821b23f70e295930277e034b7",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/white-wall-models/M102.glb": {
+    "asset": "/workshop/white-wall-models/M102.glb",
+    "bytes": 432800,
+    "sha256": "d3cd0912488f85b886c7262aa2b91616f4dfb55720e6993739f08d67995256eb",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/batch-jobs/sculptures-batch.json": {
+    "asset": "/workshop/batch-jobs/sculptures-batch.json",
+    "bytes": 1239,
+    "sha256": "4a3312b1af5bc8d6c6858adef441627fc71c1a63dca10e8c3b8cdeeeccaf507d",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/batch-jobs/sculptures-batch.f32.gz": {
+    "asset": "/workshop/batch-jobs/sculptures-batch.f32.gz",
+    "bytes": 11569211,
+    "sha256": "4538f8509575df9abe4140a8dea0459eb8561bad37ae684d5b698771cf4f7b56",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/batch-jobs/frames-batch.json": {
+    "asset": "/workshop/batch-jobs/frames-batch.json",
+    "bytes": 1240,
+    "sha256": "98d448add097524b9b192e8296152e23ffc605ab96ca5e66d71809ebe0a86f38",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/batch-jobs/frames-batch.f32.gz": {
+    "asset": "/workshop/batch-jobs/frames-batch.f32.gz",
+    "bytes": 13843959,
+    "sha256": "5460bbdbc893a01ce573a0076ba76a6a494c480c280532564aa256eb4d918659",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/batch-jobs/backings-batch.json": {
+    "asset": "/workshop/batch-jobs/backings-batch.json",
+    "bytes": 1315,
+    "sha256": "6776c00b2bc60bceaee8c84a6771136dbb4d3db46186e4418ff1308eafe3d194",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/batch-jobs/backings-batch.f32.gz": {
+    "asset": "/workshop/batch-jobs/backings-batch.f32.gz",
+    "bytes": 2034271,
+    "sha256": "15c0a388c1a0437f3ff08915a3cedb7e7faff76a2a4882bb7182273de0bf971c",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/assets/art/assembled-model.webp": {
+    "asset": "/workshop/assets/art/assembled-model.webp",
+    "bytes": 34932,
+    "sha256": "f32970cd425f72917fa5fa9ed6c8ba1f87baf3d7418b18737c15d300952d638a",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/assets/art/assembled-photo.webp": {
+    "asset": "/workshop/assets/art/assembled-photo.webp",
+    "bytes": 22860,
+    "sha256": "8d530d8d5f07272a807c8508110d612b3cfb1fc0e7999e041b36489cd4447811",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/assets/art/print-label.webp": {
+    "asset": "/workshop/assets/art/print-label.webp",
+    "bytes": 6760,
+    "sha256": "59b0f3e1906cc39434d695821c5720fc10ef54198d6045b73c55839fcc8db83f",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/images/backing.webp": {
+    "asset": "/workshop/images/backing.webp",
+    "bytes": 8442,
+    "sha256": "464e312c5eadb258eb0fddc56cb0caa5d0ed4d50224f9cedb500b99a2fbf1392",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/images/felt.webp": {
+    "asset": "/workshop/images/felt.webp",
+    "bytes": 5340,
+    "sha256": "fe1f4ef1b076f357feb200a1e8fe0bf504dcbed256ec33deb6d64a4e4a7c0896",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/images/frame.webp": {
+    "asset": "/workshop/images/frame.webp",
+    "bytes": 14568,
+    "sha256": "4ff7278ee67868a4e3831b93a3ae2625a00b5c87d5df339230920f391f479df7",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/images/label-on-mailer.webp": {
+    "asset": "/workshop/images/label-on-mailer.webp",
+    "bytes": 6594,
+    "sha256": "540f6fb36a249fd5c8dd1012c4e6d6d86f8c85c08c59f844a1090ebfd99964fc",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/images/mailer.webp": {
+    "asset": "/workshop/images/mailer.webp",
+    "bytes": 7380,
+    "sha256": "bb62ce6978ee0d38d33689d72394c21a8671bbb0f70ad4a1a149b3e4e25c7775",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/images/order-magnet.webp": {
+    "asset": "/workshop/images/order-magnet.webp",
+    "bytes": 41588,
+    "sha256": "02030f65a1d04a3849e740723da081ddc32e51cc152c0860baf10e9f71954612",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/images/order-shop.webp": {
+    "asset": "/workshop/images/order-shop.webp",
+    "bytes": 17578,
+    "sha256": "75ef2e549326d6c1fd221d96880ced21ddd156e0a22167382ba8ce5271a0acc2",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/images/sculpture.webp": {
+    "asset": "/workshop/images/sculpture.webp",
+    "bytes": 8700,
+    "sha256": "e4bf1172d99958ae0009d28858bf8e9063233ee85d300c6e51a75d0a67321596",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/images/sticker.webp": {
+    "asset": "/workshop/images/sticker.webp",
+    "bytes": 13778,
+    "sha256": "347ea3f9992ed6b51e5c7ebb184ca40e087619a96d9ef5ba8af04aa45f6d49f6",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/images/wrap.webp": {
+    "asset": "/workshop/images/wrap.webp",
+    "bytes": 12230,
+    "sha256": "19668e6af72c1ac0de79b844a5685f4ad9cb6509b762976f4d8d516a566c70f0",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/vendor/GLTFLoader.js": {
+    "asset": "/workshop/vendor/GLTFLoader.js",
+    "bytes": 114738,
+    "sha256": "4c502156dfafd0100f997471b8d14d486692e73107ee6d9b296f840fdff73f02",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/vendor/OrbitControls.js": {
+    "asset": "/workshop/vendor/OrbitControls.js",
+    "bytes": 32134,
+    "sha256": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/vendor/three.core.js": {
+    "asset": "/workshop/vendor/three.core.js",
+    "bytes": 1403455,
+    "sha256": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/vendor/three.module.js": {
+    "asset": "/workshop/vendor/three.module.js",
+    "bytes": 603113,
+    "sha256": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/vendor/utils/BufferGeometryUtils.js": {
+    "asset": "/workshop/vendor/utils/BufferGeometryUtils.js",
+    "bytes": 35539,
+    "sha256": "fda7e946b8e0b5ab39b779206589e7a1079a22eb24efb89d7223e03fdfb1f751",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/bench-assembly.mjs": {
+    "asset": "/workshop/bench-assembly.mjs",
+    "bytes": 26486,
+    "sha256": "c9942c2c4b2be5f931fa7d8a4717d7d5e0e14d7916987737c06dc67d49cf937a",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/mobile-cameras.mjs": {
+    "asset": "/workshop/mobile-cameras.mjs",
+    "bytes": 2316,
+    "sha256": "2498fdab2585ddc1b804842317d402c8e2a432e9e8041c5253060737def86e7f",
+    "provenance": "12-device-panel"
+  },
+  "/workshop/order-board.mjs": {
+    "asset": "/workshop/order-board.mjs",
+    "bytes": 7073,
+    "sha256": "49f65bb73164c0f614c127ac242abf64631cc76e10d02a89707e9831ae890898",
+    "provenance": "18-hermes-workshop-remote"
+  },
+  "/workshop/assets/felt-roll.glb": {
+    "asset": "/workshop/assets/felt-roll.glb",
+    "bytes": 3027708,
+    "sha256": "b6770eb636749e364db8969fb368a911a507f2962a13594900eaecaf70606562",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/assets/felt-roll-meta.json": {
+    "asset": "/workshop/assets/felt-roll-meta.json",
+    "bytes": 2272,
+    "sha256": "1f3fd68e87b00c4e45fab29313f158114a75fc2f7298ed9773137b5ed2dbb87a",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/workshop/vendor/three-LICENSE.txt": {
+    "asset": "/workshop/vendor/three-LICENSE.txt",
+    "bytes": 1081,
+    "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/review/SWEATSHOP-Build11-backing-orientation.mp4": {
+    "asset": "/review/SWEATSHOP-Build11-backing-orientation.mp4",
+    "bytes": 2819643,
+    "sha256": "525c84e488af0ee8c77ff49403ed6d61d3573bbba490119b90afa1afecc86f36",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/review/poster.jpg": {
+    "asset": "/review/poster.jpg",
+    "bytes": 42737,
+    "sha256": "6645b339575bff8263662195d0b5993d37cd70bbd58ff28410be2eda3542c870",
+    "provenance": "Pinned recipient snapshot 7ee50c3ae770b8ca"
+  },
+  "/review/": {
+    "asset": "/review/index.html",
+    "bytes": 6027,
+    "sha256": "a0e7121a0b2e68bd5b89d220f1b66e3f1fd5c5158a2effec23bf76977d14769b",
+    "provenance": "Anthony-only review entry with unchanged corrected Build 11 MP4"
+  },
+  "/workshop/simulation-state.mjs": {
+    "asset": "/workshop/simulation-state.mjs",
+    "bytes": 2821,
+    "sha256": "16e71c1e7356908b9d7413c93cb622bc777063b14b08c365a05a8b67192ceb6b",
+    "provenance": "Combined checkpoint"
+  },
+  "/workshop/device.css": {
+    "asset": "/workshop/device.css",
+    "bytes": 1723,
+    "sha256": "2bbe1454304732496cf9767d8006b4109317cc1eef006c980d834e02c9961f2c",
+    "provenance": "12-device-panel"
+  },
+  "/workshop/orca-device.css": {
+    "asset": "/workshop/orca-device.css",
+    "bytes": 13890,
+    "sha256": "8c5ee65fb007766573bf9556e23eebdd877de7a3039ba6dbef9f07cee91ad338",
+    "provenance": "18-hermes-workshop-remote"
+  },
+  "/workshop/orca-device.mjs": {
+    "asset": "/workshop/orca-device.mjs",
+    "bytes": 9164,
+    "sha256": "cf9889ea086b799318ddf02c12e838e9888c8050d3de43d6a91e9fe6ac6697c7",
+    "provenance": "18-hermes-workshop-remote"
+  },
+  "/workshop/titan-status.css": {
+    "asset": "/workshop/titan-status.css",
+    "bytes": 3029,
+    "sha256": "3eef76f7c799a219c4206c5c793cf9221017b0e11a652587d860e56c27e3adc6",
+    "provenance": "18-hermes-workshop-remote"
+  },
+  "/workshop/titan-status.mjs": {
+    "asset": "/workshop/titan-status.mjs",
+    "bytes": 3255,
+    "sha256": "08e5476667ebb6acc36e6ed2bd132eef3573527bee693a5e0c74b1b1cff14f46",
+    "provenance": "18-hermes-workshop-remote"
+  },
+  "/workshop/sample-orders.mjs": {
+    "asset": "/workshop/sample-orders.mjs",
+    "bytes": 1701,
+    "sha256": "4aa5eea8f1676d7c596a5ed87230c6e3229540bedd972a922f33b652dcdb1e5e",
+    "provenance": "18-hermes-workshop-remote"
+  },
+  "/workshop/tv-remote.css": {
+    "asset": "/workshop/tv-remote.css",
+    "bytes": 8582,
+    "sha256": "513e213b02e3babd20f011ce3bea4de44e901e7c241e444af9b2f3b054ca675e",
+    "provenance": "18-hermes-workshop-remote"
+  },
+  "/workshop/tv-remote.mjs": {
+    "asset": "/workshop/tv-remote.mjs",
+    "bytes": 7532,
+    "sha256": "438c417892e7155f38c8eccfaa4f0e93785b1fa61ae260e494d038c72dbe1a01",
+    "provenance": "18-hermes-workshop-remote"
+  },
+  "/workshop/kiosk/": {
+    "asset": "/workshop/kiosk/index.html",
+    "bytes": 1510,
+    "sha256": "ed8f71107292f01146cd7fb4738f744295364d8777c4c0579e78646c960d6f2c",
+    "provenance": "Combined checkpoint same-origin sample kiosk"
+  },
+  "/workshop/kiosk/kiosk.css": {
+    "asset": "/workshop/kiosk/kiosk.css",
+    "bytes": 4393,
+    "sha256": "96108ee42472748428388963cbbf0047340b6e8dcd1b71f6cb9c9f83deea424a",
+    "provenance": "Combined checkpoint same-origin sample kiosk"
+  },
+  "/workshop/kiosk/kiosk.mjs": {
+    "asset": "/workshop/kiosk/kiosk.mjs",
+    "bytes": 5146,
+    "sha256": "1ae92c0ab55be5e5de14f23971cb57f3bbaf6335685f6cf7c64d82b94c8adb9f",
+    "provenance": "Combined checkpoint same-origin sample kiosk"
+  },
+  "/workshop/orca-assets/ORCA-LICENSE.txt": {
+    "asset": "/workshop/orca-assets/ORCA-LICENSE.txt",
+    "bytes": 34520,
+    "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/OrcaSlicer.svg": {
+    "asset": "/workshop/orca-assets/OrcaSlicer.svg",
+    "bytes": 1103,
+    "sha256": "40c454caa70ef2d7a9a60139ae249f74386f6c1033961193cb3323f0b5ff3306",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/camera_setting.svg": {
+    "asset": "/workshop/orca-assets/camera_setting.svg",
+    "bytes": 877,
+    "sha256": "ac3fa6d2f827819cc571826d91c7d22eba5709a7865e020087427ab0c66b7472",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/camera_switch.svg": {
+    "asset": "/workshop/orca-assets/camera_switch.svg",
+    "bytes": 1857,
+    "sha256": "844c642720e957969c6ac3fd9b355a209b028e95f5d86e6bc1592db749b7c6e5",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_arrow.svg": {
+    "asset": "/workshop/orca-assets/monitor_arrow.svg",
+    "bytes": 260,
+    "sha256": "37d74601c409a37b64331fd3b218124bf45d814795fcbc8ec38c77d5e9464892",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_axis_home.svg": {
+    "asset": "/workshop/orca-assets/monitor_axis_home.svg",
+    "bytes": 564,
+    "sha256": "36745214183e1c79bc003b896dbf0eda11c0d485c01318bbb7913f74830a45fd",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_bed_down.svg": {
+    "asset": "/workshop/orca-assets/monitor_bed_down.svg",
+    "bytes": 454,
+    "sha256": "48972e4a76eaccfa5bf17bcae28caba0720f195dfce244b9cd74340821250300",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_bed_temp.svg": {
+    "asset": "/workshop/orca-assets/monitor_bed_temp.svg",
+    "bytes": 904,
+    "sha256": "c9e9f8fcac31e937f101b2e4e041a20c81e79a521cfa1a7ed97d5babbc137e4a",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_bed_up.svg": {
+    "asset": "/workshop/orca-assets/monitor_bed_up.svg",
+    "bytes": 453,
+    "sha256": "73971f91836d97958c5d505b5472754fc2b34e35cd971a0c8756b14e7bc5c400",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_extruder_down.png": {
+    "asset": "/workshop/orca-assets/monitor_extruder_down.png",
+    "bytes": 215,
+    "sha256": "18e8f6e10321b236b86c5f12e8587bf1c5feea167705a6bf8173b3ee014e86b4",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_extruder_up.svg": {
+    "asset": "/workshop/orca-assets/monitor_extruder_up.svg",
+    "bytes": 698,
+    "sha256": "27aae3ff7b527a66e1881ee591706768a610f8eec166d157730002b9000620e6",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_fan_off.svg": {
+    "asset": "/workshop/orca-assets/monitor_fan_off.svg",
+    "bytes": 1063,
+    "sha256": "98f920f2c18dd245be707c6c6061424da3bed2c79e186021339a182d805b862d",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_fan_on.svg": {
+    "asset": "/workshop/orca-assets/monitor_fan_on.svg",
+    "bytes": 1063,
+    "sha256": "9dd272e7064e6c0825f29b4c35e10e3953d90a9542563095e549f02f15244361",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_lamp_off.svg": {
+    "asset": "/workshop/orca-assets/monitor_lamp_off.svg",
+    "bytes": 1893,
+    "sha256": "910ced9fc3856e3370d4fd0a972c9e38db5976f27fc33c9ba171dc7c08a6f490",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_lamp_on.svg": {
+    "asset": "/workshop/orca-assets/monitor_lamp_on.svg",
+    "bytes": 1674,
+    "sha256": "cbe6c28103c032b5e79b502699970dad86d85dca0beb5e2d935e7e2ca91547b3",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_nozzle_temp.svg": {
+    "asset": "/workshop/orca-assets/monitor_nozzle_temp.svg",
+    "bytes": 1397,
+    "sha256": "94299c42f72cea2b8693af06b3e08a5dd30f4dc6f97cb7a0988677059927fc45",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_play.svg": {
+    "asset": "/workshop/orca-assets/monitor_play.svg",
+    "bytes": 323,
+    "sha256": "710114222aef6a7a102cd5547d16c3b6510727ed852966900e50b26fd250b483",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_printer.svg": {
+    "asset": "/workshop/orca-assets/monitor_printer.svg",
+    "bytes": 824,
+    "sha256": "ccd02106056313b10720ac21559ecd04449fc310adf869f05fe081ce725c9458",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_signal_strong.svg": {
+    "asset": "/workshop/orca-assets/monitor_signal_strong.svg",
+    "bytes": 565,
+    "sha256": "fd11db664ac99d3223d2e2d9ee06025c4746eb79b9982730cbce89542836799c",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/monitor_speed.svg": {
+    "asset": "/workshop/orca-assets/monitor_speed.svg",
+    "bytes": 1483,
+    "sha256": "841accfa41b80e8a693a113801f38cda4647bd2e8676932a8c374ac8cbe3e630",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/print_control_partskip.svg": {
+    "asset": "/workshop/orca-assets/print_control_partskip.svg",
+    "bytes": 930,
+    "sha256": "1db945ffde755b9055290fea1541fadb47843b6e79e4502adae5f0a9fdaf6075",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/print_control_pause.svg": {
+    "asset": "/workshop/orca-assets/print_control_pause.svg",
+    "bytes": 289,
+    "sha256": "a075bbc74c57db069c73da2d48473d02abcfab13fd08b227a3db98ccbbab641f",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/print_control_resume.svg": {
+    "asset": "/workshop/orca-assets/print_control_resume.svg",
+    "bytes": 277,
+    "sha256": "9538cd0f61779e1820cab746bfc275a89507d76219f407a3d9adfa4ac0531c4c",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/print_control_stop.svg": {
+    "asset": "/workshop/orca-assets/print_control_stop.svg",
+    "bytes": 212,
+    "sha256": "f0d72291019634d21e9733917d089a4340f84c3f732bd3a250dac63aa7d316d2",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/orca-assets/tab_monitor_active.svg": {
+    "asset": "/workshop/orca-assets/tab_monitor_active.svg",
+    "bytes": 939,
+    "sha256": "cbb38b5e20741e771119164e09d9102dc42e3c0f49605a73c635eefe5596edb8",
+    "provenance": "Pinned OrcaSlicer v2.5.4 original"
+  },
+  "/workshop/ORCA-ASSETS.txt": {
+    "asset": "/workshop/ORCA-ASSETS.txt",
+    "bytes": 6211,
+    "sha256": "9b49839031cbd10a2bf8e42e7feed4fa0d85664cfde13238905a3b029b9f4871",
+    "provenance": "Build 18 Orca asset list scoped to the owner preview"
+  },
+  "/workshop/review-data.mjs": {
+    "asset": "/workshop/review-data.mjs",
+    "bytes": 43,
+    "sha256": "7c2f90a558d60162ad6c3119cb4cb7dc47861c1c0526cb067f5ac37ea6a6b461",
+    "provenance": "Owner data projection disables private authoring"
+  },
+  "/workshop/sample-backings-plate.png": {
+    "asset": "/workshop/sample-backings-plate.png",
+    "bytes": 17235,
+    "sha256": "2ce007e9c44ad76616334b1a01d7241c21f082694d553f81cf45e7d0c76fa0d4",
+    "provenance": "Top view of the released 37-layer backing replay"
+  },
+  "/workshop/orca-source.html": {
+    "asset": "/workshop/orca-source.html",
+    "bytes": 2104,
+    "sha256": "b6d017267f31d91ea73adfef4dcccdc0d08a41f3879eef7a0fcdd9acc06b8af2",
+    "provenance": "Build 18 attribution with prominent source offer and portable route"
+  },
+  "/api/titan-2/status": {
+    "asset": "/api/titan-2/status.json",
+    "bytes": 25,
+    "sha256": "6a91a0157c9f10ccbd0d4f9a6ffa51873f2b2e080404477ab77192197028c1d3",
+    "provenance": "Read-only disconnected state. This review does not connect to any machine."
+  },
+  "/source/runtime-manifest.json": {
+    "asset": "/source/runtime-manifest.json",
+    "bytes": 36230,
+    "sha256": "cc6c9f4d0662dbd378d9f2cc22ecd65db8581950ce7fe2e20e42477155865079",
+    "provenance": "Exact hashed runtime and separately identified asset inventory"
+  },
+  "/source/build-18-source.zip": {
+    "asset": "/source/build-18-source.zip",
+    "bytes": 625992,
+    "sha256": "fa9aa656f4e9b4385c32517f08cfecbfae31044db8a3b0b09cb0f37c7bee93e7",
+    "provenance": "Corresponding browser source and reproducible local serving entry"
+  },
+  "/source/": {
+    "asset": "/source/index.html",
+    "bytes": 13442,
+    "sha256": "f6628c948a7977197ad79d749116f8fb414e49a04b9a2a40eff0b9bf23942dc0",
+    "provenance": "Prominent source offer and individual exact file links"
+  }
+}

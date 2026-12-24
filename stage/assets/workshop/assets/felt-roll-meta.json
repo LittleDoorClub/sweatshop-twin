@@ -1,0 +1,59 @@
+{
+  "assetId": "felt_roll",
+  "asset": "felt-roll.glb",
+  "rootNode": "felt_roll",
+  "sha256": "b6770eb636749e364db8969fb368a911a507f2962a13594900eaecaf70606562",
+  "units": "metres",
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "origin": "bench contact directly beneath the center of the roll axis",
+  "gltfAxes": {
+    "width": "X",
+    "up": "+Y",
+    "feed": "-Z"
+  },
+  "footprintMetres": {
+    "width": 0.45,
+    "minFeed": -0.044591,
+    "maxFeed": 0.274,
+    "height": 0.089202
+  },
+  "scenePlacement": {
+    "status": "unverified",
+    "instruction": "Inherit an existing felt roll or felt-prep placeholder world transform only when tied to that bench. With only a confirmed workbench pose, stage a provisional placement on that bench and check the feed direction, props and clearances. Preserve the established shop origin.",
+    "feedToExistingLocalPositiveXRotationYRadians": -1.5707963267948966,
+    "sequence": "Use the GLB in a static setup/establishing pose. Preserve the current animated roll, sheet, center-key and assembly phases. Avoid duplicate stock when showing the GLB. The 450 mm stock width is a catalog stand-in. Scan placement is unverified."
+  },
+  "feltColor": {
+    "srgbHex": "#CF1353",
+    "basis": "Mean of unoccluded patch in finished Graboid daylight photograph",
+    "samplePx": {
+      "x": 230,
+      "y": 782,
+      "width": 27,
+      "height": 66
+    },
+    "referencePhotoSha256": "0f6a345f5fa9d21450d5c383f791d5490784017df6cd28bd63ed26eb0b89682d",
+    "calibrated": false
+  },
+  "genericReference": {
+    "supplier": "Craft Felt",
+    "product": "Self Adhesive Mini Felt Roll",
+    "variant": "Cerise",
+    "sku": "MINI-AB",
+    "url": "https://craftfelt.co.uk/product/self-adhesive-mini-felt-roll/",
+    "supplierSwatchImageSampleSrgb": "#BD014A",
+    "swatchImage": "https://craftfelt.co.uk/wp-content/uploads/2013/11/NEW-2015-Craft-Felt-Swatch.jpg",
+    "nominalWidthMm": 450,
+    "nominalLengthMm": 5000,
+    "listedThicknessMm": 1
+  },
+  "modelAssumptions": [
+    "Actual shop SKU, liner specifications and measured roll dimensions are unverified.",
+    "Individual layer calipers and kraft core are illustrative.",
+    "The model uses a partially peeled static pose. Adhesive is represented as a reverse-face layer only."
+  ]
+}

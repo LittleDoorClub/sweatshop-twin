@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#18221c">
+<link rel="icon" href="./app/icon-192.png">
+<link rel="manifest" href="./app/manifest.webmanifest" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="./app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cozy Twin">
+<script>/* Installable app (19 Dec 2026): register the asset worker only on the real site, not inside the claude.ai page. */
+if('serviceWorker' in navigator&&window.top===window&&isSecureContext)addEventListener('load',()=>navigator.serviceWorker.register('./app-sw.js').catch(()=>{}));</script>
+<link rel="stylesheet" href="./workflow.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+<link rel="modulepreload" href="./b19/edition.mjs">
+<style>@font-face{font-family:ArchivoOrca;src:url("./orca-assets/archivo-orca-700.ttf") format("truetype");font-weight:700;font-display:swap}</style>
+<title>SWEATSHOP Build 19</title>
+<meta name="claude:search" content="A phone-first 3D model of a small print shop where every 3D printer has a working touchscreen. Tap a printer screen to lean in, then use it like the real Bambu Lab A1, A2L or ELEGOO Giga screen: print files, heat the nozzle, load filament, jog the axes and practice clearing faults. A practice simulator and digital twin with time-warp controls, an Orders board and a TV remote.">
+<link rel="stylesheet" href="./mobile.css">
+<link rel="stylesheet" href="./device.css">
+<link rel="stylesheet" href="./titan-status.css">
+<link rel="stylesheet" href="./orca-device.css">
+<link rel="stylesheet" href="./tv-remote.css">
+<script src="./b19/asset-map.js"></script>
+<style>#viewport:has(#paintPending) #shopGuide{visibility:hidden}</style>
+</head>
+<body>
+<main id="workshop" class="mobile-flow" data-screen="shop">
+  <header class="header">
+    <div class="identity"><span class="brand">S</span><div><strong>SWEATSHOP</strong><small class="device-build">BUILD 19</small></div></div>
+    <div id="orcaWindowTitle" hidden><img alt="" src="./orca-assets/OrcaSlicer.svg"><span>OrcaSlicer <small class="orca-version">2.5.4</small><small class="orca-build">BUILD 19</small></span><strong>SWEATSHOP · Simulation</strong></div>
+    <div id="titanMode" role="group" aria-label="Printer mode" hidden>
+      <button type="button" data-action="titanMode:simulation" aria-pressed="true">Simulation</button>
+      <button type="button" data-action="titanMode:real" aria-pressed="false" hidden>Real printers</button>
+      <button type="button" data-action="titanMode:live" aria-pressed="false">Titan-2 live status</button>
+    </div>
+    <nav id="printerModes" aria-label="Printer controls" hidden>
+      <button data-action="device:touch"><img class="maker-bambu" src="./orca-assets/bambu-lab.svg" alt="Bambu Lab"><img class="maker-elegoo" src="./orca-assets/elegoo-wordmark.png" alt="ELEGOO"><span>Touchscreen</span></button>
+      <button data-action="device:quick"><span>Quick<br>Simulation</span></button>
+      <button data-action="device:orca"><img src="./orca-assets/OrcaSlicer_gradient_circle.svg" alt=""><span>OrcaSlicer</span></button>
+      <button data-action="device:camera"><span>Camera</span></button>
+      <button id="deviceExit" data-action="leaveDevice" aria-label="Close printer">×</button>
+    </nav>
+    <div class="workshop-controls">
+    <div id="navMode" class="navigation-mode" role="group" aria-label="Camera mode" hidden>
+      <button type="button" data-action="mode:orbit" aria-pressed="true">Orbit</button>
+      <button type="button" data-action="mode:walk" aria-pressed="false">Walk</button>
+    </div>
+      <button id="openTvRemote" type="button" aria-haspopup="dialog" hidden>TV remote</button>
+    </div>
+  </header>
+  <div id="orcaToolbar" hidden role="group" aria-label="OrcaSlicer workspace reference">
+    <span class="orca-workspace">Prepare</span><span class="orca-workspace">Preview</span><span id="orcaTab" aria-current="page"></span><span class="orca-workspace">Project</span><span class="orca-workspace">Calibration</span>
+  </div>
+  <aside id="orcaRail" hidden aria-label="Orca Device locations">
+    <div class="orca-machine"><span id="orcaPrinterMark"></span><span id="machineName"></span><span title="Simulated printer" id="orcaSignal"></span></div>
+    <div class="orca-location active" aria-current="page">Status <span>›</span></div>
+    <div class="orca-location">Storage <span>›</span></div>
+    <div class="orca-location">Update <span>›</span></div>
+    <div class="orca-location">Assistant(HMS) <span>›</span></div>
+    <a class="orca-source" href="./orca-source.html">Source and license</a>
+  </aside>
+  <div id="orcaCameraHeader" class="orca-title" hidden><span>Simulation preview</span></div>
+  <section id="viewport" aria-label="Build 07 dollhouse">
+    <button id="scenePoster" data-action="viewShop" type="button" aria-label="Open 3D shop">
+      <img src="./images/order-shop.webp" width="390" height="536" alt="">
+    </button>
+    <canvas id="scene" aria-label="Interactive workshop model"></canvas>
+    <section id="titanLive" aria-labelledby="titanLiveName" hidden>
+      <div class="titan-live-card">
+        <header class="titan-live-header">
+          <div><h1 id="titanLiveName">Titan-2</h1><p>Bambu Lab A2L</p></div>
+          <span id="titanSource">Read-only</span>
+        </header>
+        <div class="titan-live-status" aria-live="polite">
+          <span class="titan-live-dot" aria-hidden="true"></span>
+          <strong id="titanConnection">Checking status…</strong>
+        </div>
+        <p id="titanStatusDetail"></p>
+        <div id="titanObservation" hidden>
+          <p id="titanJob"></p>
+          <div id="titanProgress" hidden>
+            <progress max="100" value="0" aria-label="Reported print progress"></progress>
+            <span id="titanPercent"></span>
+          </div>
+          <dl class="titan-metrics">
+            <div><dt>Layer</dt><dd id="titanLayer"></dd></div>
+            <div><dt>Nozzle</dt><dd id="titanNozzle"></dd></div>
+            <div><dt>Bed</dt><dd id="titanBed"></dd></div>
+            <div><dt>Remaining</dt><dd id="titanRemaining"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <div id="inspectionTools" aria-label="Part viewing options" hidden></div>
+    <label id="spreadControl" hidden><span>Spread</span><input id="spread" type="range" min="0" max="1" step=".01" value="1" aria-label="Exploded view spread"></label>
+    <p id="shopGuide" hidden>Drag to orbit · Pinch to zoom</p>
+    <div id="printerStamp" hidden></div>
+    <div id="motionCue" hidden aria-live="polite"></div>
+    <p id="startup" role="status" hidden>Opening the 3D shop…</p>
+    <!-- Camera controller v2 (camera-rig.mjs) builds the Walk / Orbit, Stop, Move, Height and Look controls in here. -->
+    <div id="controls">
+      <div class="center-controls">
+        <button type="button" class="recent" id="recent" aria-label="Recenter"></button>
+      </div>
+    </div>
+  </section>
+  <div id="orcaCameraStrip" hidden>
+    <button id="orcaPlayCamera" type="button" title="Camera view" aria-label="Toggle simulated camera" data-action="orcaCamera:toggle"></button>
+    <div id="orcaCamIcons"></div>
+    <div id="orcaCameraTools" role="group" aria-label="Simulated camera angles">
+      <button type="button" data-action="cameraAngle:oblique">Front oblique</button>
+      <button type="button" data-action="cameraAngle:high">High front</button>
+      <button type="button" data-action="cameraAngle:orbit">Orbit</button>
+    </div>
+  </div>
+  <section id="dock" aria-label="Current job" hidden></section>
+  <section id="orcaRig" hidden aria-label="Virtual printer control"></section>
+
+  <dialog id="orcaOptions" aria-labelledby="orcaOptionTitle">
+    <form method="dialog"><div class="orca-title"><strong id="orcaOptionTitle"></strong><button type="submit" aria-label="Close">×</button></div></form>
+    <section id="orcaOptionBody"></section>
+  </dialog>
+  <nav id="workflow" aria-label="Workshop tools"></nav>
+  
+  <div id="announce" role="status" aria-live="polite" class="sr-only"></div>
+</main>
+<dialog id="tvRemote" aria-labelledby="remoteTitle">
+  <header class="remote-heading">
+    <button class="remote-close" type="button" data-tv-key="close" aria-label="Close TV remote">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="remote-device">
+      <h2 id="remoteTitle"><span class="remote-dot" aria-hidden="true"></span>Workshop TV
+        <svg class="remote-caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></h2>
+
+    </div>
+    <button class="remote-power" type="button" data-tv-key="power" aria-label="Turn off simulated TV">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.2 6.3a8 8 0 1 0 11.6 0"/></svg>
+    </button>
+  </header>
+  <section class="twin-status" aria-label="Simulated workshop input">
+    <strong>SWEATSHOP · SIMULATION</strong>
+    <span id="remoteSource">PC HDMI · Twin</span>
+    <span id="remoteInfo" hidden></span>
+  </section>
+  <div id="remoteAnnounce" class="sr-only" role="status"></div>
+  <div class="remote-utility" role="group" aria-label="App utilities — not part of this simulation">
+    <button type="button" class="remote-ghost" disabled title="Search is not part of this simulation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15.5 15.5L20 20"/></svg></button>
+    <button type="button" class="remote-ghost" disabled title="Voice is not part of this simulation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+    <button type="button" class="remote-ghost" disabled title="Keyboard text entry is not part of this simulation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3zM6 10h1M9 10h1M12 10h1M15 10h1M18 10h1M6 13h1M9 13h1M12 13h1M15 13h1M18 13h1M7 16h10" fill="none"/></svg></button>
+    <button type="button" class="remote-ghost" disabled title="App settings are not part of this simulation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
+  </div>
+  <div class="remote-navigation" role="group" aria-label="TV navigation">
+    <button type="button" data-tv-key="back" aria-label="Back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="remote-guide" data-tv-key="guide" title="Guide is not part of this simulation">Guide</button>
+    <button type="button" data-tv-key="home" aria-label="Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg></button>
+  </div>
+  <div class="remote-type">
+    <label><span class="sr-only">Remote type</span>
+      <select id="remoteType">
+        <option value="traditional">Traditional</option>
+        <option value="swipe">Swipe</option>
+      </select>
+    </label>
+  </div>
+  <div class="remote-dpad" role="group" aria-label="Direction pad">
+    <svg class="remote-cross" viewBox="0 0 234 234" aria-hidden="true">
+      <defs><linearGradient id="crossGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8E52F6"/><stop offset="1" stop-color="#5C1EC6"/>
+      </linearGradient></defs>
+      <path fill="url(#crossGrad)" d="M87 0 L147 0 Q161 0 161 14 L161 63 Q161 73 171 73 L220 73 Q234 73 234 87 L234 147 Q234 161 220 161 L171 161 Q161 161 161 171 L161 220 Q161 234 147 234 L87 234 Q73 234 73 220 L73 171 Q73 161 63 161 L14 161 Q0 161 0 147 L0 87 Q0 73 14 73 L63 73 Q73 73 73 63 L73 14 Q73 0 87 0 Z"/>
+      <path class="chev" d="M104 53l13-13 13 13"/>
+      <path class="chev" d="M104 181l13 13 13-13"/>
+      <path class="chev" d="M53 104l-13 13 13 13"/>
+      <path class="chev" d="M181 104l13 13-13 13"/>
+    </svg>
+    <button type="button" class="pad-key pad-up" data-tv-key="up" aria-label="Up"><span class="sr-only">Up</span></button>
+    <button type="button" class="pad-key pad-left" data-tv-key="left" aria-label="Left"><span class="sr-only">Left</span></button>
+    <button type="button" class="pad-key pad-select" data-tv-key="select" aria-label="Select">OK</button>
+    <button type="button" class="pad-key pad-right" data-tv-key="right" aria-label="Right"><span class="sr-only">Right</span></button>
+    <button type="button" class="pad-key pad-down" data-tv-key="down" aria-label="Down"><span class="sr-only">Down</span></button>
+  </div>
+  <button type="button" id="remoteSwipe" data-tv-key="select" hidden>
+    <strong>Swipe to move</strong><span>Tap to select</span>
+  </button>
+  <div class="remote-grid" role="group" aria-label="TV keys">
+    <button type="button" class="remote-media" data-tv-key="instantreplay" title="Instant replay — nothing playing in this simulation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5A8 8 0 1 1 4.5 12"/><path d="M8.5 1.5v4h-4"/></svg></button>
+    <button type="button" data-tv-key="options" title="Picture settings on PC HDMI">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg></button>
+    <button type="button" class="remote-media" data-tv-key="rewind" title="Nothing playing in this simulation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-8 7 8 7zM21 5l-8 7 8 7z"/></svg></button>
+    <button type="button" class="remote-media" data-tv-key="play-pause" title="Nothing playing in this simulation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l9 7-9 7z"/><path d="M16 5v14M20 5v14"/></svg></button>
+    <button type="button" class="remote-media" data-tv-key="fast-forward" title="Nothing playing in this simulation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 7-8 7zM3 5l8 7-8 7z"/></svg></button>
+    <button type="button" data-tv-key="mute" aria-pressed="false" aria-label="Mute">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l5 6M21 9l-5 6"/></svg></button>
+    <button type="button" data-tv-key="volume-down" aria-label="Volume down">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9.5a5 5 0 0 1 0 5"/></svg></button>
+    <button type="button" data-tv-key="volume-up" aria-label="Volume up">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4.5 4.5 0 0 1 0 6M18.5 6.8a8 8 0 0 1 0 10.4"/></svg></button>
+    <button type="button" class="remote-lights" id="remoteLights" aria-pressed="true" aria-label="Blue shop lights" title="Blue shop lights: on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button>
+  </div>
+  <footer class="remote-footer">
+    <a href="https://apps.apple.com/us/app/roku-remote-official/id482066631" target="_blank" rel="noopener">Official Roku app ↗</a>
+    <a href="./kiosk/" target="_blank" rel="noopener">Open PC kiosk ↗</a>
+  </footer>
+  <p class="remote-note">SIMULATION · styled for rehearsal · not affiliated with Roku, Inc.</p>
+</dialog>
+<script type="module">
+import('./mobile.mjs').catch(error=>{document.querySelector('#startup').textContent='Could not open the shop. '+error.message; console.error(error);});
+</script>
+</body>
+</html>

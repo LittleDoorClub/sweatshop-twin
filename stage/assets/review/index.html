@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
+<title>SWEATSHOP · Private Build 18 review</title>
+<style>
+:root{font:16px/1.45 system-ui,-apple-system,sans-serif;color:#f5f7ee;background:#17251e;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0}main{width:min(800px,100%);margin:auto;padding:22px 16px 28px}
+header{padding:0 0 14px}h1{line-height:1.15;font-size:clamp(1.55rem,5vw,2.2rem);margin:4px 0 7px}
+p{margin:4px 0 0;color:#c7d6c9}.label{color:#cfe7bb;font-size:.77rem;font-weight:750;letter-spacing:.09em}
+.recording{display:grid;grid-template-columns:minmax(260px,390px) 1fr;gap:18px;align-items:start}
+video{display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:contain;background:#101a15;border:1px solid #4b5d4e;border-radius:12px;max-height:78svh}
+section{border:1px solid #3b5543;border-radius:12px;padding:13px;background:#203429}
+section p{font-size:.88rem;margin-top:12px}
+h2{font-size:1rem;margin:0 0 8px}ol{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+button{display:flex;align-items:center;gap:8px;width:100%;font:inherit;font-weight:660;color:inherit;cursor:pointer;text-align:left;
+background:#2e4536;border:1px solid #47634f;border-radius:8px;padding:7px 8px;min-height:42px}
+button:hover,button:focus-visible{background:#3e5846}button time{color:#c4dfb4;font-size:.84rem;font-variant-numeric:tabular-nums;min-width:2.6em}
+.launch{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;background:#cfe7bb;color:#17251e;border-radius:8px;font-weight:750;text-decoration:none}.launch-remote{background:#dcd0ff;color:#261751}a{color:#d5ebc4;text-underline-offset:3px}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:.9rem}
+@media(max-width:600px){.recording{grid-template-columns:1fr;gap:12px}main{padding:16px 10px}video{max-height:none}}
+</style></head>
+<body><main>
+<header><div class="label">SWEATSHOP · PRIVATE REVIEW</div><h1>Build 18 workshop, TV and Device simulation</h1>
+<p>Open the Workshop TV remote to switch the simulated TV input. The OrcaSlicer Device simulation, HDMI kiosk, and corrected walkthrough are here too.</p><nav class="links"><a class="launch launch-remote" href="/workshop/#remote">Open Workshop TV remote</a><a class="launch" href="/device/">Open Device simulation</a><a class="launch" href="/workshop/">Open workshop</a><a class="launch" href="/workshop/kiosk/">Open HDMI kiosk</a><a href="/source/">Source and license</a></nav></header>
+<div class="recording">
+<video id="recording" controls playsinline preload="metadata" poster="./poster.jpg" src="./SWEATSHOP-Build11-backing-orientation.mp4" aria-label="Checkpoint 11 phone workflow recording"></video>
+<section aria-label="Video chapters"><h2>Jump to</h2><ol><li><button type="button" data-seconds="0"><time>0:00</time>Open the interactive workshop</button></li>
+<li><button type="button" data-seconds="1.504"><time>0:01</time>Read the in-shop order TV</button></li>
+<li><button type="button" data-seconds="4.971"><time>0:04</time>Watch the simulated Titan-2 camera</button></li>
+<li><button type="button" data-seconds="7.603"><time>0:07</time>Three plates printing</button></li>
+<li><button type="button" data-seconds="11.669"><time>0:11</time>Titan-1 · frames</button></li>
+<li><button type="button" data-seconds="12.969"><time>0:12</time>Titan-2 · solid Cozy backings</button></li>
+<li><button type="button" data-seconds="14.269"><time>0:14</time>Bones · sculptures</button></li>
+<li><button type="button" data-seconds="16.902"><time>0:16</time>Photo-colored felt roll setup</button></li>
+<li><button type="button" data-seconds="20.436"><time>0:20</time>Six backings with keys facing up</button></li>
+<li><button type="button" data-seconds="22.036"><time>0:22</time>Trace one upside-down backing</button></li>
+<li><button type="button" data-seconds="26.135"><time>0:26</time>Proposed pre-punched felt · center opening and flat backing</button></li>
+<li><button type="button" data-seconds="28.652"><time>0:28</time>Archived center opening and bench transfer</button></li>
+<li><button type="button" data-seconds="30.452"><time>0:30</time>Apply glue to the sculpture rear</button></li>
+<li><button type="button" data-seconds="33.635"><time>0:33</time>Seat the key and turn 30°</button></li>
+<li><button type="button" data-seconds="36.352"><time>0:36</time>Lock the backing into the frame</button></li>
+<li><button type="button" data-seconds="41.835"><time>0:41</time>Overhead roll and wrap</button></li>
+<li><button type="button" data-seconds="45.251"><time>0:45</time>Pack the second, preassembled unit</button></li>
+<li><button type="button" data-seconds="51.901"><time>0:51</time>Both units packed</button></li>
+<li><button type="button" data-seconds="53.701"><time>0:53</time>Close demo and return to the shop</button></li></ol>
+<p>The interactive shop, in-room sample order TV and simulated Titan-2 camera lead into one batch rehearsal. Six Graboid backings rest upside down over the uncut felt so their protruding keys face up. One perimeter is traced by hand. The separately labeled proposed pad has a center opening that lets the backing seat flat. The original glue, locks and two packed units follow. The photo-colored roll and glue bottle are interim props.</p>
+<div class="links"><a href="./SWEATSHOP-Build11-backing-orientation.mp4">Open MP4</a><a href="/workshop/">Open the workshop</a></div></section>
+</div></main>
+<script>const player=document.getElementById('recording');
+document.querySelectorAll('[data-seconds]').forEach(button=>button.onclick=()=>{
+  const seek=()=>{player.currentTime=Number(button.dataset.seconds);void player.play().catch(()=>{});
+    if(matchMedia('(max-width:600px)').matches)player.scrollIntoView({block:'start'});};
+  if(player.readyState)seek();else player.addEventListener('loadedmetadata',seek,{once:true});
+});</script></body></html>

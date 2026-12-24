@@ -1,0 +1,111 @@
+.mobile-flow .header #titanMode:not([hidden]) {
+  display: flex;
+  margin-inline-start: auto;
+  padding: 2px;
+  gap: 2px;
+  background: #202f27;
+  border: 1px solid #50685a;
+  border-radius: 9px;
+}
+.mobile-flow .header #titanMode button {
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: .73rem;
+  font-weight: 750;
+  white-space: nowrap;
+  color: #eaf4ed;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+}
+.mobile-flow .header #titanMode button[aria-pressed="true"] {
+  background: #d1e7be;
+  color: #233622;
+}
+.mobile-flow .header .identity .device-build {
+  display: block;
+  margin: 2px 0 0;
+  color: #c3d5c6;
+  font-size: .58rem;
+  letter-spacing: .06em;
+}
+.mobile-flow[data-screen="live"] #viewport {
+  background: #152322;
+}
+.mobile-flow[data-screen="live"] #viewport > :not(#titanLive) {
+  visibility: hidden;
+  pointer-events: none;
+}
+#titanLive:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: clamp(14px, 4vw, 34px);
+  color: #1c2935;
+  overflow: auto;
+}
+.titan-live-card {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 540px);
+  padding: 18px;
+  border: 1px solid #cbd5de;
+  border-radius: 13px;
+  background: #f0f5f8;
+}
+.titan-live-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.titan-live-card h1, .titan-live-card p, .titan-live-card dl, .titan-live-card dd {margin: 0}
+.titan-live-card h1 {font-size: 1.6rem; letter-spacing: -.03em}
+.titan-live-header p, #titanStatusDetail {font-size: .83rem; color: #455769}
+#titanSource {
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #e0eaf2;
+  color: #193d59;
+  font-size: .72rem;
+  font-weight: 800;
+}
+.titan-live-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 3px;
+  font-size: .94rem;
+}
+.titan-live-dot {width: 8px; height: 8px; border-radius: 50%; background: #987318}
+#titanLive[data-connection="receiving"] .titan-live-dot {background: #2e7655}
+#titanObservation {border-top: 1px solid #cfdae3; padding-top: 12px}
+#titanJob {font-weight: 750; overflow-wrap: anywhere}
+#titanProgress:not([hidden]) {display: flex; align-items: center; gap: 10px; margin-block: 7px}
+#titanProgress progress {width: 100%; accent-color: #2159aa}
+#titanPercent {font-weight: 750; font-variant-numeric: tabular-nums}
+.titan-live-card .titan-metrics {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+  margin-top: 10px;
+}
+.titan-metrics > div {
+  padding: 7px 9px;
+  border: 1px solid #cbd5de;
+  border-radius: 7px;
+  background: #fff;
+}
+.titan-metrics dt {font-size: .7rem; color: #455769}
+.titan-metrics dd {font-weight: 760; font-variant-numeric: tabular-nums}
+#workshop.mobile-flow[data-screen="live"] {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: auto minmax(140px,1fr) auto;
+}
+.mobile-flow[data-screen="live"] #workflow {grid-row: 3}
+@media(min-width: 830px){
+  #workshop.mobile-flow[data-screen="live"] #viewport {grid-column: 1}
+}

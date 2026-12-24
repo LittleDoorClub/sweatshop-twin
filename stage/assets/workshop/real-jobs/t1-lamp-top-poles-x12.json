@@ -1,0 +1,52 @@
+{
+  "points": 851738,
+  "layers": 573,
+  "plate": 1,
+  "dimensionsMm": [
+    330,
+    320,
+    325
+  ],
+  "material": [
+    "PLA",
+    "PLA"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.8,
+  "colors": [
+    "#1E1E1E"
+  ],
+  "moveSeconds": 52862.082,
+  "depositionSegments": 671559,
+  "depositionBoundsMm": [
+    [
+      81.155,
+      243.812
+    ],
+    [
+      50.875,
+      251.572
+    ],
+    [
+      0.4,
+      229.2
+    ]
+  ],
+  "extrusionMm": 246109.959,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "sourceName": "Stand-up lamp top poles bulk.gcode",
+  "sourceSHA256": "14e456461ffffb461def787d3a1eec55ea02669cf4c8a66643952aa9f39d9eca",
+  "dataSHA256": "1273bfe065732e9083dfe814b8725b84f28d5ffc790d12be2d3ffb61866ad824",
+  "format": "sweatshop-replay-f32-v1",
+  "estimatedTimeSeconds": 57170,
+  "estimatedMaterialGrams": 734.05,
+  "slicer": "OrcaSlicer 2.5.0 on 2026-11-16 at 17:54:02",
+  "physicalTested": false,
+  "printer": "titan-1",
+  "name": "Lamp top poles ×12 · A2L PLA",
+  "simplified": {
+    "fromPoints": 1804184,
+    "toleranceMm": 0.671,
+    "method": "Ramer-Douglas-Peucker inside each extrusion run; kept points keep their own time and filament"
+  }
+}

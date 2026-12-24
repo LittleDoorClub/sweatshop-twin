@@ -1,0 +1,19 @@
+{
+  "name": "sweatshop-orca-desktop",
+  "account_id": "e82a7be249d119d2a1f54fce432538c5",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-21",
+  "workers_dev": false,
+  "build": {"command": "npm ci --no-audit --no-fund && npm run build"},
+  "rules": [{"type": "Text", "globs": ["**/*.html", "**/*.css", "**/*.txt"], "fallthrough": true}],
+  "preview_urls": false,
+  "containers": [{
+    "class_name": "OrcaDesktop",
+    "image": "registry.cloudflare.com/e82a7be249d119d2a1f54fce432538c5/sweatshop-orca-desktop@sha256:5e71701004910261c4676d935c1eab71719ef42d060b354b62ba2e161833a33d",
+    "instance_type": "standard-1",
+    "max_instances": 2
+  }],
+  "durable_objects": {"bindings": [{"name": "DESKTOP", "class_name": "OrcaDesktop"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["OrcaDesktop"]}],
+  "r2_buckets": [{"binding": "PROFILE", "bucket_name": "sweatshop-orca-owner-profile"}]
+}

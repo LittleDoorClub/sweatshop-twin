@@ -1,0 +1,42 @@
+{
+  "points": 278716,
+  "layers": 47,
+  "plate": 1,
+  "dimensionsMm": [
+    256.0,
+    256.0,
+    256.0
+  ],
+  "material": [
+    "PETG"
+  ],
+  "filamentDiameterMm": 1.75,
+  "nozzleMm": 0.6,
+  "colors": [
+    "#F2754E"
+  ],
+  "moveSeconds": 4631.661,
+  "depositionSegments": 171326,
+  "depositionBoundsMm": [
+    [
+      40.582,
+      215.531
+    ],
+    [
+      40.463,
+      215.531
+    ],
+    [
+      0.42,
+      19.74
+    ]
+  ],
+  "extrusionMm": 25379.031,
+  "replayBasis": "Sliced XYZ/E, active feed and XY arcs. Firmware macros and heating/cooling timing are excluded.",
+  "name": "Siren set \u00b7 A1 PETG",
+  "sourceName": "MERMAID_SET_A1_06_PETG.gcode.3mf",
+  "sourceDriveId": "1YhHjBsxhXQHoOC49-oEeQkExjXBLOBp7",
+  "sourceSHA256": "b807df1b354a2127ca0bf578efc90ea9beae6bb50d0ea7ec643ea440c6829f4e",
+  "dataSHA256": "bbfc32a0acd6b8825ef3b014df89e7c0b346ef014081cfed051637092b294a22",
+  "format": "sweatshop-replay-f32-v1"
+}
