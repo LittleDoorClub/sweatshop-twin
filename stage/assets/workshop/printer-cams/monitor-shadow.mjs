@@ -4,7 +4,7 @@ export function createShadowMonitor({ printerId, cameras, settings, maxSamples =
   if (typeof printerId !== 'string' || !printerId || !Number.isInteger(maxSamples) || maxSamples < 2 || maxSamples > 1000) throw new TypeError('invalid shadow monitor configuration');
   let jobId = null;
   let samples = [];
-  const fresh = (at, now) => Number.isFinite(at) && Number.isFinite(now) && Number.isFinite(settings?.maxAge) && settings.maxAge > 0 && at <= now && now - at <= settings.maxAge;
+  const fresh = (at, now) => Number.isFinite(at) && Number.isFinite(now) && Number.isFinite(settings?.maxAgeMs) && settings.maxAgeMs > 0 && at <= now && now - at <= settings.maxAgeMs;
   return {
     evaluate({ jobId: nextJob, now, telemetry, sample } = {}) {
       if (nextJob !== jobId) { jobId = nextJob; samples = []; }
