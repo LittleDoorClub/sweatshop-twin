@@ -193,6 +193,72 @@ test('printer readings expire independently, even when camera images keep arrivi
   assert.equal(link.statusOf(name).stale, true);
 });
 
+test('direct printer reads use the relay only when the direct response is incomplete', async () => {
+  const base = 'https://printer.test/print';
+  const direct = [`${base}/printers`, `${base}/status`];
+  const relay = ['/door/print/printers', '/door/print/status'];
+  const calls = [];
+  let directStatus = {rows: [row]};
+  let relayStatus = {rows: [{...row, nozzle_temper: 40}]};
+  const link = createDoorLink({
+    load: async () => ({DOOR_BASE: base}), tailscaleFirst: true, perms: null,
+    fetchImpl: async url => {
+      calls.push(url);
+      if (url.endsWith('/printers')) return Response.json({printers: [{name}]});
+      return Response.json(url === direct[1] ? directStatus : relayStatus);
+    },
+  });
+
+  await link.check();
+  assert.deepEqual(calls.splice(0), direct);
+  assert.equal(link.mode, 'live');
+  assert.equal(link.via, 'tailscale');
+  assert.equal(link.statusOf(name).nozzle_temper, 27);
+
+  directStatus = {error: 'status temporarily unavailable', can_start: true};
+  await link.check();
+  assert.deepEqual(calls.splice(0), [...direct, ...relay]);
+  assert.equal(link.mode, 'live');
+  assert.equal(link.via, 'tunnel');
+  assert.equal(link.statusOf(name).nozzle_temper, 40);
+  assert.match(link.camUrl(name), /^\/door\/print\/cam\//);
+  assert.equal(link.base, base);
+
+  relayStatus = {rows: null, can_start: true};
+  await link.check();
+  assert.deepEqual(calls.splice(0), [...direct, ...relay]);
+  assert.equal(link.mode, 'images');
+  assert.equal(link.statusOf(name), null);
+  assert.equal(link.canStart, null);
+  assert.ok(link.camUrl(name).startsWith(`${base}/cam/`));
+
+  directStatus = {rows: []};
+  await link.check();
+  assert.deepEqual(calls, direct);
+  assert.equal(link.mode, 'live');
+  assert.equal(link.via, 'tailscale');
+  assert.equal(link.statusOf(name), null);
+});
+
+test('the relay-first edition still uses the direct door when the relay list is incomplete', async () => {
+  const base = 'https://printer.test/print';
+  const calls = [];
+  const link = createDoorLink({
+    load: async () => ({DOOR_BASE: base}), perms: null,
+    fetchImpl: async url => {
+      calls.push(url);
+      if (url.endsWith('/status')) return Response.json({rows: [row]});
+      return Response.json({printers: url.startsWith(base) ? [{name}] : null});
+    },
+  });
+
+  await link.check();
+  assert.deepEqual(calls, ['/door/print/printers', '/door/print/status', `${base}/printers`, `${base}/status`]);
+  assert.equal(link.mode, 'live');
+  assert.equal(link.via, 'tailscale');
+  assert.equal(link.statusOf(name).nozzle_temper, 27);
+});
+
 test('only unambiguous live jobs show a thumbnail, and reported zero is meaningful', () => {
   const plate = {title:'Graboid', image:'exact.png'};
   const live = {subtask_name:'Graboid', twin_live:{}};

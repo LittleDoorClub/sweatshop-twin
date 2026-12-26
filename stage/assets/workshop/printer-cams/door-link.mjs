@@ -50,6 +50,7 @@ export function liveTelemetry(row) {
   return values;
 }
 const pick = (o, keys) => Object.fromEntries(keys.filter(k => o?.[k] !== undefined && o[k] !== null).map(k => [k, o[k]]));
+const hasReadLists = (printers, status) => Array.isArray(printers?.printers) && Array.isArray(status?.rows);
 const STATUS_TTL_MS = 75000, MISSING_ROUTE_RETRY_MS = 15000;
 const LIVE_MS = 15000, RETRY_MS = 20000, SLOW_MS = 8000, ASK_MS = 60000, CHECK_MS = 5000;   // ASK_MS (21 Dec 2026): time to answer Chrome's local-network question after Allow; CHECK_MS: between the first looks
 const slow = () => new Promise((_, no) => setTimeout(() => no(Object.assign(new Error('no answer yet'), {slow: true})), SLOW_MS));
@@ -195,7 +196,6 @@ export function createDoorLink({load = () => import('../b19/printer-door.mjs'), 
   }
 
   function applyLists(p, s, startedAt) {
-    if (!Array.isArray(p?.printers) || !Array.isArray(s?.rows)) return false;
     const list = p.printers.map(x => pick(x, KEEP_PRINTER)).filter(x => typeof x.name === 'string' && x.name.trim()).map(fixSite);
     if (list.length) link.printers = list;
     clearStatus();
@@ -223,7 +223,6 @@ export function createDoorLink({load = () => import('../b19/printer-door.mjs'), 
     link.canStart = deadlines.size && typeof s.can_start === 'boolean' ? s.can_start : null;
     link.checkedAt = startedAt;
     scheduleExpiry();
-    return true;
   }
   // The app's own route (21 Dec 2026; Anthony, 21 Dec 2026, relayed by orchestrator 3: "We are going to definitely do the
   // labels and cameras without TailScale"): this site's server reads the door through a private tunnel, so a phone needs
@@ -239,7 +238,10 @@ export function createDoorLink({load = () => import('../b19/printer-door.mjs'), 
     if (rs.some(r => r.status === 404 || /html/i.test(type(r)))) { tunnelNoneAt = Date.now(); tunnelSeen = false; return {state: 'none'}; }
     tunnelSeen = true;
     if (!rs.every(r => r.ok && /json/i.test(type(r)))) return {state: 'down'};
-    try { const [p, s] = await Promise.all(rs.map(r => r.json())); return {state: 'ok', p, s}; }
+    try {
+      const [p, s] = await Promise.all(rs.map(r => r.json()));
+      return hasReadLists(p, s) ? {state: 'ok', p, s} : {state: 'down'};
+    }
     catch { return {state: 'down'}; }
   }
   // A request to the door (Tailscale) that gives up after ms (8 s by default) instead of waiting: Chrome holds a request
@@ -292,7 +294,7 @@ export function createDoorLink({load = () => import('../b19/printer-door.mjs'), 
       if (corsMissingAt && Date.now() - corsMissingAt < CORS_RETRY_MS) throw new Error('no cross-origin header yet');
       const [p, s] = await Promise.all([getJson('printers'), getJson('status')]);
       corsMissingAt = 0;
-      return {mode: 'live', p, s};
+      return hasReadLists(p, s) ? {mode: 'live', p, s} : {mode: 'images'};
     } catch (e) {
       // A slow answer is the network unless Chrome's question is open or was answered no (orchestrator 4, 21 Dec 2026: Gabe's
       // Chrome, permission saved as Allow, briefly showed "waiting for permission"): only 'prompt' or 'denied' says permission.
@@ -309,7 +311,8 @@ export function createDoorLink({load = () => import('../b19/printer-door.mjs'), 
   // Reads from the door from now on: its lists when live, else no status (pictures may still come from it).
   function useDoor(d, startedAt) {
     link.readBase = link.base;
-    return d.mode === 'live' && !applyLists(d.p, d.s, startedAt) ? 'off' : d.mode;
+    if (d.mode === 'live') applyLists(d.p, d.s, startedAt);
+    return d.mode;
   }
   // Connection indicator only, steadied (21 Dec 2026; orchestrator 4 relaying Anthony: the "connected / not connected" pill kept
   // flipping). While health is held, keep the camera route and show pictures only. Clear status on the first failed poll.
@@ -335,7 +338,7 @@ export function createDoorLink({load = () => import('../b19/printer-door.mjs'), 
       if (d?.mode === 'live') mode = useDoor(d, startedAt);
       else {
         t = await tunnelRead();   // the app's own route: a quiet fallback for them, the first look for Gabe's app
-        if (t.state === 'ok') { link.readBase = TUNNEL; mode = applyLists(t.p, t.s, startedAt) ? 'live' : 'off'; }
+        if (t.state === 'ok') { link.readBase = TUNNEL; applyLists(t.p, t.s, startedAt); mode = 'live'; }
         else if (link.base) { d ||= await doorRead(); mode = useDoor(d, startedAt); }   // members/employees: the door's answer above; Gabe's app: the door second, as before
         else if (tailscaleFirst) link.readBase = TUNNEL;   // members without the door file: the route only
       }
