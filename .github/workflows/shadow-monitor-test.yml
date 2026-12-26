@@ -1,0 +1,1 @@
+{"name":"Shadow monitor tests (temporary)","on":{"push":{"branches":["monitor-policy-shadow"]}},"permissions":{"contents":"read"},"jobs":{"test":{"runs-on":"ubuntu-latest","steps":[{"uses":"actions/checkout@v4"},{"run":"node --test _tools/ci/test-monitor-policy.mjs"}]}}}
