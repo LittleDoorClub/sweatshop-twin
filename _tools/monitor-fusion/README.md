@@ -40,3 +40,9 @@ The tracked [Titan-2 status response](../../stage/assets/api/titan-2/status.json
 An offline admission check used the printer identity from the route and passed zero observations to `evaluateFusion`. The result was `mode: shadow`, `decision: unavailable`, `reason: invalid_context`, `coverage: incomplete`, and `action: null`, with zero findings. All 12 synthetic tests passed separately.
 
 The repository, its GitHub release and Actions artifact lists, workspace attachments, and targeted Drive search yielded no replayable Build 19 print run. Real-data verification remains open for event timestamps on a common clock, source-to-printer association, stable run ID and start time across sources, and measured thermal, camera, motion, and fault observations. An existing capture needs those fields for the channels it supplies. A capture with partial coverage can still be evaluated once its active printing status and run identity are established.
+
+## Active-print capture attempt
+
+The existing Build 19 app route returned Cloudflare Access login redirects (HTTP 302) for read-only `GET /door/print/printers` and `GET /door/print/status`. The environment proxy denied the connection to the configured direct door (HTTP 403 during CONNECT, before a printer-door response). The shared browser failed to initialize on two attempts, leaving any signed-in session unverified.
+
+No inventory rows, active-print reports or frames were obtained. With zero admitted observations and no authoritative run context, the offline evaluator returned `unavailable` / `invalid_context`, incomplete coverage, zero findings and `action: null`. Source clocks, source-to-printer association and active print-run ID and start time remain unverified. The 12 synthetic checks passed. This execution provides no detector or hardware validation.
