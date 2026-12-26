@@ -32,7 +32,7 @@ test('shadow accumulates distinct frames and replaces duplicates', () => {
 });
 test('shadow ignores mismatched and non-current samples', () => {
   const shadow = shadowFor();
-  for (const sample of [{...emergency[0], printerId: 'p2'}, {...emergency[0], jobId: 'old'}, {...emergency[0], cameraId: 'other'}, {...emergency[0], at: 1001}, {...emergency[0], at: 1000 - base.settings.maxAge - 1}]) assert.deepEqual(step(shadow, sample), run([]));
+  for (const sample of [{...emergency[0], printerId: 'p2'}, {...emergency[0], jobId: 'old'}, {...emergency[0], cameraId: 'other'}, {...emergency[0], at: 1001}, {...emergency[0], at: 1000 - base.settings.maxAgeMs - 1}]) assert.deepEqual(step(shadow, sample), run([]));
 });
 test('shadow resets across jobs and explicit reset', () => {
   const shadow = shadowFor();
@@ -49,7 +49,7 @@ test('shadow bounds and prunes its sample window', () => {
   const third = frame('bed_detachment', 'c1', 'f3', 997);
   step(shadow, emergency[0]); step(shadow, emergency[1]);
   assert.deepEqual(step(shadow, third), run([emergency[1], third]));
-  const later = 1001 + base.settings.maxAge;
+  const later = 1001 + base.settings.maxAgeMs;
   const telemetry = {...base.telemetry, at: later};
   assert.deepEqual(step(shadow, undefined, { now: later, telemetry }), run([], { now: later, telemetry }));
 });
