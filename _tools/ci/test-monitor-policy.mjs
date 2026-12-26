@@ -20,3 +20,37 @@ test('old job frames are ignored', () => assert.equal(run([{ ...frame('normal'),
 test('stale and future frames are ignored', () => assert.equal(run([frame('normal', 'c1', 'old', 899), frame('normal', 'c2', 'future', 1001)]).reason, 'no_current_mapped_frames'));
 test('minor emergency labels do not trigger shadow pause', () => assert.equal(run(emergency.map((s) => ({ ...s, severity: 'minor' }))).decision, 'verify'));
 test('spaghetti has its own validated rule', () => assert.equal(run([frame('spaghetti', 'c1', 'f1', 999), frame('spaghetti', 'c1', 'f2', 998)]).reason, 'spaghetti'));
+
+import { createShadowMonitor } from '../../stage/assets/workshop/printer-cams/monitor-shadow.mjs';
+const shadowFor = (maxSamples = 200) => createShadowMonitor({ printerId: base.printerId, cameras: base.cameras, settings: base.settings, maxSamples });
+const step = (shadow, sample, overrides = {}) => shadow.evaluate({ jobId: base.jobId, now: base.now, telemetry: base.telemetry, sample, ...overrides });
+test('shadow accumulates distinct frames and replaces duplicates', () => {
+  const shadow = shadowFor();
+  assert.deepEqual(step(shadow, emergency[0]), run([emergency[0]]));
+  assert.deepEqual(step(shadow, emergency[0]), run([emergency[0]]));
+  assert.deepEqual(step(shadow, emergency[1]), run(emergency));
+});
+test('shadow ignores mismatched and non-current samples', () => {
+  const shadow = shadowFor();
+  for (const sample of [{...emergency[0], printerId: 'p2'}, {...emergency[0], jobId: 'old'}, {...emergency[0], cameraId: 'other'}, {...emergency[0], at: 1001}, {...emergency[0], at: 1000 - base.settings.maxAge - 1}]) assert.deepEqual(step(shadow, sample), run([]));
+});
+test('shadow resets across jobs and explicit reset', () => {
+  const shadow = shadowFor();
+  step(shadow, emergency[0]);
+  const t2 = {...base.telemetry, jobId: 'j2'};
+  assert.deepEqual(step(shadow, undefined, { jobId: 'j2', telemetry: t2 }), run([], { jobId: 'j2', telemetry: t2 }));
+  assert.deepEqual(step(shadow), run([]));
+  step(shadow, emergency[0]);
+  shadow.reset();
+  assert.deepEqual(step(shadow), run([]));
+});
+test('shadow bounds and prunes its sample window', () => {
+  const shadow = shadowFor(2);
+  const third = frame('bed_detachment', 'c1', 'f3', 997);
+  step(shadow, emergency[0]); step(shadow, emergency[1]);
+  assert.deepEqual(step(shadow, third), run([emergency[1], third]));
+  const later = 1001 + base.settings.maxAge;
+  const telemetry = {...base.telemetry, at: later};
+  assert.deepEqual(step(shadow, undefined, { now: later, telemetry }), run([], { now: later, telemetry }));
+});
+test('shadow rejects invalid capacity', () => assert.throws(() => shadowFor(1), TypeError));
