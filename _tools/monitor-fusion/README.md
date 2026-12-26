@@ -3,7 +3,7 @@
 Run the offline prototype from the repository root with Node.
 
 ```sh
-node --test _tools/ci/test-monitor-fusion.mjs
+node --test _tools/ci/test-monitor-fusion*.mjs
 ```
 
 ## Build 19 source evidence
@@ -31,7 +31,13 @@ Import `evaluateFusion` from [evaluate.mjs](evaluate.mjs) and pass an object wit
 - The evaluator rejects unmapped sources, mismatched runs and invalid, pre-run or future timestamps. It reports per-source coverage and retains the latest timestamp and sample ID where available. Exact repeats provide no extra evidence. Conflicting identities or values prevent the affected observations from contributing. A newer unusable reading supersedes an older usable reading.
 - With current printing status, a finding can prompt shadow review even when coverage is incomplete. Findings from different channels and evidence groups within `coincidenceMs` are listed as coincident. Coincidence does not establish cause. `observe` means there were no findings among all configured sources at evaluation time.
 
-The evaluator has no runtime hook, polling, storage, external API, command path or dependencies. It evaluates upstream labels and two-point thermal heuristics. Detector accuracy, timestamp alignment, source identity, run linkage, provider field coverage and live connections require validation with representative read-only captures. The direct-read precedence and relay behavior are preserved by keeping all changes under `_tools`.
+The pure evaluator has no polling, storage, external API, command path or dependencies. It evaluates upstream labels and two-point thermal heuristics. Detector accuracy, timestamp alignment, source identity, run linkage, provider field coverage and live connections require validation with representative read-only captures. The browser integration leaves the direct-read precedence and relay behavior intact.
+
+## App-local opt-in
+
+In the existing signed-in Gabe edition, add `monitorFusion=1` to the page query, then open a printer's live view. The view labels the detector unvalidated. The default, practice and employee editions do not enable this integration. It evaluates only data already received by the existing door link, with no added status or image requests. Results remain in memory and are advisory.
+
+An inventory entry and its status row must both supply the same stable `printer_id` and match the selected name without ambiguity. The status row must be current and printing. Its optional `monitor_fusion` object must contain `version: 1` and the `run`, `sources` and `samples` in the replay contract. The app supplies evaluation time and a five-second coincidence interval. It uses the explicit source timestamps and rejects mismatched run, printer and source IDs, future or missing timestamps, and oversized input windows. This is a consumer contract exercised with synthetic responses. The inspected Build 19 response lacks this metadata and the current fallback relay does not forward it. Legacy labels, row ages and display frame times cannot substitute for it. The live view displays unavailable in these cases and never starts a detector or sends a printer command.
 
 ## Saved Build 19 replay audit
 

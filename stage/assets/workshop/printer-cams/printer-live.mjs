@@ -18,6 +18,7 @@ import {bus, topic} from '../b19/uns.mjs';
 import {machines} from '../machines.mjs';
 import {doorLink, twinId, modelName, siteWords, connState, CONN_WORDS, MODEL_NAMES} from './door-link.mjs';
 import {doorNoteWords, openDoorCam} from './door-cams.mjs';
+import {fusionStatusText} from './monitor-fusion-status.mjs';
 import {viewModel, simViewModel, pictureAgeWords, createTimeLeft, sentJobFor} from './printer-live-words.mjs';
 
 const PIC_MS = 5000, PIC_RETRY_MS = 10000, IMG_MS = 8000, KEEP_PIC_MS = 60000;
@@ -135,13 +136,15 @@ export function openPrinterLive(nameOrId, {style = 'sheet', link = doorLink(), c
       <span class="plv-note" hidden><b></b><span></span><span class="plv-allow" role="button" tabindex="0" hidden></span></span>
       <span class="plv-age" hidden></span><span class="plv-badge" hidden>Simulation</span></button>
     <div class="plv-info"><div class="plv-job" hidden><span></span><b></b></div><progress class="plv-bar" max="100" value="0" hidden></progress>
-      <div class="plv-time" hidden></div><ul class="plv-issues" hidden></ul><p class="plv-hint" hidden></p><p class="plv-src" hidden></p></div>
+      <div class="plv-time" hidden></div><ul class="plv-issues" hidden></ul><p class="plv-hint" hidden></p><p class="plv-src" hidden></p>
+      ${link?.fusionStatusOf ? '<p class="plv-src plv-fusion" role="status"></p>' : ''}</div>
     ${embedded ? '' : `<div class="plv-foot"><button type="button" class="plv-screen"${twin && hooks.openScreen ? '' : ' hidden'}>Printer screen</button><button type="button" class="plv-close">Close</button></div>`}`;
   (container || document.body).append(el);
   const $ = s => el.querySelector(s);
   const pic = $('.plv-pic'), cam = $('.plv-cam'), render = $('.plv-render'), ph = $('.plv-ph'), note = $('.plv-note'), allowBtn = $('.plv-allow');
   const age = $('.plv-age'), badge = $('.plv-badge'), jobEl = $('.plv-job'), bar = $('.plv-bar'), timeEl = $('.plv-time');
   const issuesEl = $('.plv-issues'), hintEl = $('.plv-hint'), srcEl = $('.plv-src');
+  const fusionEl = $('.plv-fusion');
   const est = createTimeLeft();
   let closed = false, picTimer = 0, ageTimer = 0, useImg = false, objUrl = '', lastPicOk = 0, picTried = false;
   let hdrAt = null, hdrExp = null, lastRow = null, rowSeenAt = 0, lastSig = '';
@@ -187,9 +190,16 @@ export function openPrinterLive(nameOrId, {style = 'sheet', link = doorLink(), c
     srcEl.textContent = src === 'sim' ? 'Simulated printer: practice prints only, no live camera.'
       : doorUp() ? "The door hasn't sent this printer's status yet." : '';
     if (!srcEl.textContent) srcEl.hidden = true;
+    paintFusion();
     paintPicture(vm, src);
     const sig = [el.offsetHeight, vm.issues.length, vm.job, vm.time?.text, vm.hint, src].join('|');
     if (sig !== lastSig) { lastSig = sig; fit(); }
+  }
+
+  function paintFusion() {
+    if (!fusionEl) return;
+    const text = fusionStatusText(link.fusionStatusOf(name));
+    if (fusionEl.textContent !== text) fusionEl.textContent = text;
   }
 
   // The picture area: the door's picture, Chrome's Allow card (the same words and state as the camera tiles), the door's
@@ -330,7 +340,10 @@ export function openPrinterLive(nameOrId, {style = 'sheet', link = doorLink(), c
   link?.need?.('live-view', true);
   if (link && doorUp()) loadPic(); else if (link) picTimer = setTimeout(loadPic, 1000);
   // Simulated printers change every frame; the view reads them twice a second. The picture age counts every second.
-  ageTimer = setInterval(() => { if (source(rowNow()) === 'sim') paint(); else paintAge(); }, 1000);
+  ageTimer = setInterval(() => {
+    if (source(rowNow()) === 'sim') paint();
+    else { paintAge(); paintFusion(); }
+  }, 1000);
   paint(); fit();
   requestAnimationFrame(() => fit());
   current = {el, name, style, close};

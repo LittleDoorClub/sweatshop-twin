@@ -26,6 +26,7 @@
 //   address prints are sent to.
 import {HAS_PRINTER_DOOR, EDITION} from '../b19/edition.mjs';
 import {MEMBERS} from '../b19/members.mjs';
+import {fusionOptIn, fusionStatus} from './monitor-fusion-status.mjs';
 
 const KEEP_PRINTER = ['name', 'family', 'model', 'site'];
 // subtask (the job's name), print_error and age_s (21 Dec 2026, remote-control kit): the twin's touchscreens show them in
@@ -102,7 +103,8 @@ export function doorLink() {
   // b19/printer-door.mjs (shop printers only), which the employee Worker serves with a PIN session only. Reads only:
   // its Send stays off (door-send.mjs is Gabe's app only).
   // steady (21 Dec 2026): every app's screens hold their last answer through one failed look (createSteady below).
-  return shared ||= createDoorLink({tailscaleFirst: EDITION === 'employee', steady: true});
+  return shared ||= createDoorLink({tailscaleFirst: EDITION === 'employee', steady: true,
+    monitorFusion: fusionOptIn(EDITION, globalThis.location?.search)});
 }
 
 // tailscaleFirst (21 Dec 2026, signed-in members of the public app, and the employee app): the door at link.base is read
@@ -110,12 +112,13 @@ export function doorLink() {
 // the door, as before. perms: the browser's permission list, for Chrome's local-network question; Chromium browsers only
 // (navigator.userAgentData): WebKit answers 'prompt' for a permission it doesn't have, and iPhone browsers don't ask.
 // steady (true, or {now} in tests): one failed look doesn't change what the screens show (createSteady below).
-export function createDoorLink({load = () => import('../b19/printer-door.mjs'), fetchImpl = (u, o) => fetch(u, o), doc = globalThis.document, tunnelOnly = false, tailscaleFirst = false, perms = chromiumPerms(), steady = false, now = () => Date.now()} = {}) {
+export function createDoorLink({load = () => import('../b19/printer-door.mjs'), fetchImpl = (u, o) => fetch(u, o), doc = globalThis.document, tunnelOnly = false, tailscaleFirst = false, perms = chromiumPerms(), steady = false, now = () => Date.now(), monitorFusion = false} = {}) {
   const subs = new Set(), needs = new Set();
   let fixes = {};   // printer name -> real site (SITE_FIXES in printer-door.mjs), for the fallback and the live list alike
   const fixSite = p => fixes[p.name] ? {...p, site: fixes[p.name]} : p;
   let timer = 0, expiryTimer = 0, busy = false, last = '', corsMissingAt = 0;
   const deadlines = new Map();
+  const fusionInputs = monitorFusion ? new WeakMap() : null;
   const TUNNEL = '/door/print';   // this app's own route to the door (21 Dec 2026): see tunnelRead below
   let tunnelNoneAt = 0, tunnelSeen = false;
   const CORS_RETRY_MS = 300000;   // while the door has no cross-origin header, ask for it again every 5 minutes
@@ -143,6 +146,11 @@ export function createDoorLink({load = () => import('../b19/printer-door.mjs'), 
     allow: () => allow(),
     // Camera reachability never refreshes a printer report.
     seen: () => {},
+  };
+  if (fusionInputs) link.fusionStatusOf = name => {
+    const row = link.mode === 'live' ? link.statusOf(name) : null;
+    const input = fusionInputs.get(row);
+    return fusionStatus(input?.raw, input?.inventory, now(), twinId);
   };
   const health = createSteady(typeof steady === 'object' ? steady : {});
   const ready = Promise.resolve().then(load).then(m => {
@@ -218,6 +226,8 @@ export function createDoorLink({load = () => import('../b19/printer-door.mjs'), 
       } else {
         link.status.set(name, row);
         deadlines.set(name, until);
+        // Keep optional provenance out of the ordinary status row and its consumers.
+        fusionInputs?.set(row, {raw, inventory: p.printers});
       }
     }
     link.canStart = deadlines.size && typeof s.can_start === 'boolean' ? s.can_start : null;

@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '24'
       - name: Test live printer settings and native Orca access
-        run: node --test _tools/ci/test-live-printer-settings.mjs _tools/ci/test-employee-review.mjs
+        run: node --test _tools/ci/test-live-printer-settings.mjs _tools/ci/test-employee-review.mjs _tools/ci/test-monitor-fusion*.mjs
       - name: Pack and test the three editions
         run: |
           cp -R _tools/ci "$RUNNER_TEMP/sweatshop-tools"
