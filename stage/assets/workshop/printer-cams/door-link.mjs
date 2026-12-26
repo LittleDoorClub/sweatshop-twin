@@ -103,8 +103,11 @@ export function doorLink() {
   // b19/printer-door.mjs (shop printers only), which the employee Worker serves with a PIN session only. Reads only:
   // its Send stays off (door-send.mjs is Gabe's app only).
   // steady (21 Dec 2026): every app's screens hold their last answer through one failed look (createSteady below).
+  const search = globalThis.location?.search;
+  const monitorFusion = fusionOptIn(EDITION, search);
+  const twinFlags = new URLSearchParams(search).getAll('monitorTwin');
   return shared ||= createDoorLink({tailscaleFirst: EDITION === 'employee', steady: true,
-    monitorFusion: fusionOptIn(EDITION, globalThis.location?.search)});
+    monitorFusion, monitorTwin: twinFlags.length === 1 && twinFlags[0] === '1'});
 }
 
 // tailscaleFirst (21 Dec 2026, signed-in members of the public app, and the employee app): the door at link.base is read
@@ -112,7 +115,7 @@ export function doorLink() {
 // the door, as before. perms: the browser's permission list, for Chrome's local-network question; Chromium browsers only
 // (navigator.userAgentData): WebKit answers 'prompt' for a permission it doesn't have, and iPhone browsers don't ask.
 // steady (true, or {now} in tests): one failed look doesn't change what the screens show (createSteady below).
-export function createDoorLink({load = () => import('../b19/printer-door.mjs'), fetchImpl = (u, o) => fetch(u, o), doc = globalThis.document, tunnelOnly = false, tailscaleFirst = false, perms = chromiumPerms(), steady = false, now = () => Date.now(), monitorFusion = false} = {}) {
+export function createDoorLink({load = () => import('../b19/printer-door.mjs'), fetchImpl = (u, o) => fetch(u, o), doc = globalThis.document, tunnelOnly = false, tailscaleFirst = false, perms = chromiumPerms(), steady = false, now = () => Date.now(), monitorFusion = false, monitorTwin = false} = {}) {
   const subs = new Set(), needs = new Set();
   let fixes = {};   // printer name -> real site (SITE_FIXES in printer-door.mjs), for the fallback and the live list alike
   const fixSite = p => fixes[p.name] ? {...p, site: fixes[p.name]} : p;
@@ -147,11 +150,22 @@ export function createDoorLink({load = () => import('../b19/printer-door.mjs'), 
     // Camera reachability never refreshes a printer report.
     seen: () => {},
   };
-  if (fusionInputs) link.fusionStatusOf = name => {
-    const row = link.mode === 'live' ? link.statusOf(name) : null;
-    const input = fusionInputs.get(row);
-    return fusionStatus(input?.raw, input?.inventory, now(), twinId);
-  };
+  if (fusionInputs) {
+    link.monitorTwin = monitorTwin;
+    link.fusionStatusOf = name => {
+      const row = link.mode === 'live' ? link.statusOf(name) : null;
+      const input = fusionInputs.get(row);
+      const result = fusionStatus(input?.raw, input?.inventory, now(), twinId);
+      const job = result.signals.find(signal => signal.channel === 'job');
+      if (job?.status !== 'current' || !['printing', 'paused'].includes(job.state)) return result;
+      const data = input.raw.monitor_fusion;
+      const alertSource = data.sources.find(source => source.channel === 'anomaly' &&
+        source.id === data.intervention?.alert?.sourceId);
+      if (alertSource) result.intervention = {...data.intervention, alertMaxAgeMs: alertSource.maxAgeMs};
+      if (monitorTwin) result.twin = data.twin;
+      return result;
+    };
+  }
   const health = createSteady(typeof steady === 'object' ? steady : {});
   const ready = Promise.resolve().then(load).then(m => {
     link.base = tunnelOnly ? '' : String(m.DOOR_BASE || '').replace(/\/+$/, '');   // tunnelOnly: no Tailscale address kept

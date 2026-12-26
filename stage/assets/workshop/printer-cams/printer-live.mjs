@@ -19,6 +19,8 @@ import {machines} from '../machines.mjs';
 import {doorLink, twinId, modelName, siteWords, connState, CONN_WORDS, MODEL_NAMES} from './door-link.mjs';
 import {doorNoteWords, openDoorCam} from './door-cams.mjs';
 import {fusionStatusText} from './monitor-fusion-status.mjs';
+import {createShadowTwinView} from './shadow-twin-view.mjs';
+import {evaluateIntervention, interventionText} from './monitor-intervention.mjs';
 import {viewModel, simViewModel, pictureAgeWords, createTimeLeft, sentJobFor} from './printer-live-words.mjs';
 
 const PIC_MS = 5000, PIC_RETRY_MS = 10000, IMG_MS = 8000, KEEP_PIC_MS = 60000;
@@ -78,6 +80,9 @@ const CSS = `
 .plv-issues details summary{cursor:pointer;font-weight:700;min-height:24px}
 .plv-issues details p{margin:4px 0 0;font-weight:500;max-height:22vh;overflow:auto}
 .plv-hint{margin:0;color:#9ff0b4;font:600 13px/1.3 system-ui,-apple-system,sans-serif}
+.plv[data-action-required] .plv-state{background:#6a331c;color:#fff1d9}
+.plv-intervention{max-height:3.9em;overflow:auto}
+.plv-twin{margin:0}.plv-twin canvas{display:block;max-width:100%;height:76px;object-fit:contain;margin-inline:auto}
 .plv-src{margin:0;color:#a7b3b8;font-size:12.5px}
 .plv-foot{display:flex;gap:8px}
 .plv-foot button{flex:1;min-height:48px;border-radius:12px;border:0;font:700 15px system-ui,-apple-system,sans-serif}
@@ -137,14 +142,18 @@ export function openPrinterLive(nameOrId, {style = 'sheet', link = doorLink(), c
       <span class="plv-age" hidden></span><span class="plv-badge" hidden>Simulation</span></button>
     <div class="plv-info"><div class="plv-job" hidden><span></span><b></b></div><progress class="plv-bar" max="100" value="0" hidden></progress>
       <div class="plv-time" hidden></div><ul class="plv-issues" hidden></ul><p class="plv-hint" hidden></p><p class="plv-src" hidden></p>
-      ${link?.fusionStatusOf ? '<p class="plv-src plv-fusion" role="status"></p>' : ''}</div>
+      ${link?.fusionStatusOf ? '<p class="plv-src plv-intervention" role="status"></p><p class="plv-src plv-fusion" role="status"></p>' : ''}
+      ${link?.monitorTwin ? '<figure class="plv-twin"><canvas width="300" height="85" aria-label="Expected deposited toolpath in three dimensions" hidden></canvas><figcaption class="plv-src" role="status"></figcaption></figure>' : ''}</div>
     ${embedded ? '' : `<div class="plv-foot"><button type="button" class="plv-screen"${twin && hooks.openScreen ? '' : ' hidden'}>Printer screen</button><button type="button" class="plv-close">Close</button></div>`}`;
   (container || document.body).append(el);
   const $ = s => el.querySelector(s);
   const pic = $('.plv-pic'), cam = $('.plv-cam'), render = $('.plv-render'), ph = $('.plv-ph'), note = $('.plv-note'), allowBtn = $('.plv-allow');
   const age = $('.plv-age'), badge = $('.plv-badge'), jobEl = $('.plv-job'), bar = $('.plv-bar'), timeEl = $('.plv-time');
   const issuesEl = $('.plv-issues'), hintEl = $('.plv-hint'), srcEl = $('.plv-src');
-  const fusionEl = $('.plv-fusion');
+  const fusionEl = $('.plv-fusion'), twinEl = $('.plv-twin'), interventionEl = $('.plv-intervention');
+  const stateEl = $('.plv-state');
+  let reportedState = '';
+  const twinView = twinEl ? createShadowTwinView(twinEl, machine, EDITION, () => { if (!closed) paint(); }) : null;
   const est = createTimeLeft();
   let closed = false, picTimer = 0, ageTimer = 0, useImg = false, objUrl = '', lastPicOk = 0, picTried = false;
   let hdrAt = null, hdrExp = null, lastRow = null, rowSeenAt = 0, lastSig = '';
@@ -172,7 +181,8 @@ export function openPrinterLive(nameOrId, {style = 'sheet', link = doorLink(), c
     el.dataset.kind = src === 'wait' ? (doorUp() ? 'unknown' : 'wait') : vm.kind;
     $('.plv-title b').textContent = vm.name;
     $('.plv-title small').textContent = [vm.model, src === 'sim' ? 'Simulation' : vm.place].filter(Boolean).join(' · ');
-    $('.plv-state').textContent = src === 'wait' && doorUp() ? 'No live status' : vm.state;
+    reportedState = src === 'wait' && doorUp() ? 'No live status' : vm.state;
+    if (!fusionEl) stateEl.textContent = reportedState;
     jobEl.hidden = !vm.job && vm.percent == null;
     jobEl.querySelector('span').textContent = vm.job ? vm.job : vm.percent != null ? 'Job name not reported' : '';
     jobEl.querySelector('b').textContent = vm.percent != null ? `${vm.percent}%` : '';
@@ -198,8 +208,20 @@ export function openPrinterLive(nameOrId, {style = 'sheet', link = doorLink(), c
 
   function paintFusion() {
     if (!fusionEl) return;
-    const text = fusionStatusText(link.fusionStatusOf(name));
+    const result = link.fusionStatusOf(name);
+    const text = fusionStatusText(result);
     if (fusionEl.textContent !== text) fusionEl.textContent = text;
+    const alarm = evaluateIntervention(result);
+    const warning = interventionText(alarm);
+    const actionRequired = alarm.status === 'action_required';
+    if (interventionEl.textContent !== warning) {
+      interventionEl.setAttribute('role', actionRequired ? 'alert' : 'status');
+      interventionEl.textContent = warning;
+    }
+    el.toggleAttribute('data-action-required', actionRequired);
+    const state = actionRequired ? 'Action required' : reportedState;
+    if (stateEl.textContent !== state) stateEl.textContent = state;
+    twinView?.update(result);
   }
 
   // The picture area: the door's picture, Chrome's Allow card (the same words and state as the camera tiles), the door's
@@ -314,6 +336,7 @@ export function openPrinterLive(nameOrId, {style = 'sheet', link = doorLink(), c
   const close = () => {
     if (closed) return;
     closed = true; clearTimeout(picTimer); clearInterval(ageTimer);
+    twinView?.close();
     unsub?.(); link?.need?.('live-view', false); screenWatch?.disconnect();
     if (style === 'card') hooks.cardOff?.();
     removeEventListener('resize', fit); document.removeEventListener('keydown', escKey); document.removeEventListener('visibilitychange', onVis);

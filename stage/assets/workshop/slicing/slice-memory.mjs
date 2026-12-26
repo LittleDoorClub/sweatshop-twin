@@ -43,6 +43,7 @@ export const sliceMemory = {
       t.onerror = t.onabort = () => no(t.error);
     })).catch(() => new Map());
   },
+  get: (edition, key) => run('readonly', s => s.get(`${edition}:${key}`)),
   put: (edition, key, value) => run('readwrite', s => s.put(value, `${edition}:${key}`)),
   del: (edition, key) => run('readwrite', s => s.delete(`${edition}:${key}`)),
 };

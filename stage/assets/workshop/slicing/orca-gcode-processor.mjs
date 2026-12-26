@@ -993,7 +993,8 @@ export function processGcode(text, opts = {}) {
     filamentColors, filamentCount, diameters, densities, costs, footer, customGcodes, flavor, isBBL, truncated, virtualSkipped,
     filamentLoadTime: toolChangeStats.load, filamentUnloadTime: toolChangeStats.unload, toolChangeTime: toolChangeStats.tool,
     filamentChanges: toolChangeStats.changes, extruderChanges: 0,
-    config: { firstLayerHeight, zOffset },
+    config: { firstLayerHeight, zOffset, printerModel: pm?.replace(/^"|"$/g, ''),
+      nozzleDiameters: numList(cfg.get('nozzle_diameter')) },
   };
 }
 
